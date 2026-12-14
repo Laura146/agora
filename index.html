@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ágora</title>
+<meta name="claude:search" content="Aplicación para aprender historia, filosofía e historia del arte juntas, época a época desde Grecia hasta hoy. Cada periodo explica el contexto histórico, por qué se pensaba así, los filósofos y las corrientes artísticas (románico, gótico, barroco, impresionismo, cubismo, surrealismo, pop art…) con obras comentadas, y termina con un test y repaso con repetición espaciada. Estilo de sala de museo, rojo granate y blanco, con línea del tiempo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--wall:light-dark(#6b1d24,#3d1015);--wall2:light-dark(#561419,#2c0b0f);--on:#fbf4f1;--bg:light-dark(#ffffff,#141112);--card:light-dark(#f6f2f1,#1f1a1b);--ink:light-dark(#1d1718,#efe9e8);--mute:light-dark(#655b5c,#b3a9aa);--line:light-dark(#e4dcdb,#352d2e);--acc:light-dark(#2849b8,#8fa8ff);--ok:light-dark(#1e7a46,#6fd39b);--bad:light-dark(#b3261e,#ff8a80);--red:light-dark(#6b1d24,#e89aa2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;margin:0}
+a{color:var(--acc)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--wall);color:var(--on);padding:36px 0 40px}
+.hero h1{font-size:clamp(34px,7vw,52px)}
+.hero p{max-width:62ch;opacity:.9;margin:12px 0 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:18px}
+.top a{color:var(--on);padding:8px 0;text-decoration:none;opacity:.9;min-height:44px}
+.top a:hover{opacity:1;text-decoration:underline}
+#app{min-height:60vh}
+</style>
+<nav class="gnav"><div class="wrap scroll"><a href="#inicio">Épocas</a><a href="#corrientes">Corrientes</a><a href="#repaso">Repaso del día</a></div></nav>
+<header class="hero"><div class="wrap" id="hero"><h1>Ágora</h1><p>Historia, filosofía y arte contados juntos: primero qué pasaba, luego por qué se pensaba así y cómo se pintaba y esculpía.</p></div></header>
+
+<style>
+.tl{position:relative;display:grid;gap:14px;margin:28px 0 8px;max-width:820px}
+.tl::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:3px;background:var(--line)}
+.stop{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;text-decoration:none;color:inherit}
+.dot{width:33px;height:33px;border-radius:50%;background:var(--wall);color:var(--on);display:grid;place-items:center;font-weight:600;font-size:13px;z-index:1}
+.sbody{background:var(--card);border-radius:14px;padding:16px 18px;border:1px solid var(--line);transition:transform .15s}
+.stop:hover .sbody{transform:translateX(4px)}
+.sbody small{color:var(--mute);font-weight:500}
+.sbody h2{font-size:25px;margin:2px 0 6px}
+.sbody .q{font-style:italic;margin:0}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:13px}
+.pill{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.pill.done{border-color:var(--ok);color:var(--ok)}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:26px 0 40px}
+.big{display:block;background:var(--wall);color:var(--on);border-radius:14px;padding:18px;text-decoration:none}
+.big.alt{background:var(--acc);color:#fff}
+.big.lite{background:var(--card);color:var(--ink);border:2px solid var(--wall)}
+.big strong{display:block;font-size:18px}
+.big span{opacity:.85;font-size:14px}
+</style>
+
+<style>
+.ehead h1{font-size:clamp(32px,6vw,50px)}
+.dates{opacity:.85;font-weight:500}
+.hero .q{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:20px;margin:12px 0 0}
+.tabs{position:sticky;top:0;z-index:5;background:var(--wall2)}
+.tabs .wrap{display:flex;gap:4px}
+.tabs a{flex:none;color:var(--on);text-decoration:none;padding:12px;font-size:15px;opacity:.8;min-height:44px}
+.tabs a:hover{opacity:1}
+section.s{padding:34px 0 10px;scroll-margin-top:50px}
+section.s>h2{font-size:30px;margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 20px;max-width:66ch}
+.ev{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.ev b{font-family:"Playfair Display",Georgia,serif;font-size:18px;color:var(--red)}
+.why p{max-width:70ch}
+.chain{display:grid;gap:10px;margin:20px 0}
+.link{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);align-items:center;gap:8px}
+.link div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;height:100%}
+.link div:last-child{border-color:var(--acc)}
+.link i{text-align:center;color:var(--acc);font-style:normal;font-size:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{font-size:22px}
+.sub{color:var(--mute);font-size:14px;margin:2px 0 10px}
+.card blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid var(--acc);font-style:italic}
+.card h4,.mov h4{margin:12px 0 2px;font-size:13px;color:var(--mute);font-weight:600}
+.card p{margin:4px 0}
+.ver{display:inline-block;margin-top:10px;font-weight:600;min-height:44px;padding-top:10px}
+.mov{margin:10px 0 34px}
+.movh{border-top:4px solid var(--red);padding-top:14px;margin-bottom:14px}
+.movh h3{font-size:28px;color:var(--red)}
+.movh .sub{font-size:15px;font-weight:500}
+.movh p{max-width:70ch;margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips span{background:var(--wall);color:var(--on);border-radius:99px;padding:4px 12px;font-size:14px}
+.movnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.movnav button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px}
+.movnav button:hover{border-color:var(--red)}
+.enav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:30px 0 50px}
+.enav a{font-weight:600;min-height:44px;padding:10px 0}
+.era{margin:34px 0 10px;font-size:14px;color:var(--mute);font-weight:600}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.cgrid .card h3{color:var(--red)}
+.cgrid ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+</style>
+
+<style>
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:760px}
+.prog{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:6px}
+.bar{height:6px;background:var(--line);border-radius:9px;margin-bottom:16px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.quiz h3{font-size:22px;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opt:disabled{cursor:default}
+.exp{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.exp strong{display:block}
+.next{margin-top:14px;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 20px;min-height:44px;font-weight:600}
+.score{font-family:"Playfair Display",Georgia,serif;font-size:56px;line-height:1}
+.ghost{display:inline-block;text-decoration:none;background:none;border:2px solid var(--acc);color:var(--acc);border-radius:10px;padding:10px 18px;min-height:44px;font-weight:600;margin:12px 8px 0 0}
+.tag{font-size:13px;color:var(--mute);display:inline-block;margin-bottom:6px}
+.gnav{background:var(--wall2)}
+.gnav .wrap{display:flex;gap:2px}
+.gnav a{flex:none;color:var(--on);text-decoration:none;padding:12px;font-size:15px;opacity:.75;min-height:44px}
+.gnav a:hover{opacity:1}
+.gnav a.on{opacity:1;box-shadow:inset 0 -3px 0 var(--on)}
+.note{font-size:14px;color:var(--mute);margin-top:8px}
+.h3s{font-size:22px;margin:26px 0 8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.steps b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:20px;color:var(--red)}
+.again{margin-left:10px;color:var(--bad);font-weight:600}
+
+</style>
+
+<main id="app"></main>
+
+<script>
+{
+const E=[
+{id:"grecia",n:"Grecia clásica",f:"s. V – IV a.C.",
+q:"¿Cómo debe vivir un ciudadano en la polis?",
+intro:"Atenas vence a Persia, inventa la democracia y vive su edad de oro… hasta que la guerra contra Esparta la hunde. En menos de dos siglos nacen la filosofía tal como la entendemos y un arte obsesionado con la proporción humana.",
+ctx:[["490–479 a.C.","Guerras médicas. Atenas y otras polis griegas frenan al Imperio persa (Maratón, Salamina). Atenas sale reforzada y lidera la Liga de Delos."],["461–429 a.C.","Época de Pericles. Democracia directa: los ciudadanos varones votan en la asamblea. Mujeres, esclavos y extranjeros quedan fuera."],["447–432 a.C.","Se construye el Partenón con el tesoro de la Liga de Delos: propaganda en mármol del poder ateniense."],["431–404 a.C.","Guerra del Peloponeso entre Atenas y Esparta. Peste, derrota y crisis: Atenas pierde su imperio."],["399 a.C.","La democracia restaurada condena a muerte a Sócrates por «corromper a los jóvenes» y no honrar a los dioses de la ciudad."],["336–323 a.C.","Alejandro Magno, alumno de Aristóteles, conquista hasta la India. La polis independiente se diluye en un mundo enorme: el helenismo."]],
+why:["En la democracia ateniense, quien sabía hablar bien en la asamblea ganaba poder. Por eso aparecen los sofistas, profesores de retórica que cobraban por enseñar a convencer. Si todo se decide por persuasión, ¿existe una verdad, o solo opiniones?","Sócrates reacciona contra ese relativismo: quiere definiciones universales de la justicia o el bien. Su condena traumatiza a su discípulo Platón, que desconfía desde entonces de la democracia y busca un orden ideal y estable. Aristóteles, que vive un mundo que se ensancha con Alejandro, prefiere observar y clasificar la realidad.","El arte comparte la misma confianza en la razón: el cuerpo humano se mide con un canon, los templos se calculan con proporciones matemáticas. La belleza es orden y medida."],
+chain:[["Democracia: el poder depende de convencer","Sofistas: la verdad es relativa"],["Condena de Sócrates y crisis de Atenas","Platón busca un mundo ideal fuera de la política real"],["Confianza en la razón y la medida","Canon de Policleto y proporciones del Partenón"]],
+fil:[{n:"Protágoras",f:"c. 485 – 411 a.C.",cita:"El hombre es la medida de todas las cosas.",idea:"Sofista. No hay verdades absolutas: cada persona o ciudad juzga según su punto de vista. Lo importante es saber argumentar.",ctx:"Encaja con la asamblea democrática, donde gana quien convence."},
+{n:"Sócrates",f:"470 – 399 a.C.",cita:"Solo sé que no sé nada.",idea:"No escribió nada; lo conocemos por Platón. Pregunta y repregunta (mayéutica) hasta que el otro descubre su ignorancia. Intelectualismo moral: quien conoce el bien, lo hace.",ctx:"Frente a los sofistas, defiende que sí hay una verdad que buscar. Atenas, en plena crisis, lo ve como un peligro."},
+{n:"Platón",f:"427 – 347 a.C.",cita:"",idea:"Teoría de las Ideas: lo que vemos son copias imperfectas de modelos eternos (la Justicia, la Belleza). Mito de la caverna. En La República propone que gobiernen los filósofos.",ctx:"Tras ver morir a Sócrates a manos de la democracia, busca un orden perfecto que no dependa de la opinión de la mayoría."},
+{n:"Aristóteles",f:"384 – 322 a.C.",cita:"El ser humano es por naturaleza un animal político.",idea:"El conocimiento empieza por los sentidos; la forma está en las cosas, no en otro mundo. Ética del término medio: la virtud está entre dos extremos.",ctx:"Preceptor de Alejandro. Un mundo que se amplía invita a observar, clasificar y estudiar la naturaleza."}],
+cor:[{n:"Arte griego clásico",f:"s. V – IV a.C.",rasgos:["Proporción y canon","Cuerpo idealizado","Equilibrio y serenidad","Órdenes arquitectónicos"],porque:"La misma confianza en la razón que lleva a los filósofos a buscar definiciones universales lleva a los artistas a buscar el cuerpo y el edificio perfectos, calculados con números.",obras:[
+{t:"Partenón",a:"Ictino y Calícrates; esculturas dirigidas por Fidias",f:"447–432 a.C.",d:"Acrópolis de Atenas",mirar:"Orden dórico y correcciones ópticas: las columnas se engrosan ligeramente y el suelo se curva para que el ojo lo perciba perfectamente recto.",epoca:"Es la imagen de la Atenas de Pericles: rica, segura de sí misma y convencida de que la belleza se calcula.",s:"Partenón"},
+{t:"Doríforo",a:"Policleto",f:"c. 440 a.C.",d:"Original en bronce perdido; mejor copia romana en Nápoles",mirar:"El contrapposto: el peso cae sobre una pierna y el cuerpo responde en equilibrio. Aplica el Canon, un sistema de proporciones ideales.",epoca:"Igual que los filósofos buscan la definición universal de la justicia, el escultor busca el cuerpo humano ideal.",s:"Doríforo Policleto"},
+{t:"Discóbolo",a:"Mirón",f:"c. 450 a.C.",d:"Copias romanas (Museo Nacional Romano)",mirar:"Congela el instante de máxima tensión justo antes de lanzar el disco, pero el rostro permanece sereno.",epoca:"El atleta ciudadano, cuerpo y mente en armonía: el ideal de la educación griega.",s:"Discóbolo de Mirón"}]}],
+test:[{q:"¿Por qué tuvieron tanto éxito los sofistas en Atenas?",o:["Porque la Iglesia los protegía","Porque en la democracia el poder dependía de saber convencer en la asamblea","Porque Esparta los financiaba","Porque eran los únicos que sabían leer"],a:1,e:"En la democracia directa ateniense las decisiones se tomaban debatiendo. La retórica era una herramienta de poder, y los sofistas la enseñaban."},
+{q:"¿Qué acontecimiento marca la desconfianza de Platón hacia la democracia?",o:["La victoria en Maratón","La muerte de Alejandro","La condena a muerte de Sócrates","La construcción del Partenón"],a:2,e:"En el 399 a.C. la democracia ateniense condenó a Sócrates. Platón, su discípulo, concluyó que la mayoría no siempre sabe lo que es justo."},
+{q:"Según el intelectualismo moral de Sócrates…",o:["Quien conoce el bien, lo hace","La virtud es heredada","La moral depende de cada ciudad","Solo los dioses pueden ser buenos"],a:0,e:"Para Sócrates el mal nace de la ignorancia: si sabes de verdad qué es el bien, actúas bien."},
+{q:"¿Qué es el contrapposto que se ve en el Doríforo?",o:["Una técnica de pintura al fresco","Una postura con el peso sobre una pierna que equilibra todo el cuerpo","Un tipo de columna","El templo dedicado a Atenea"],a:1,e:"El contrapposto da naturalidad y equilibrio a la figura. Policleto lo combinó con un canon de proporciones ideales."},
+{q:"¿En qué se diferencia Aristóteles de Platón?",o:["Aristóteles niega que exista el conocimiento","Aristóteles pone la forma en las propias cosas y parte de la observación","Aristóteles defiende que gobiernen los sofistas","No se diferencian en nada"],a:1,e:"Platón separa un mundo de Ideas perfecto del mundo sensible. Aristóteles cree que la esencia está en las cosas y que conocer empieza por los sentidos."}]},
+
+{id:"medieval",n:"Edad Media",f:"s. V – XIV",
+q:"¿Cómo encajan la fe y la razón?",
+intro:"Tras la caída de Roma, la Iglesia es la gran institución que mantiene unida Europa. Hacia el siglo XII renacen las ciudades, nacen las universidades y llega Aristóteles traducido desde el mundo islámico: la fe tiene que dialogar con la razón.",
+ctx:[["476","Cae el Imperio romano de Occidente. La Iglesia conserva la cultura escrita en los monasterios."],["s. IX – XI","Feudalismo: el poder se reparte entre señores y vasallos. La sociedad se organiza en tres órdenes: los que rezan, los que luchan y los que trabajan."],["1096–1291","Cruzadas. Contacto (y choque) con Bizancio y el mundo islámico."],["s. XII – XIII","Escuela de Traductores de Toledo: las obras de Aristóteles y los comentarios de Averroes llegan al latín."],["c. 1150 – 1250","Nacen las universidades: Bolonia, París, Oxford, Salamanca (1218). Crecen las ciudades y el comercio."],["1347–1351","Peste Negra: muere entre un tercio y la mitad de la población europea. Crisis de la seguridad medieval."]],
+why:["Para el hombre medieval todo tiene sentido dentro de un plan divino. La filosofía es «sierva de la teología»: sirve para entender y defender la fe.","El problema aparece cuando llega Aristóteles completo: un pensador pagano que explica el mundo con la pura razón. ¿Se puede ser cristiano y aristotélico a la vez? Toda la escolástica gira en torno a esa pregunta.","El arte también enseña la fe. La mayoría no sabe leer, así que portadas, pinturas y vidrieras son una Biblia en imágenes. Primero, en un mundo rural e inseguro, el románico; después, con las ciudades ricas, el gótico, lleno de luz."],
+chain:[["La Iglesia es el marco de toda la vida","La filosofía sirve a la teología"],["Llegada de Aristóteles vía Toledo y Averroes","Tomás de Aquino intenta reconciliar fe y razón"],["Población analfabeta y renacer urbano","Del románico que enseña y advierte al gótico de la luz"]],
+fil:[{n:"San Agustín",f:"354 – 430",cita:"Cree para entender.",idea:"Une el cristianismo con Platón. En La ciudad de Dios contrapone la ciudad terrena, egoísta, a la ciudad de Dios, guiada por el amor a Dios.",ctx:"Escribe tras el saqueo de Roma (410) para explicar que el fin de un imperio no es el fin del cristianismo."},
+{n:"Averroes",f:"1126 – 1198",cita:"",idea:"Filósofo cordobés, el gran comentarista de Aristóteles. Defiende que filosofía y religión pueden llegar a la verdad por caminos distintos.",ctx:"Al-Ándalus es un puente: sus comentarios llegan a las universidades cristianas y provocan grandes polémicas."},
+{n:"Tomás de Aquino",f:"1225 – 1274",cita:"",idea:"Síntesis de Aristóteles y cristianismo en la Suma teológica. Fe y razón no se contradicen. Propone cinco vías racionales para demostrar que Dios existe.",ctx:"Profesor en la Universidad de París, en pleno choque por la llegada de Aristóteles."},
+{n:"Guillermo de Ockham",f:"c. 1287 – 1347",cita:"No hay que multiplicar los entes sin necesidad.",idea:"Navaja de Ockham: la explicación más sencilla es preferible. Separa la fe de la razón: las verdades de fe no se demuestran.",ctx:"La síntesis medieval se agrieta justo antes de la Peste Negra. Anuncia el pensamiento moderno."}],
+cor:[{n:"Románico",f:"s. XI – XII",rasgos:["Muros gruesos y arco de medio punto","Interiores oscuros","Figuras rígidas y frontales","Simbolismo religioso"],porque:"Europa es feudal, rural e insegura. Las iglesias parecen fortalezas, se levantan en monasterios y en el Camino de Santiago, y sus imágenes enseñan y advierten: Dios es un juez todopoderoso, como el señor feudal en la tierra.",obras:[
+{t:"Pantocrátor de Sant Climent de Taüll",a:"Maestro de Taüll",f:"1123",d:"Museu Nacional d'Art de Catalunya, Barcelona",mirar:"Cristo en majestad dentro de una mandorla, mirada frontal, las letras alfa y omega, colores planos con gruesos contornos negros. Nada de volumen ni paisaje.",epoca:"No pretende parecer real: es un símbolo del poder divino, pensado para impresionar al fiel desde el ábside.",s:"Pantocrátor de Sant Climent de Taüll"},
+{t:"Pórtico de la Gloria",a:"Maestro Mateo",f:"1188",d:"Catedral de Santiago de Compostela",mirar:"Cristo en majestad rodeado de los evangelistas y los 24 ancianos del Apocalipsis con instrumentos musicales. Los profetas parecen conversar entre ellos: anuncia ya el naturalismo gótico.",epoca:"El peregrino entraba atravesando el Juicio Final: la fachada es un sermón en piedra para quien no sabe leer.",s:"Pórtico de la Gloria"}]},
+{n:"Gótico",f:"s. XII – XV",rasgos:["Arco apuntado y bóveda de crucería","Arbotantes: muros abiertos a la luz","Grandes vidrieras","Figuras más humanas"],porque:"Renacen las ciudades y el comercio. Las catedrales son el orgullo de obispos, gremios y burgueses. La luz que entra por las vidrieras se entiende como una manifestación de Dios, y las figuras se vuelven más cercanas y emotivas.",obras:[
+{t:"Vidrieras de la catedral de Chartres",a:"Talleres anónimos",f:"s. XII – XIII",d:"Chartres, Francia",mirar:"El famoso «azul de Chartres» y la cantidad de escenas bíblicas y de oficios. Los muros casi desaparecen y dejan paso a la luz.",epoca:"Teología de la luz y riqueza urbana: algunas vidrieras las pagaron gremios, que se retrataron trabajando.",s:"Catedral de Chartres"},
+{t:"Llanto sobre Cristo muerto",a:"Giotto",f:"c. 1305",d:"Capilla Scrovegni, Padua",mirar:"Los personajes lloran con gestos humanos reales; algunos están de espaldas al espectador. Hay volumen y espacio, no solo fondo dorado.",epoca:"La religión se vuelve más humana y cercana (los franciscanos). Giotto anuncia el Renacimiento.",s:"Giotto Llanto sobre Cristo muerto"}]}],
+test:[{q:"¿Por qué decimos que la filosofía medieval era «sierva de la teología»?",o:["Porque estaba prohibida","Porque su función principal era entender y defender la fe","Porque solo la practicaban esclavos","Porque se enseñaba en árabe"],a:1,e:"En un mundo organizado en torno a la Iglesia, la razón se usaba sobre todo al servicio de la fe."},
+{q:"¿Qué papel tuvo la Escuela de Traductores de Toledo?",o:["Tradujo la Biblia al castellano","Llevó al latín obras de Aristóteles y comentarios árabes como los de Averroes","Fundó la Universidad de Oxford","Organizó las cruzadas"],a:1,e:"Gracias a Toledo, Europa recuperó a Aristóteles. Eso obligó a pensar cómo encajar la razón pagana con la fe."},
+{q:"¿Qué intenta Tomás de Aquino?",o:["Demostrar que Dios no existe","Separar por completo fe y razón","Reconciliar a Aristóteles con el cristianismo","Volver a Platón"],a:2,e:"La Suma teológica es la gran síntesis: fe y razón no se contradicen, y la razón puede llegar a Dios por cinco vías."},
+{q:"¿Por qué las catedrales están llenas de imágenes bíblicas?",o:["Por pura decoración","Porque la mayoría de la gente no sabía leer y así aprendía la fe","Porque lo exigía el rey","Porque estaba prohibido escribir"],a:1,e:"Portadas y vidrieras funcionaban como una Biblia en imágenes para un pueblo mayoritariamente analfabeto."},
+{q:"¿Qué tiene Giotto de novedoso?",o:["Pinta solo paisajes","Usa la perspectiva matemática exacta","Da emoción humana y volumen a las figuras","Pinta escenas mitológicas paganas"],a:2,e:"Giotto humaniza las escenas sagradas: gestos de dolor reales, cuerpos con peso y espacio. Por eso se le considera un precursor del Renacimiento."},
+{q:"¿Qué elemento permite al gótico abrir grandes vidrieras?",o:["Muros más gruesos","El arco de medio punto","La bóveda de crucería y los arbotantes, que llevan el peso fuera del muro","Las cúpulas de madera"],a:2,e:"El arco apuntado, la bóveda de crucería y los arbotantes concentran y desvían el peso. Así el muro deja de sostener y puede llenarse de luz."}]},
+
+{id:"renacimiento",n:"Renacimiento",f:"s. XV – XVI",
+q:"¿Qué puede llegar a ser el ser humano?",
+intro:"Ciudades italianas ricas gracias al comercio y la banca, mecenas que compiten por prestigio, textos clásicos recuperados y una imprenta que lo difunde todo. El ser humano pasa al centro y el mundo se agranda de golpe.",
+ctx:[["s. XV","Florencia, gobernada de hecho por la familia Médici (banqueros), se convierte en el gran centro artístico. Los mecenas encargan obras para ganar prestigio."],["c. 1450","Gutenberg desarrolla la imprenta de tipos móviles. Los libros se abaratan y las ideas viajan rápido."],["1453","Cae Constantinopla ante los otomanos. Llegan a Italia más sabios griegos y manuscritos clásicos."],["1492","Colón llega a América. El mundo conocido se amplía y surgen debates sobre otros pueblos."],["1517","Lutero publica sus 95 tesis: empieza la Reforma protestante y se rompe la unidad religiosa de Europa."],["1527","Saco de Roma por las tropas de Carlos V: un trauma que rompe la confianza renacentista."],["1543","Copérnico publica que la Tierra gira alrededor del Sol."]],
+why:["Con dinero y prestigio en juego, los mecenas italianos financian a artistas y eruditos. Se recuperan los textos griegos y latinos: es el humanismo, que pone al ser humano, su dignidad y su capacidad en el centro, sin abandonar la fe.","La Italia del momento está fragmentada en estados que se traicionan y se invaden. Maquiavelo lo vive desde dentro y escribe sobre la política como es, no como debería ser.","El arte refleja la misma confianza: la perspectiva matemática ordena el espacio a la medida del ojo humano, vuelven los desnudos y la mitología, y el artista pasa de artesano a genio. Cuando llegan la Reforma y el saco de Roma, esa armonía se rompe y aparece el manierismo."],
+chain:[["Riqueza urbana y mecenazgo","Artistas y humanistas con libertad y recursos"],["Recuperación de los clásicos e imprenta","Humanismo: dignidad y libertad del ser humano"],["Italia dividida y violenta","Maquiavelo separa política y moral"]],
+fil:[{n:"Pico della Mirandola",f:"1463 – 1494",cita:"",idea:"En el Discurso sobre la dignidad del hombre (1486) dice que el ser humano no tiene una naturaleza fija: puede elegir elevarse o rebajarse.",ctx:"Vive en la Florencia de los Médici, en el círculo neoplatónico. Es el manifiesto del humanismo."},
+{n:"Erasmo de Róterdam",f:"1466 – 1536",cita:"",idea:"Humanismo cristiano. En el Elogio de la locura (1511) critica con ironía la corrupción del clero y la superstición. Defiende volver a los textos originales.",ctx:"La imprenta lo convierte en un autor leído en toda Europa. Su crítica prepara el terreno de la Reforma, aunque él no rompe con Roma."},
+{n:"Nicolás Maquiavelo",f:"1469 – 1527",cita:"Es más seguro ser temido que amado, si no se pueden ambas cosas.",idea:"En El Príncipe (1513) analiza cómo conseguir y mantener el poder. La política tiene sus propias reglas, separadas de la moral cristiana.",ctx:"Diplomático florentino que ve a Italia invadida y dividida. Busca un líder capaz de unificarla."},
+{n:"Tomás Moro",f:"1478 – 1535",cita:"",idea:"En Utopía (1516) imagina una isla ideal sin propiedad privada, con tolerancia religiosa, para criticar la sociedad inglesa de su tiempo.",ctx:"Los relatos del Nuevo Mundo inspiran la idea de sociedades distintas. Fue ejecutado por no aceptar a Enrique VIII como jefe de la Iglesia."}],
+cor:[{n:"Quattrocento",f:"s. XV · Florencia",rasgos:["Perspectiva lineal","Vuelta a la Antigüedad","Mitología y retrato","Proporción clásica"],porque:"Florencia es rica y sus mecenas quieren prestigio. Los artistas estudian las ruinas romanas y las matemáticas para representar un espacio ordenado a la medida del ser humano.",obras:[
+{t:"La Trinidad",a:"Masaccio",f:"c. 1427",d:"Santa Maria Novella, Florencia",mirar:"Una bóveda pintada que parece real: es una de las primeras aplicaciones rigurosas de la perspectiva con punto de fuga.",epoca:"La razón matemática al servicio de la fe: el espacio sagrado se construye como un problema de geometría.",s:"La Trinidad Masaccio"},
+{t:"El nacimiento de Venus",a:"Sandro Botticelli",f:"c. 1485",d:"Galería Uffizi, Florencia",mirar:"Una diosa pagana desnuda en gran formato, algo impensable un siglo antes. Líneas elegantes y cuerpo idealizado más que anatómico.",epoca:"El círculo de los Médici leía a Platón: la belleza de Venus se interpreta como camino hacia la belleza espiritual (neoplatonismo).",s:"El nacimiento de Venus Botticelli"}]},
+{n:"Cinquecento (Alto Renacimiento)",f:"c. 1490 – 1527 · Roma y Florencia",rasgos:["Armonía y monumentalidad","Anatomía estudiada","El artista como genio","Equilibrio perfecto"],porque:"Papas como Julio II convierten Roma en la nueva capital del arte. Leonardo, Miguel Ángel y Rafael llevan el ideal humanista a su punto más alto.",obras:[
+{t:"Hombre de Vitruvio",a:"Leonardo da Vinci",f:"c. 1490",d:"Gallerie dell'Accademia, Venecia",mirar:"Un cuerpo humano inscrito a la vez en un círculo y un cuadrado, siguiendo las proporciones del arquitecto romano Vitruvio.",epoca:"Resume el Renacimiento: el ser humano como medida del universo, y el artista como científico.",s:"Hombre de Vitruvio"},
+{t:"David",a:"Miguel Ángel",f:"1501–1504",d:"Galería de la Academia, Florencia",mirar:"Un David tenso, antes de la lucha, con anatomía estudiada y proporciones heroicas. Recupera el contrapposto griego.",epoca:"Se colocó ante el Palacio de la Señoría como símbolo de la república florentina frente a enemigos más poderosos.",s:"David Miguel Ángel"},
+{t:"La escuela de Atenas",a:"Rafael",f:"1509–1511",d:"Estancias de Rafael, Vaticano",mirar:"Platón señala hacia arriba (las Ideas) y Aristóteles extiende la mano hacia abajo (este mundo). Perspectiva central perfecta.",epoca:"En el corazón del poder papal se honra a los filósofos paganos: fe y saber clásico conviven. Platón tiene, según la tradición, el rostro de Leonardo.",s:"La escuela de Atenas Rafael"}]},
+{n:"Manierismo",f:"c. 1520 – 1600",rasgos:["Figuras alargadas","Colores fríos o ácidos","Composiciones inestables","Espiritualidad intensa"],porque:"La Reforma, el saco de Roma (1527) y las guerras rompen la confianza renacentista. Los artistas abandonan el equilibrio perfecto y buscan tensión, artificio y emoción espiritual.",obras:[
+{t:"El entierro del señor de Orgaz",a:"El Greco",f:"1586–1588",d:"Iglesia de Santo Tomé, Toledo",mirar:"Dos mundos: abajo, nobles toledanos retratados con realismo; arriba, el cielo con figuras alargadas y luz irreal. Un ángel lleva el alma hacia Cristo.",epoca:"La España de Felipe II y la Contrarreforma: los santos interceden y las buenas obras salvan, justo lo que negaban los protestantes.",s:"El entierro del señor de Orgaz"}]}],
+test:[{q:"¿Qué papel jugaron los mecenas como los Médici?",o:["Prohibieron el arte religioso","Financiaron a artistas y eruditos buscando prestigio","Inventaron la imprenta","Gobernaron Roma como papas desde 1400"],a:1,e:"Los banqueros y príncipes encargaban obras para mostrar su poder y cultura. Sin ese dinero no se explica el florecimiento de Florencia."},
+{q:"¿Qué defiende Pico della Mirandola?",o:["Que el ser humano no tiene naturaleza fija y puede elegir lo que llega a ser","Que el poder debe ser absoluto","Que la Tierra es el centro del universo","Que hay que volver a la escolástica"],a:0,e:"Es la idea humanista de la dignidad: la libertad humana para hacerse a sí mismo."},
+{q:"¿Por qué escribe Maquiavelo sobre la política «como es»?",o:["Porque era un monje","Porque vivía una Italia dividida e invadida y buscaba soluciones prácticas","Porque quería criticar a Lutero","Porque estudiaba en Oxford"],a:1,e:"Como diplomático florentino vio de primera mano la violencia y las traiciones entre estados. Su realismo nace de esa experiencia."},
+{q:"En La escuela de Atenas, ¿qué indica el gesto de Platón señalando hacia arriba?",o:["Que mira al Papa","El mundo de las Ideas","Que va a llover","El reino de Dios cristiano"],a:1,e:"Platón señala el mundo de las Ideas, y Aristóteles, con la mano hacia abajo, este mundo observable. Resume sus dos filosofías."},
+{q:"¿Qué invento permitió que las ideas humanistas se difundieran tan rápido?",o:["La brújula","El telescopio","La imprenta de tipos móviles","El papel"],a:2,e:"La imprenta de Gutenberg (c. 1450) abarató los libros. Erasmo, por ejemplo, fue un auténtico éxito editorial."},
+{q:"¿Qué rasgo distingue al manierismo de El Greco?",o:["Figuras alargadas, luz irreal y composiciones inestables","Perspectiva perfecta y equilibrio clásico","Pintura al aire libre","Escenas de la vida cotidiana burguesa"],a:0,e:"El manierismo rompe la armonía renacentista. En El Greco, los cuerpos se alargan y la luz es espiritual, no natural."}]},
+
+{id:"barroco",n:"Barroco y Revolución Científica",f:"s. XVII",
+q:"¿De qué puedo estar seguro?",
+intro:"Guerras de religión, crisis económica y una Tierra que ya no es el centro del universo. Las viejas autoridades se tambalean: la filosofía busca certezas y el arte busca emocionar y convencer.",
+ctx:[["1545–1563","Concilio de Trento: la Iglesia católica responde a la Reforma (Contrarreforma) y pide un arte claro y emocionante."],["1609–1610","Galileo observa el cielo con el telescopio y apoya a Copérnico. En 1633 la Inquisición le obliga a retractarse."],["1618–1648","Guerra de los Treinta Años, devastadora para Europa central."],["1642–1651","Guerra civil inglesa. El rey Carlos I es ejecutado en 1649."],["1643–1715","Luis XIV, el «Rey Sol»: modelo de monarquía absoluta. España vive su declive político y su Siglo de Oro cultural."],["1687","Newton publica los Principia: un universo regido por leyes matemáticas."]],
+why:["Todo lo que parecía seguro se ha roto: la unidad cristiana, la autoridad de Aristóteles, el lugar de la Tierra. Ante tanta incertidumbre, Descartes decide dudar de todo para encontrar algo indudable y reconstruir el saber con un método matemático.","Las guerras civiles hacen que muchos piensen que lo peor es el caos. Hobbes justifica un poder fuerte que garantice la paz.","El arte se divide como Europa. En los países católicos sirve a la Contrarreforma y a los reyes absolutos: luces dramáticas y escenas que emocionan. En la Holanda protestante y burguesa triunfan el retrato, el paisaje y la vida cotidiana."],
+chain:[["Caída de las viejas certezas (Copérnico, Galileo, guerras)","Descartes: duda metódica y búsqueda de un fundamento seguro"],["Guerras civiles y de religión","Hobbes: un soberano fuerte que garantice la paz"],["Contrarreforma: convencer al fiel","Tenebrismo, teatralidad y movimiento"]],
+fil:[{n:"René Descartes",f:"1596 – 1650",cita:"Pienso, luego existo.",idea:"Duda metódica: duda de todo hasta encontrar algo indudable, que es su propio pensamiento. Racionalismo: la razón, como en las matemáticas, es la fuente del conocimiento. Separa mente y cuerpo.",ctx:"Vive la Guerra de los Treinta Años y la condena de Galileo. Busca un saber tan seguro como la geometría."},
+{n:"Thomas Hobbes",f:"1588 – 1679",cita:"La vida del hombre es solitaria, pobre, desagradable, brutal y breve.",idea:"En el estado de naturaleza hay una guerra de todos contra todos. Por miedo, las personas pactan ceder su poder a un soberano absoluto: el Leviatán (1651).",ctx:"Escribe durante y después de la guerra civil inglesa. Para él, el caos es el peor mal."},
+{n:"Baruch Spinoza",f:"1632 – 1677",cita:"",idea:"Dios y la Naturaleza son lo mismo. Defiende la libertad de pensamiento y lee la Biblia como un texto histórico.",ctx:"Vive en la Holanda tolerante y comercial, pero aun así es expulsado de la comunidad judía de Ámsterdam (1656) por sus ideas."},
+{n:"Blaise Pascal",f:"1623 – 1662",cita:"El corazón tiene razones que la razón no conoce.",idea:"Matemático y científico, pero piensa que la razón no basta para lo esencial. Su «apuesta»: vale más creer en Dios que no hacerlo.",ctx:"Ante un universo infinito y frío, recuerda la fragilidad del ser humano, una «caña pensante»."}],
+cor:[{n:"Barroco católico",f:"c. 1600 – 1700 · Italia, España, Flandes",rasgos:["Contraste de luz y sombra","Diagonales y movimiento","Teatralidad","Emoción religiosa"],porque:"La Contrarreforma quiere un arte que conmueva y convenza al fiel, y las monarquías absolutas, uno que deslumbre. El arte se vuelve espectáculo.",obras:[
+{t:"La vocación de san Mateo",a:"Caravaggio",f:"1599–1600",d:"San Luigi dei Francesi, Roma",mirar:"Un rayo de luz cruza la oscuridad siguiendo el gesto de Cristo hacia Mateo, sentado contando monedas con gente corriente. Es el tenebrismo.",epoca:"Lo sagrado irrumpe en la vida diaria, con personajes reales que el fiel reconoce.",s:"La vocación de san Mateo Caravaggio"},
+{t:"Éxtasis de santa Teresa",a:"Gian Lorenzo Bernini",f:"1647–1652",d:"Santa Maria della Vittoria, Roma",mirar:"Mármol que parece tela y nube. A los lados, miembros de la familia Cornaro observan desde palcos, como en un teatro.",epoca:"El arte barroco como espectáculo total para conmover, con una santa española de la reforma católica en el centro.",s:"Éxtasis de santa Teresa Bernini"},
+{t:"Las Meninas",a:"Diego Velázquez",f:"1656",d:"Museo del Prado, Madrid",mirar:"El pintor se retrata pintando; los reyes aparecen en un espejo del fondo. ¿Qué cuadro está pintando? ¿Quién mira a quién?",epoca:"Un juego sobre la representación y la apariencia, muy barroco, en la corte de una España en declive pero culturalmente brillante.",s:"Las Meninas"}]},
+{n:"Barroco holandés",f:"c. 1620 – 1680 · Provincias Unidas",rasgos:["Retrato y retrato de grupo","Paisaje y bodegón","Escenas cotidianas","Luz suave e interior"],porque:"Holanda es una república protestante y comercial. El calvinismo no quiere imágenes en las iglesias, así que los clientes son burgueses que compran cuadros para sus casas.",obras:[
+{t:"La ronda de noche",a:"Rembrandt",f:"1642",d:"Rijksmuseum, Ámsterdam",mirar:"Un retrato de grupo de una milicia ciudadana lleno de movimiento y contrastes de luz, en vez de figuras alineadas.",epoca:"Los ciudadanos ricos pagan para verse retratados con orgullo cívico.",s:"La ronda de noche Rembrandt"},
+{t:"La joven de la perla",a:"Johannes Vermeer",f:"c. 1665",d:"Mauritshuis, La Haya",mirar:"Fondo oscuro, una luz suave que modela el rostro, el turbante azul y un único brillo en la perla.",epoca:"No es el retrato de alguien concreto, sino un estudio de figura para el mercado burgués: arte íntimo y doméstico.",s:"La joven de la perla"}]}],
+test:[{q:"¿Por qué Descartes decide dudar de todo?",o:["Porque era escéptico y no creía en nada","Porque las viejas certezas se habían derrumbado y buscaba un fundamento seguro para el saber","Porque se lo ordenó la Iglesia","Porque quería defender a Aristóteles"],a:1,e:"La duda es un método, no un fin. Tras Copérnico, Galileo y las guerras, Descartes quiere reconstruir el conocimiento desde algo indudable: el «pienso, luego existo»."},
+{q:"¿Qué experiencia histórica explica el Leviatán de Hobbes?",o:["La Revolución francesa","La guerra civil inglesa","El descubrimiento de América","La caída de Roma"],a:1,e:"Hobbes vive la guerra civil y la ejecución del rey. Concluye que, sin un poder fuerte, la vida es una guerra de todos contra todos."},
+{q:"¿Qué pedía la Contrarreforma al arte?",o:["Que fuera abstracto","Que mostrara solo paisajes","Que fuera claro, emotivo y convenciera al fiel","Que imitara el arte protestante"],a:2,e:"Tras Trento, la Iglesia quería un arte que emocionara y reforzara la fe frente a la Reforma. De ahí la teatralidad de Bernini o la luz de Caravaggio."},
+{q:"¿Por qué en Holanda abundan retratos de grupo como La ronda de noche?",o:["Porque la Iglesia católica los encargaba","Porque en un país protestante y burgués los clientes eran ciudadanos y gremios","Porque estaban prohibidos los paisajes","Porque el rey los exigía"],a:1,e:"El calvinismo no quería imágenes en las iglesias. El mercado del arte pasó a la burguesía: retratos, paisajes, bodegones y escenas cotidianas."},
+{q:"¿Qué técnica caracteriza a Caravaggio?",o:["El sfumato","El tenebrismo: fuertes contrastes entre luz y oscuridad","El puntillismo","La perspectiva aérea"],a:1,e:"El tenebrismo dramatiza la escena: una luz dirigida que sale de la oscuridad, como la gracia divina que alcanza a Mateo."}]},
+
+{id:"ilustracion",n:"Ilustración",f:"s. XVIII",
+q:"¿Puede la razón cambiar la sociedad?",
+intro:"Si Newton explicó el universo con leyes, ¿por qué no reformar también la sociedad con la razón? La burguesía crece, se debate en salones y cafés, y las ideas acaban en dos revoluciones.",
+ctx:[["1687–1689","Los Principia de Newton y la «Revolución Gloriosa» inglesa, que limita el poder del rey. Locke defiende derechos naturales a la vida, la libertad y la propiedad."],["1738–1748","Comienzan las excavaciones de Herculano y Pompeya: fiebre por la Antigüedad."],["1751–1772","Diderot y d'Alembert publican la Enciclopedia, que quiere reunir todo el saber útil."],["1759–1788","Reinado de Carlos III en España: despotismo ilustrado, «todo para el pueblo, pero sin el pueblo»."],["1776","Declaración de Independencia de Estados Unidos."],["1789","Revolución francesa y Declaración de los Derechos del Hombre y del Ciudadano."]],
+why:["El éxito de la ciencia da una enorme confianza en la razón: si sirve para entender la naturaleza, debe servir para mejorar las leyes, la educación y el gobierno. Se critica todo lo que se acepta solo por tradición o autoridad.","La burguesía es cada vez más rica e instruida, pero no tiene poder político frente a la nobleza y el clero. Las ideas de libertad, igualdad ante la ley, separación de poderes y soberanía del pueblo le dan argumentos.","En el arte se pasa del rococó, decorativo y frívolo, ligado a la aristocracia, al neoclasicismo: sobrio, moral, inspirado en la Roma republicana recién excavada. Goya muestra la otra cara: lo que pasa cuando la razón se duerme."],
+chain:[["Éxito de la ciencia newtoniana","Confianza en reformar la sociedad con la razón"],["Burguesía rica sin poder político","Separación de poderes, soberanía popular, derechos"],["Excavaciones de Pompeya y rechazo del lujo aristocrático","Neoclasicismo: virtud cívica y sobriedad"]],
+fil:[{n:"Montesquieu",f:"1689 – 1755",cita:"",idea:"En El espíritu de las leyes (1748) propone separar los poderes legislativo, ejecutivo y judicial para que el poder frene al poder.",ctx:"Admira el sistema inglés posterior a 1688 frente al absolutismo francés."},
+{n:"Voltaire",f:"1694 – 1778",cita:"",idea:"Lucha contra el fanatismo y la intolerancia religiosa (Tratado sobre la tolerancia, 1763). Defiende la libertad de expresión y critica la Iglesia con ironía.",ctx:"Reacciona al caso Calas, un protestante ejecutado injustamente en Francia."},
+{n:"Jean-Jacques Rousseau",f:"1712 – 1778",cita:"El hombre nace libre y por todas partes se encuentra encadenado.",idea:"En El contrato social (1762) defiende que la soberanía reside en el pueblo y se expresa en la voluntad general. Piensa que la sociedad corrompe la bondad natural.",ctx:"Sus ideas inspiraron a los revolucionarios franceses."},
+{n:"Immanuel Kant",f:"1724 – 1804",cita:"Sapere aude: ¡atrévete a servirte de tu propio entendimiento!",idea:"Define la Ilustración como salir de la minoría de edad, pensar por uno mismo. Estudia los límites de la razón y una ética del deber universal.",ctx:"Escribe «¿Qué es la Ilustración?» en 1784, en la Prusia de Federico II, un monarca ilustrado."}],
+cor:[{n:"Rococó",f:"c. 1720 – 1770",rasgos:["Colores pastel","Curvas y asimetría","Temas galantes y frívolos","Decoración de interiores"],porque:"Tras la muerte de Luis XIV, la aristocracia deja Versalles por sus palacetes de París y busca un arte ligero, íntimo y placentero.",obras:[
+{t:"El columpio",a:"Jean-Honoré Fragonard",f:"1767",d:"Colección Wallace, Londres",mirar:"Colores pastel, un jardín de ensueño y un juego galante: un zapato vuela mientras un joven mira desde abajo.",epoca:"El arte del ocio aristocrático. Es justo lo que los ilustrados criticarán como frívolo.",s:"El columpio Fragonard"}]},
+{n:"Neoclasicismo",f:"c. 1760 – 1830",rasgos:["Imitación de Grecia y Roma","Línea y dibujo sobre el color","Composición ordenada","Temas morales y cívicos"],porque:"Las excavaciones de Pompeya y Herculano despiertan la pasión por la Antigüedad, y la crítica ilustrada al lujo pide un arte serio, que eduque en la virtud. Será el estilo de la Revolución y de Napoleón.",obras:[
+{t:"El juramento de los Horacios",a:"Jacques-Louis David",f:"1784",d:"Museo del Louvre, París",mirar:"Composición rígida, líneas rectas, arcos romanos. Los hermanos juran morir por Roma; las mujeres lloran a un lado.",epoca:"La virtud cívica y el sacrificio por la patria. Cinco años después estalla la Revolución, y David será pintor revolucionario.",s:"El juramento de los Horacios"},
+{t:"Psique reanimada por el beso del Amor",a:"Antonio Canova",f:"1787–1793",d:"Museo del Louvre, París",mirar:"Dos cuerpos que forman una X perfecta; mármol pulido, frío y delicado a la vez.",epoca:"La belleza ideal griega recuperada con rigor arqueológico.",s:"Psique reanimada por el beso del Amor"}]},
+{n:"Goya, entre la razón y la pesadilla",f:"1746 – 1828",rasgos:["Crítica social","Grabado y sátira","Pincelada libre","Lo irracional y lo grotesco"],porque:"Goya es un ilustrado español que ve cómo la superstición, la Inquisición y después la guerra contradicen los ideales de la razón. No encaja en una sola corriente: anuncia el Romanticismo.",obras:[
+{t:"El sueño de la razón produce monstruos",a:"Francisco de Goya",f:"1799",d:"Serie Los Caprichos, grabado n.º 43",mirar:"Un hombre dormido sobre su mesa mientras le rodean búhos y murciélagos.",epoca:"Denuncia la superstición y la ignorancia: cuando la razón se adormece, aparecen los monstruos.",s:"El sueño de la razón produce monstruos"}]}],
+test:[{q:"¿Qué relación hay entre Newton y la Ilustración?",o:["Newton prohibió la filosofía","Su éxito científico dio confianza en usar la razón para reformar también la sociedad","Newton era rey de Inglaterra","Ninguna"],a:1,e:"Si las leyes de la naturaleza se podían descubrir con la razón, los ilustrados pensaron que también podían mejorarse las leyes humanas."},
+{q:"¿Qué propone Montesquieu?",o:["Un soberano absoluto","La separación de poderes","Abolir las leyes","Volver al feudalismo"],a:1,e:"Legislativo, ejecutivo y judicial separados para que ningún poder sea absoluto. Es la base de las constituciones modernas."},
+{q:"¿Por qué el neoclasicismo sustituye al rococó?",o:["Porque se acabó la pintura al óleo","Porque se buscaba un arte sobrio y moral frente al lujo frívolo aristocrático","Porque lo ordenó la Iglesia","Porque el rococó era demasiado oscuro"],a:1,e:"La crítica ilustrada al lujo y las excavaciones de Pompeya y Herculano llevan a un arte austero que exalta la virtud cívica, como Los Horacios de David."},
+{q:"¿Qué significa «Sapere aude» según Kant?",o:["Obedece a la autoridad","Atrévete a pensar por ti mismo","Saber es poder","Conócete a ti mismo"],a:1,e:"Para Kant, la Ilustración es salir de la minoría de edad: dejar de depender de otros para pensar."},
+{q:"¿Qué grupo social impulsó las ideas ilustradas y las revoluciones?",o:["La nobleza","El clero","La burguesía","Los campesinos siervos"],a:2,e:"La burguesía era rica e instruida, pero no tenía poder político. Las ideas de igualdad ante la ley y soberanía popular le daban argumentos."}]},
+
+{id:"sigloxix",n:"Revoluciones y siglo XIX",f:"1789 – 1870",
+q:"¿Qué mueve la historia: la razón, el sentimiento o la economía?",
+intro:"La Revolución francesa y Napoleón cambian Europa, y la Revolución industrial transforma el trabajo y las ciudades. Frente a la razón fría, el Romanticismo reivindica la emoción, la libertad y la nación; después, el Realismo mira de frente a obreros y campesinos.",
+ctx:[["1789–1815","Revolución francesa, Terror y era napoleónica. En 1808 Napoleón invade España: Guerra de la Independencia."],["c. 1760 – 1850","Revolución industrial: fábricas, máquina de vapor, ferrocarril. Nace el proletariado urbano, con jornadas larguísimas y trabajo infantil."],["1815","Congreso de Viena: las monarquías restauran el absolutismo tras la derrota de Napoleón."],["1830 y 1848","Oleadas revolucionarias liberales y nacionalistas en Europa. En 1848, Marx y Engels publican el Manifiesto comunista."],["1839","Se presenta en París el daguerrotipo: nace la fotografía."],["1859","Darwin publica El origen de las especies."]],
+why:["Tras el Terror y las guerras napoleónicas, muchos desconfían de que la razón por sí sola mejore el mundo. El Romanticismo valora el sentimiento, el individuo, la naturaleza salvaje, el pasado de cada nación y la libertad.","Hegel intenta explicarlo todo: la historia es un proceso racional que avanza a través de conflictos. Marx le da la vuelta: lo que mueve la historia no son las ideas sino la economía, y la industrialización enfrenta a burgueses y proletarios.","En el arte, el Romanticismo pinta pasiones, tormentas y revoluciones con color y pincelada libre. Tras 1848, el Realismo pinta a trabajadores y gente corriente sin idealizar. Y la fotografía empieza a cuestionar para qué sirve pintar."],
+chain:[["Terror y guerras tras la Revolución","Romanticismo: sentimiento, libertad y nación"],["Revolución industrial y miseria obrera","Marx: lucha de clases y materialismo histórico"],["Revoluciones de 1848 y la cuestión social","Realismo: pintar el trabajo y la vida real"]],
+fil:[{n:"G. W. F. Hegel",f:"1770 – 1831",cita:"Lo racional es real y lo real es racional.",idea:"La realidad y la historia son el despliegue del Espíritu, que avanza a través de contradicciones que se superan (dialéctica). La historia es el progreso de la libertad.",ctx:"Vio a Napoleón entrar en Jena en 1806 y lo describió como «el alma del mundo a caballo»."},
+{n:"Arthur Schopenhauer",f:"1788 – 1860",cita:"",idea:"El mundo es voluntad ciega: un impulso sin sentido que nos hace desear y sufrir. El arte, sobre todo la música, y la compasión nos dan un respiro.",ctx:"Pesimista frente al optimismo de Hegel. Influyó mucho en artistas y músicos."},
+{n:"Søren Kierkegaard",f:"1813 – 1855",cita:"",idea:"Lo importante es el individuo concreto y sus decisiones, no los grandes sistemas. Habla de la angustia ante la libertad. Es el precursor del existencialismo.",ctx:"Reacciona contra el sistema de Hegel, que diluye a la persona en la historia."},
+{n:"Karl Marx",f:"1818 – 1883",cita:"Los filósofos no han hecho más que interpretar el mundo; de lo que se trata es de transformarlo.",idea:"Materialismo histórico: la economía determina la sociedad. La historia es una lucha de clases. El capitalismo explota al obrero y, según él, será superado.",ctx:"Escribe con Engels, que conoció la miseria de los obreros de Manchester. El Manifiesto sale en 1848, el año de las revoluciones."}],
+cor:[{n:"Romanticismo",f:"c. 1800 – 1850",rasgos:["Emoción y pasión","Naturaleza sublime","Libertad y nación","Color y pincelada libre"],porque:"Frente al orden frío del neoclasicismo y la razón ilustrada, los románticos exaltan el sentimiento, el individuo y la libertad, en una Europa sacudida por revoluciones y guerras de independencia.",obras:[
+{t:"El 3 de mayo en Madrid (Los fusilamientos)",a:"Francisco de Goya",f:"1814",d:"Museo del Prado, Madrid",mirar:"Los soldados franceses, sin rostro, forman una máquina de matar; el hombre de camisa blanca abre los brazos iluminado por un farol.",epoca:"Represión tras el levantamiento del 2 de mayo de 1808: la guerra vista desde las víctimas, no desde los héroes.",s:"El tres de mayo de 1808 en Madrid"},
+{t:"Caminante sobre un mar de nubes",a:"Caspar David Friedrich",f:"c. 1818",d:"Kunsthalle de Hamburgo",mirar:"Un hombre de espaldas, en lo alto de una roca, contempla un paisaje inmenso cubierto de niebla.",epoca:"Lo sublime: el individuo pequeño frente a la naturaleza grandiosa, entre el asombro y el vértigo.",s:"Caminante sobre un mar de nubes"},
+{t:"La libertad guiando al pueblo",a:"Eugène Delacroix",f:"1830",d:"Museo del Louvre, París",mirar:"Una mujer alegórica con la bandera tricolor avanza sobre barricadas y cadáveres, seguida por un burgués con sombrero de copa, un obrero y un niño.",epoca:"Pinta la revolución de julio de 1830 en París, no la de 1789: el pueblo unido contra el absolutismo restaurado.",s:"La libertad guiando al pueblo"}]},
+{n:"Realismo",f:"c. 1848 – 1880",rasgos:["Vida cotidiana","Trabajadores y campesinos","Sin idealizar","Compromiso social"],porque:"Tras las revoluciones de 1848 y con la industrialización, la cuestión social está en el centro. Courbet declara que solo pinta lo que ve: nada de ángeles ni de héroes antiguos.",obras:[
+{t:"Un entierro en Ornans",a:"Gustave Courbet",f:"1849–1850",d:"Museo de Orsay, París",mirar:"Un entierro de pueblo en un lienzo gigante, el tamaño reservado hasta entonces a la historia y la religión, con vecinos corrientes y sin emoción teatral.",epoca:"Escándalo en París: la gente común merece el mismo protagonismo que reyes y santos.",s:"Un entierro en Ornans"},
+{t:"Las espigadoras",a:"Jean-François Millet",f:"1857",d:"Museo de Orsay, París",mirar:"Tres campesinas encorvadas recogen las espigas sobrantes; al fondo, la abundante cosecha de otros.",epoca:"La dignidad y la dureza del trabajo de los más pobres, en plena Francia industrial.",s:"Las espigadoras Millet"}]}],
+test:[{q:"¿Qué valora el Romanticismo frente a la Ilustración?",o:["La razón fría y el orden","La emoción, el individuo, la naturaleza y la libertad","La imitación exacta de Roma","La pintura de bodegones"],a:1,e:"Tras el Terror y las guerras, los románticos desconfían de la razón pura y exaltan el sentimiento, la nación y la naturaleza sublime."},
+{q:"Según Marx, ¿qué mueve la historia?",o:["El Espíritu absoluto","Los grandes hombres","Las condiciones económicas y la lucha de clases","La voluntad de Dios"],a:2,e:"Marx da la vuelta a Hegel: no son las ideas sino la economía la que determina la sociedad, y la historia avanza por el conflicto entre clases."},
+{q:"¿Qué acontecimiento pinta Delacroix en La libertad guiando al pueblo?",o:["La toma de la Bastilla de 1789","La revolución de julio de 1830 en París","La batalla de Waterloo","La Comuna de París de 1871"],a:1,e:"Es una trampa frecuente: no es 1789, sino la revolución de 1830 que derribó a Carlos X."},
+{q:"¿Qué buscaba el Realismo de Courbet?",o:["Pintar escenas mitológicas","Pintar la vida real y a la gente corriente sin idealizar","Captar la luz al aire libre","Representar sueños"],a:1,e:"Courbet llevó a gran formato escenas de gente común. Fue una ruptura con la jerarquía académica de temas."},
+{q:"¿Qué representa Friedrich en el Caminante sobre un mar de nubes?",o:["Una batalla napoleónica","Lo sublime: el individuo ante la inmensidad de la naturaleza","Una fábrica inglesa","Un retrato de la corte"],a:1,e:"La figura de espaldas nos invita a ocupar su lugar frente a un paisaje que asombra y sobrecoge: es la idea romántica de lo sublime."}]},
+
+{id:"findesiglo",n:"Fin de siglo",f:"1870 – 1914",
+q:"¿Qué queda cuando caen las viejas certezas?",
+intro:"Electricidad, grandes ciudades, la Belle Époque… y debajo, inquietud. La fotografía ya registra la realidad, así que los pintores captan la luz, la emoción y la estructura. Nietzsche anuncia la «muerte de Dios» y Freud descubre el inconsciente.",
+ctx:[["c. 1870","Segunda revolución industrial: electricidad, acero, petróleo, química. Nacen las grandes empresas y la sociedad de masas."],["1853–1870","Haussmann transforma París: bulevares, cafés, ocio burgués. La vida moderna se convierte en tema artístico."],["1874","Primera exposición de los impresionistas, en el antiguo estudio del fotógrafo Nadar en París."],["1884–1885","Conferencia de Berlín: las potencias europeas se reparten África. Imperialismo."],["1895–1900","Los hermanos Lumière presentan el cine (1895). Freud publica La interpretación de los sueños (1900)."],["1898","España pierde Cuba, Puerto Rico y Filipinas: crisis nacional y Generación del 98."],["1914","Estalla la Primera Guerra Mundial."]],
+why:["La ciencia y la técnica avanzan como nunca, pero crece la sensación de que la vida moderna es rápida, fragmentaria y vacía. Nietzsche ve que los valores religiosos tradicionales ya no sostienen la sociedad; Freud muestra que ni siquiera somos dueños de nuestra propia mente.","En pintura, la fotografía libera a los artistas de copiar la realidad. Los tubos de pintura y el tren les permiten pintar al aire libre. Los impresionistas captan la luz cambiante y la vida moderna de París; influye también la estampa japonesa, que llega con la apertura de Japón.","Los postimpresionistas van más allá de la impresión: Cézanne busca la estructura, Van Gogh la emoción, Gauguin el símbolo. Al mismo tiempo, el modernismo llena de curvas la arquitectura y las artes decorativas."],
+chain:[["La fotografía registra la realidad","La pintura busca otra cosa: luz, emoción, estructura"],["Tubos de pintura y ferrocarril","Pintar al aire libre (plein air)"],["Crisis de los valores tradicionales","Nietzsche: crear nuevos valores · Freud: el inconsciente"]],
+fil:[{n:"Friedrich Nietzsche",f:"1844 – 1900",cita:"Dios ha muerto.",idea:"Critica la moral cristiana como «moral de esclavos». Ante el nihilismo, propone crear nuevos valores: el superhombre, la voluntad de poder, el eterno retorno.",ctx:"La ciencia y la secularización vacían los valores tradicionales. La frase aparece en La gaya ciencia (1882)."},
+{n:"Sigmund Freud",f:"1856 – 1939",cita:"",idea:"Médico, no filósofo, pero cambió la manera de pensar al ser humano: gran parte de la mente es inconsciente y se manifiesta en sueños, lapsus y síntomas. Crea el psicoanálisis.",ctx:"La Viena burguesa y reprimida de fin de siglo. Será la base del surrealismo."},
+{n:"Henri Bergson",f:"1859 – 1941",cita:"",idea:"Distingue el tiempo del reloj del tiempo vivido (la duración), y defiende la intuición frente al análisis frío.",ctx:"Como los impresionistas, se interesa por lo fluido y cambiante de la experiencia. Premio Nobel de Literatura en 1927."},
+{n:"Miguel de Unamuno",f:"1864 – 1936",cita:"",idea:"En Del sentimiento trágico de la vida (1913) habla del choque entre la razón, que niega la inmortalidad, y el deseo de no morir. Precursor del existencialismo.",ctx:"Miembro de la Generación del 98, marcada por la crisis española tras el desastre de 1898."}],
+cor:[{n:"Impresionismo",f:"c. 1870 – 1890",rasgos:["Pintura al aire libre","Luz y color cambiantes","Pincelada suelta y visible","Sombras de color","Vida moderna"],porque:"La fotografía ya copia la realidad, así que los pintores capturan lo que la cámara de entonces no podía: la luz de un momento, el color, la atmósfera. Rechazados por el Salón oficial, se exponen por su cuenta.",obras:[
+{t:"Impresión, sol naciente",a:"Claude Monet",f:"1872",d:"Museo Marmottan Monet, París",mirar:"El puerto de Le Havre entre la bruma: unas pocas pinceladas para las barcas y un sol naranja que se refleja en el agua.",epoca:"Un crítico usó su título para burlarse del grupo, «los impresionistas», y el nombre se quedó.",s:"Impresión, sol naciente"},
+{t:"Baile en el Moulin de la Galette",a:"Pierre-Auguste Renoir",f:"1876",d:"Museo de Orsay, París",mirar:"Manchas de luz que se filtran entre los árboles sobre la gente que baila y conversa.",epoca:"El ocio de domingo en Montmartre: la vida moderna de París como tema.",s:"Baile en el Moulin de la Galette"},
+{t:"La clase de danza",a:"Edgar Degas",f:"c. 1874",d:"Museo de Orsay, París",mirar:"Encuadre descentrado, como una instantánea fotográfica; bailarinas cansadas, distraídas, rascándose la espalda.",epoca:"La influencia de la fotografía y de la estampa japonesa en la forma de encuadrar.",s:"La clase de danza Degas"}]},
+{n:"Postimpresionismo",f:"c. 1885 – 1905",rasgos:["Color expresivo","Estructura y geometría","Símbolo y emoción","Cada artista, un camino"],porque:"Parten del impresionismo pero les parece superficial: quieren algo más sólido, más emotivo o más espiritual. Abren los caminos de todas las vanguardias del siglo XX.",obras:[
+{t:"Tarde de domingo en la isla de la Grande Jatte",a:"Georges Seurat",f:"1884–1886",d:"Art Institute of Chicago",mirar:"Miles de puntos de color puro que se mezclan en el ojo del espectador. Figuras rígidas, casi geométricas.",epoca:"El puntillismo aplica las teorías científicas del color: confianza en la ciencia aplicada al arte.",s:"Tarde de domingo en la isla de la Grande Jatte"},
+{t:"La noche estrellada",a:"Vincent van Gogh",f:"1889",d:"Museo de Arte Moderno (MoMA), Nueva York",mirar:"Un cielo en remolinos, estrellas que estallan, un ciprés como una llama. Pinceladas gruesas y curvas.",epoca:"Pintada desde el sanatorio de Saint-Rémy: el color y la pincelada expresan su mundo interior. Anuncia el expresionismo.",s:"La noche estrellada"},
+{t:"La montaña Sainte-Victoire",a:"Paul Cézanne",f:"serie, c. 1885 – 1906",d:"Varias versiones en distintos museos",mirar:"El paisaje construido con planos y bloques de color, como si fuera arquitectura.",epoca:"Cézanne proponía tratar la naturaleza con el cilindro, la esfera y el cono: abre el camino al cubismo.",s:"Montaña Sainte-Victoire Cézanne"}]},
+{n:"Modernismo (Art Nouveau)",f:"c. 1890 – 1910",rasgos:["Línea curva","Formas de la naturaleza","Artes decorativas","Arte total"],porque:"Frente a la fealdad de los objetos industriales en serie, se quiere un arte bello que llegue a todo: edificios, muebles, carteles, joyas. Cada país le da un nombre: Art Nouveau, Jugendstil, Secesión, Modernisme.",obras:[
+{t:"El beso",a:"Gustav Klimt",f:"1907–1908",d:"Galería Belvedere, Viena",mirar:"Dos amantes envueltos en un manto de pan de oro con motivos geométricos y florales.",epoca:"La Secesión vienesa: lujo, erotismo y decoración en la Viena de Freud.",s:"El beso Klimt"},
+{t:"Sagrada Familia",a:"Antoni Gaudí",f:"desde 1883",d:"Barcelona",mirar:"Columnas que se ramifican como árboles y una luz de colores que filtran las vidrieras.",epoca:"El modernismo catalán, ligado a una burguesía industrial rica y al catalanismo.",s:"Sagrada Familia"}]}],
+test:[{q:"¿Por qué la fotografía influyó en el impresionismo?",o:["Porque los impresionistas pintaban sobre fotos","Porque la pintura ya no necesitaba copiar fielmente la realidad y buscó la luz y la impresión","Porque la fotografía estaba prohibida","Porque los impresionistas eran fotógrafos"],a:1,e:"Liberada de reproducir la realidad, la pintura se centró en lo que la cámara de entonces no captaba: la luz cambiante y el color."},
+{q:"¿De dónde viene el nombre «impresionismo»?",o:["De un manifiesto de Renoir","Del cuadro de Monet Impresión, sol naciente, usado con burla por un crítico","De una ley francesa","De una escuela de Londres"],a:1,e:"Un crítico se burló del grupo a partir del título de Monet en 1874, y el nombre se quedó."},
+{q:"¿Qué quiere decir Nietzsche con «Dios ha muerto»?",o:["Que ha muerto un sacerdote","Que los valores basados en la religión han perdido fuerza y hay que crear otros","Que la ciencia demostró que Dios no existe","Que Dios castigará a Europa"],a:1,e:"Es un diagnóstico cultural: la sociedad moderna ya no se sostiene en la fe, y eso abre el riesgo del nihilismo."},
+{q:"¿Qué técnica usó Seurat?",o:["Tenebrismo","Puntillismo: puntos de color puro que se mezclan en el ojo","Collage","Fresco"],a:1,e:"Seurat aplicó teorías científicas del color: el ojo mezcla los puntos y el resultado es más luminoso."},
+{q:"¿Por qué Cézanne se considera el puente hacia el cubismo?",o:["Porque pintaba bailarinas","Porque reducía la naturaleza a formas geométricas","Porque usaba pan de oro","Porque fundó el dadaísmo"],a:1,e:"Construía el paisaje con planos y volúmenes simples. Picasso y Braque partieron de ahí."},
+{q:"¿Cómo se llama el modernismo en Francia?",o:["Art Nouveau","Bauhaus","Pop art","Rococó"],a:0,e:"Art Nouveau en Francia y Bélgica, Jugendstil en Alemania, Secesión en Viena y Modernisme en Cataluña."}]},
+
+{id:"vanguardias",n:"Vanguardias y entreguerras",f:"1905 – 1945",
+q:"¿Cómo representar un mundo que se ha roto?",
+intro:"Dos guerras mundiales, revoluciones, crisis económica y totalitarismos. El arte rompe todas las reglas: deforma, fragmenta, provoca y explora los sueños. La filosofía se pregunta por el lenguaje, la existencia y la sociedad de masas.",
+ctx:[["1905–1907","Escándalo de los fauvistas en el Salón de Otoño de París (1905). Picasso pinta Las señoritas de Aviñón (1907). Einstein publica la relatividad especial (1905)."],["1914–1918","Primera Guerra Mundial: trincheras, gas, ametralladoras. Millones de muertos en una guerra industrial."],["1917","Revolución rusa: los bolcheviques toman el poder."],["1922–1933","Ascenso de los totalitarismos: Mussolini en Italia (1922), Hitler en Alemania (1933)."],["1929","Crack de Wall Street y Gran Depresión."],["1936–1939","Guerra Civil española. En 1937, la aviación alemana e italiana bombardea Gernika."],["1939–1945","Segunda Guerra Mundial y Holocausto."]],
+why:["La Primera Guerra Mundial destruye la fe en el progreso: la ciencia y la técnica han servido para matar a escala industrial. Ya no tiene sentido pintar el mundo como si fuera armonioso.","Cada vanguardia responde a su manera: el expresionismo grita angustia; el cubismo rompe la perspectiva única, como la física rompe el tiempo y el espacio absolutos; el futurismo adora la máquina; el dadaísmo responde al absurdo de la guerra con más absurdo; el surrealismo explora el inconsciente de Freud; la abstracción deja de representar.","Los filósofos también buscan nuevas bases. Ortega analiza a las masas y el arte nuevo, Wittgenstein los límites del lenguaje, Heidegger la existencia y la muerte, y Benjamin qué le pasa al arte cuando puede copiarse infinitas veces."],
+chain:[["Freud y el inconsciente","Surrealismo: sueños y escritura automática"],["La matanza de la Primera Guerra Mundial","Dadá: el absurdo y el antiarte como protesta"],["Cézanne y la nueva física","Cubismo: varios puntos de vista a la vez"]],
+fil:[{n:"José Ortega y Gasset",f:"1883 – 1955",cita:"Yo soy yo y mi circunstancia.",idea:"No se entiende a una persona sin su contexto. En La rebelión de las masas (1930) analiza al «hombre masa»; en La deshumanización del arte (1925) explica las vanguardias.",ctx:"Testigo de la irrupción de las masas en la política y de un arte nuevo que el gran público no entiende."},
+{n:"Ludwig Wittgenstein",f:"1889 – 1951",cita:"De lo que no se puede hablar, hay que callar.",idea:"En el Tractatus (1921) estudia la relación entre lenguaje y mundo: muchos problemas filosóficos nacen de usar mal el lenguaje.",ctx:"Escribió buena parte del Tractatus como soldado en la Primera Guerra Mundial."},
+{n:"Martin Heidegger",f:"1889 – 1976",cita:"",idea:"En Ser y tiempo (1927) describe al ser humano como un ser arrojado al mundo, que vive con angustia y es «ser para la muerte». Muy influyente en el existencialismo.",ctx:"La crisis de entreguerras. Polémico: se afilió al partido nazi en 1933 y fue rector bajo el régimen."},
+{n:"Walter Benjamin",f:"1892 – 1940",cita:"",idea:"En La obra de arte en la época de su reproductibilidad técnica (1936) explica que la fotografía y el cine hacen perder al arte su «aura» de obra única.",ctx:"Judío alemán, murió en Portbou en 1940 huyendo de los nazis."}],
+cor:[{n:"Fauvismo",f:"1905 – 1908",rasgos:["Color puro y arbitrario","Pincelada violenta","Formas simplificadas"],porque:"Un crítico los llamó «fieras» (fauves). Siguen a Van Gogh y Gauguin: el color ya no tiene que ser el real, sino expresar.",obras:[
+{t:"Mujer con sombrero",a:"Henri Matisse",f:"1905",d:"Museo de Arte Moderno de San Francisco",mirar:"Un retrato de su mujer con la cara en verdes, malvas y naranjas. Nada es del color «correcto».",epoca:"Escándalo en el Salón de Otoño de 1905: el color se libera de la realidad.",s:"Mujer con sombrero Matisse"}]},
+{n:"Expresionismo",f:"c. 1905 – 1925",rasgos:["Deformación","Colores violentos","Angustia interior","Crítica de la ciudad moderna"],porque:"Sobre todo en Alemania y el norte de Europa: la gran ciudad, la soledad y la llegada de la guerra provocan ansiedad, y el arte la expresa deformando formas y colores. El noruego Munch es su gran precursor.",obras:[
+{t:"El grito",a:"Edvard Munch",f:"1893",d:"Galería Nacional y Museo Munch, Oslo",mirar:"Una figura casi calavera se tapa los oídos bajo un cielo rojo ondulante; el paisaje entero parece vibrar.",epoca:"La angustia existencial del hombre moderno, años antes de que estallen las guerras.",s:"El grito Munch"},
+{t:"Calle, Berlín",a:"Ernst Ludwig Kirchner",f:"1913",d:"MoMA, Nueva York",mirar:"Figuras alargadas y angulosas, colores ácidos, una multitud que no se mira.",epoca:"La gran ciudad como lugar de soledad y artificio justo antes de la Primera Guerra Mundial.",s:"Kirchner Berlin Street Scene"}]},
+{n:"Cubismo",f:"1907 – 1914 (y su influencia posterior)",rasgos:["Formas geométricas","Varios puntos de vista a la vez","Sin perspectiva única","Collage"],porque:"Siguiendo a Cézanne, Picasso y Braque descomponen los objetos para mostrarlos desde varios ángulos a la vez. Es una época en que la física también rompe la idea de un espacio único y absoluto.",obras:[
+{t:"Las señoritas de Aviñón",a:"Pablo Picasso",f:"1907",d:"MoMA, Nueva York",mirar:"Cinco mujeres de cuerpos angulosos; algunos rostros parecen máscaras africanas e ibéricas. Ojos y narices vistos de frente y de perfil a la vez.",epoca:"Ruptura total con cinco siglos de perspectiva renacentista. La influencia del arte africano llega a París con el colonialismo.",s:"Las señoritas de Avignon"},
+{t:"Guernica",a:"Pablo Picasso",f:"1937",d:"Museo Reina Sofía, Madrid",mirar:"Blanco, negro y gris; una madre con su hijo muerto, un caballo herido, un toro, una bombilla-ojo. Usa el lenguaje cubista y expresionista para el horror.",epoca:"Encargado para el pabellón de la República española en la Exposición de París, tras el bombardeo de Gernika en la Guerra Civil.",s:"Guernica Picasso"}]},
+{n:"Futurismo",f:"1909 – 1916",rasgos:["Velocidad","Máquina y ciudad","Movimiento","Exaltación de la guerra"],porque:"En una Italia que se siente atrasada, Marinetti publica el Manifiesto futurista (1909): hay que destruir los museos y celebrar el coche, la velocidad y la guerra. Muchos futuristas acabarán cerca del fascismo.",obras:[
+{t:"Formas únicas de continuidad en el espacio",a:"Umberto Boccioni",f:"1913",d:"Vaciados en bronce en varios museos (MoMA, Tate…)",mirar:"Una figura que camina deshecha por el viento y la velocidad: no se representa un cuerpo, sino su movimiento.",epoca:"La fascinación por la máquina y el dinamismo de la vida moderna.",s:"Formas únicas de continuidad en el espacio"}]},
+{n:"Dadaísmo",f:"1916 – 1923",rasgos:["Antiarte","Absurdo y provocación","Azar","Ready-made: objetos cotidianos como arte"],porque:"Nace en 1916 en el Cabaret Voltaire de Zúrich, entre artistas que huían de la guerra. Si la razón y la cultura europeas han llevado a la matanza, Dadá responde negando el arte mismo.",obras:[
+{t:"Fuente",a:"Marcel Duchamp",f:"1917",d:"Original perdido; réplicas autorizadas de 1964 en varios museos",mirar:"Un urinario de serie, girado y firmado «R. Mutt 1917».",epoca:"Pregunta qué hace que algo sea arte: ¿el objeto o la decisión del artista? Cambió el arte del siglo XX.",s:"Fuente Duchamp"}]},
+{n:"Surrealismo",f:"1924 – años 40",rasgos:["Sueños e inconsciente","Imágenes imposibles","Escritura y dibujo automáticos","Humor y erotismo"],porque:"André Breton publica el Manifiesto del surrealismo en 1924, inspirado en Freud: hay que liberar el inconsciente, lo que pensamos sin el control de la razón.",obras:[
+{t:"La persistencia de la memoria",a:"Salvador Dalí",f:"1931",d:"MoMA, Nueva York",mirar:"Relojes blandos que se derriten sobre un paisaje del cabo de Creus; una figura extraña duerme en el centro.",epoca:"El tiempo del sueño no es el del reloj. Dalí pintaba sus delirios con una técnica minuciosa y realista.",s:"La persistencia de la memoria"},
+{t:"La traición de las imágenes",a:"René Magritte",f:"1929",d:"Museo de Arte del Condado de Los Ángeles (LACMA)",mirar:"Una pipa perfectamente pintada y debajo la frase «Esto no es una pipa».",epoca:"Tiene razón: es un cuadro de una pipa. Juega con la relación entre imagen, palabra y realidad, el mismo tema que preocupa a Wittgenstein.",s:"La traición de las imágenes Magritte"},
+{t:"Carnaval de Arlequín",a:"Joan Miró",f:"1924–1925",d:"Buffalo AKG Art Museum, Nueva York",mirar:"Un mundo de seres diminutos, signos y formas de colores que flotan y bailan.",epoca:"El surrealismo más poético y cercano a la abstracción. Miró decía que lo pintó pasando hambre, entre alucinaciones.",s:"Carnaval de Arlequín Miró"}]},
+{n:"Abstracción",f:"c. 1910 – 1940",rasgos:["Sin objetos reconocibles","Color y forma por sí mismos","Espiritualidad o geometría pura"],porque:"Si la fotografía y el cine ya representan el mundo, la pintura puede dejar de hacerlo. Kandinsky busca una pintura como la música, que emocione sin contar nada; Mondrian, un orden universal hecho de líneas y colores primarios.",obras:[
+{t:"Composición VII",a:"Vasili Kandinsky",f:"1913",d:"Galería Tretiakov, Moscú",mirar:"Un torbellino de colores y líneas sin ningún objeto reconocible.",epoca:"Kandinsky defendía lo espiritual en el arte frente al materialismo de su época.",s:"Composición VII Kandinsky"},
+{t:"Composición con rojo, amarillo y azul",a:"Piet Mondrian",f:"1930",d:"Kunsthaus de Zúrich",mirar:"Líneas negras rectas y planos de colores primarios sobre fondo blanco.",epoca:"Neoplasticismo: buscar la armonía universal en lo más simple, tras el caos de la guerra.",s:"Composición con rojo, amarillo y azul Mondrian"}]}],
+test:[{q:"¿Qué influencia fue decisiva para el surrealismo?",o:["La teoría de la evolución de Darwin","El psicoanálisis de Freud y el inconsciente","El Manifiesto comunista","La perspectiva renacentista"],a:1,e:"Breton había leído a Freud: el surrealismo quiere liberar los sueños y el inconsciente del control de la razón."},
+{q:"¿Por qué nace el dadaísmo?",o:["Para celebrar la tecnología","Como protesta absurda contra la cultura que había llevado a la matanza de la guerra","Para recuperar el arte griego","Por encargo de la Iglesia"],a:1,e:"Nació en Zúrich en 1916, en plena guerra. Si la razón había llevado a la matanza, Dadá respondía con el absurdo y el antiarte."},
+{q:"¿Qué caracteriza al cubismo?",o:["Colores pastel y temas galantes","Descomponer los objetos y mostrar varios puntos de vista a la vez","Pintar al aire libre","Copiar fotografías"],a:1,e:"Picasso y Braque rompen la perspectiva única del Renacimiento y muestran los objetos desde varios ángulos simultáneamente."},
+{q:"¿Qué exaltaba el futurismo?",o:["La vida rural","La velocidad, las máquinas y la modernidad","Los sueños","El pasado medieval"],a:1,e:"El Manifiesto futurista (1909) celebraba el coche, la velocidad e incluso la guerra, y pedía destruir los museos."},
+{q:"¿Qué acontecimiento denuncia el Guernica?",o:["La Primera Guerra Mundial","El bombardeo de Gernika de 1937 durante la Guerra Civil española","La Revolución rusa","La crisis de 1929"],a:1,e:"La aviación alemana e italiana, aliada de Franco, bombardeó Gernika. Picasso lo pintó para el pabellón de la República en París."},
+{q:"¿Qué significa «Yo soy yo y mi circunstancia» de Ortega?",o:["Que solo importa el individuo","Que no se puede entender a una persona separada de su contexto","Que el mundo no existe","Que hay que obedecer a las masas"],a:1,e:"Es el resumen de esta app: para entender a alguien, también a un filósofo o un artista, hay que entender su circunstancia."}]},
+
+{id:"contemporaneo",n:"Después de 1945",f:"1945 – hoy",
+q:"¿Qué sentido tiene la vida después de Auschwitz?",
+intro:"Tras el Holocausto y la bomba atómica, el mundo se divide en la Guerra Fría. Llegan la sociedad de consumo, la televisión, la descolonización, el feminismo y mayo del 68. El centro del arte pasa de París a Nueva York.",
+ctx:[["1945","Bombas atómicas sobre Hiroshima y Nagasaki. Se conoce el horror de los campos de exterminio. Se funda la ONU."],["1948","Declaración Universal de los Derechos Humanos."],["1947–1991","Guerra Fría entre Estados Unidos y la Unión Soviética."],["años 50 – 60","Sociedad de consumo: televisión, publicidad, electrodomésticos, cultura de masas."],["años 50 – 70","Descolonización de Asia y África."],["1968","Mayo francés, protestas contra la guerra de Vietnam, movimiento por los derechos civiles en EE. UU."],["1989–1991","Cae el muro de Berlín y se disuelve la URSS."]],
+why:["La razón y el progreso, que prometían liberar a la humanidad, habían conducido también a Auschwitz e Hiroshima. El existencialismo responde que no hay una naturaleza humana ni un sentido dado: somos libres y responsables de lo que hacemos.","Arendt estudia cómo personas corrientes participan en crímenes enormes. Beauvoir analiza por qué la mujer ha sido «el otro». Más tarde, Foucault muestra cómo el poder actúa en prisiones, hospitales y escuelas.","En el arte, muchos artistas europeos exiliados llegan a Nueva York. Allí nace el expresionismo abstracto, gestual y gigante. Después, el pop art convierte la publicidad y los objetos de consumo en arte, y el arte conceptual dice que la idea importa más que el objeto."],
+chain:[["Holocausto y bomba atómica","Existencialismo: libertad y responsabilidad sin garantías"],["Exilio de artistas y poder de EE. UU. en la Guerra Fría","Nueva York, capital del arte: expresionismo abstracto"],["Sociedad de consumo y medios de masas","Pop art: la lata de sopa como icono"]],
+fil:[{n:"Jean-Paul Sartre",f:"1905 – 1980",cita:"La existencia precede a la esencia.",idea:"No nacemos con una naturaleza fija: nos hacemos con nuestras elecciones. El ser humano está «condenado a ser libre» y es responsable de todo lo que hace.",ctx:"Vive la ocupación nazi de Francia. Su conferencia El existencialismo es un humanismo (1945) se convierte en un fenómeno de la posguerra."},
+{n:"Simone de Beauvoir",f:"1908 – 1986",cita:"No se nace mujer: se llega a serlo.",idea:"En El segundo sexo (1949) muestra que lo «femenino» es en gran parte una construcción social que ha hecho de la mujer «el otro» del hombre.",ctx:"Obra fundamental para el feminismo de los años 60 y 70."},
+{n:"Hannah Arendt",f:"1906 – 1975",cita:"",idea:"Estudia los totalitarismos (1951). Tras asistir al juicio de Eichmann (1961), habla de la «banalidad del mal»: grandes crímenes cometidos por personas corrientes que obedecen sin pensar.",ctx:"Judía alemana que huyó del nazismo y se exilió en Estados Unidos."},
+{n:"Michel Foucault",f:"1926 – 1984",cita:"",idea:"El poder no está solo en el Estado: actúa en prisiones, hospitales, escuelas y en lo que se considera «normal». Vigilar y castigar (1975).",ctx:"El clima crítico de mayo del 68 y la desconfianza hacia las grandes instituciones."}],
+cor:[{n:"Expresionismo abstracto",f:"c. 1943 – 1960 · Nueva York",rasgos:["Gesto y acción","Grandes formatos","Sin figuras","Emoción individual"],porque:"Con artistas europeos exiliados y el poder económico de EE. UU., Nueva York sustituye a París. Tras la guerra, pintar se convierte en un acto existencial: lo que importa es el gesto libre del individuo.",obras:[
+{t:"Ritmo de otoño (Número 30)",a:"Jackson Pollock",f:"1950",d:"Museo Metropolitano (Met), Nueva York",mirar:"Una tela enorme en el suelo cubierta de chorreones y goteos de pintura (dripping), sin centro ni figura.",epoca:"Action painting: el cuadro es el rastro de la acción del pintor, casi una danza.",s:"Autumn Rhythm Pollock"},
+{t:"Capilla Rothko",a:"Mark Rothko",f:"1971",d:"Houston, Texas",mirar:"Catorce grandes lienzos de tonos oscuros, casi negros, en un espacio octogonal para la meditación.",epoca:"Campos de color que buscan una experiencia espiritual y trágica, sin ninguna religión concreta.",s:"Capilla Rothko"}]},
+{n:"Pop art",f:"c. 1955 – 1970",rasgos:["Imágenes de consumo y publicidad","Cómic y famosos","Colores planos","Repetición y serigrafía"],porque:"La sociedad de consumo, la televisión y la publicidad lo invaden todo. El pop art usa esas imágenes, a veces para celebrarlas y a veces para criticarlas, y borra la frontera entre arte culto y cultura popular.",obras:[
+{t:"Latas de sopa Campbell",a:"Andy Warhol",f:"1962",d:"MoMA, Nueva York",mirar:"Treinta y dos lienzos casi idénticos, uno por cada sabor de sopa.",epoca:"El producto de supermercado como obra de arte: la repetición en serie de la sociedad de consumo.",s:"Latas de sopa Campbell"},
+{t:"Whaam!",a:"Roy Lichtenstein",f:"1963",d:"Tate Modern, Londres",mirar:"Un avión de combate que dispara a otro, ampliado de un cómic, con los puntos de imprenta pintados a mano.",epoca:"El lenguaje del cómic de guerra llevado al museo, en plena Guerra Fría.",s:"Whaam! Lichtenstein"}]},
+{n:"Arte conceptual",f:"desde los años 60",rasgos:["La idea por encima del objeto","Texto, fotografía e instalación","Performance","Crítica a la institución"],porque:"Siguiendo a Duchamp, muchos artistas piensan que lo esencial del arte es la idea, no el objeto bello ni la habilidad técnica. El arte se acerca a la filosofía.",obras:[
+{t:"Una y tres sillas",a:"Joseph Kosuth",f:"1965",d:"MoMA, Nueva York",mirar:"Una silla real, una fotografía de esa silla y la definición de «silla» del diccionario.",epoca:"Una pregunta casi platónica: ¿cuál de las tres es la silla de verdad? Arte como reflexión sobre el lenguaje y la representación.",s:"Una y tres sillas Kosuth"}]}],
+test:[{q:"¿Qué significa «la existencia precede a la esencia» de Sartre?",o:["Que tenemos una naturaleza fijada de antemano","Que primero existimos y luego nos hacemos con nuestras elecciones","Que la esencia está en el mundo de las Ideas","Que la vida no tiene ningún valor"],a:1,e:"Para Sartre no hay una naturaleza humana previa: somos lo que hacemos, y por eso somos responsables."},
+{q:"¿Qué es la «banalidad del mal» de Arendt?",o:["Que el mal no existe","Que grandes crímenes pueden cometerlos personas corrientes que obedecen sin pensar","Que solo los monstruos hacen el mal","Que el mal es aburrido"],a:1,e:"En el juicio a Eichmann, Arendt vio a un burócrata gris, no a un monstruo. Lo terrible es la incapacidad de pensar por uno mismo."},
+{q:"¿Qué toma el pop art como tema?",o:["Escenas bíblicas","Objetos de consumo, publicidad, cómic y famosos","Paisajes sublimes","Sueños e inconsciente"],a:1,e:"Warhol, Lichtenstein y otros convierten la cultura de masas en arte."},
+{q:"¿Por qué el centro del arte se traslada a Nueva York tras 1945?",o:["Porque París fue destruida","Por el exilio de artistas europeos y el poder económico y cultural de EE. UU.","Porque lo decidió la ONU","Porque allí se inventó la pintura al óleo"],a:1,e:"Muchos artistas huyeron del nazismo a Estados Unidos, que salió de la guerra como gran potencia."},
+{q:"¿Qué defiende el arte conceptual?",o:["Que lo importante es la técnica","Que la idea es más importante que el objeto","Que hay que pintar al aire libre","Que solo vale la escultura"],a:1,e:"Siguiendo a Duchamp, el valor de la obra está en la idea que plantea, como en Una y tres sillas de Kosuth."},
+{q:"«No se nace mujer: se llega a serlo». ¿Qué quiere decir Beauvoir?",o:["Que la biología lo decide todo","Que gran parte de lo «femenino» es una construcción social y cultural","Que las mujeres no deben estudiar","Que hombres y mujeres son iguales en todo biológicamente"],a:1,e:"El segundo sexo (1949) analiza cómo la sociedad moldea lo que se espera de una mujer."}]}
+];
+
+const ROM=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
+
+const K="agora-v1";
+let S={best:{},fallos:[],srs:{},seen:{}};
+try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+if(!S.srs)S.srs={};if(!S.seen)S.seen={};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const pad=n=>String(n).padStart(2,"0");
+const ds=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const td=()=>ds(new Date());
+const addD=n=>{const d=new Date();d.setDate(d.getDate()+n);return ds(d)};
+if(S.fallos&&S.fallos.length){S.fallos.forEach(id=>{if(!S.srs[id])S.srs[id]={b:1,due:td()}});S.fallos=[];save()}
+const INT=[0,1,3,7,14,30,90];
+const WHEN=["","mañana","en 3 días","en 1 semana","en 2 semanas","en 1 mes","en 3 meses"];
+const BOXN=["","Caja 1","Caja 2","Caja 3","Caja 4","Caja 5","Dominadas"];
+const EQ=E.flatMap(ep=>ep.test.map((t,i)=>({...t,id:ep.id+"-"+i,ep:ep.n})));
+let ALLQ=EQ;
+const byId=id=>ALLQ.find(q=>q.id===id);
+const isDue=id=>!!S.srs[id]&&S.srs[id].due<=td();
+const dueAll=()=>ALLQ.filter(q=>isDue(q.id));
+const fd=s=>{const p=s.split("-");return +p[2]+"/"+ +p[1]};
+function grade(q,right,lapsed,track,practice){
+  const c=S.srs[q.id];S.seen[q.id]=Date.now();
+  if(!right){S.srs[q.id]={b:1,due:td()};save();return S.srs[q.id]}
+  if(!c&&!track){save();return null}
+  if(practice&&c&&!lapsed&&c.due>td()){save();return {...c,kept:true}}
+  const b=lapsed?1:c?Math.min(c.b+1,6):1;
+  S.srs[q.id]={b,due:addD(INT[b])};save();return S.srs[q.id];
+}
+const app=document.getElementById("app"),hero=document.getElementById("hero");
+const wiki=s=>"https://es.wikipedia.org/w/index.php?search="+encodeURIComponent(s);
+let pend=null;
+
+function home(){
+  hero.innerHTML=`<h1>Ágora</h1><p>Historia, filosofía y arte contados juntos: primero qué pasaba, luego por qué se pensaba así, qué corrientes artísticas surgieron y qué obras dejaron. Elige una época de la línea del tiempo.</p>`;
+  const nd=dueAll().length;
+  app.innerHTML=`<div class="wrap"><div class="tl">${E.map((ep,i)=>{const b=S.best[ep.id];return `<a class="stop" href="#${ep.id}"><span class="dot">${ROM[i]}</span><div class="sbody"><small>${ep.f}</small><h2>${ep.n}</h2><p class="q">${ep.q}</p><div class="meta">${ep.cor.map(c=>`<span class="pill">${c.n}</span>`).join("")}${b!=null?`<span class="pill ${b===ep.test.length?"done":""}">Test ${b}/${ep.test.length}</span>`:""}</div></div></a>`}).join("")}</div>
+  <div class="actions"><a class="big alt" href="#repaso"><strong>Repaso del día (${nd})</strong><span>${nd?"Lo que toca repasar hoy de los tests de las épocas":"Nada pendiente para hoy"}</span></a><a class="big lite" href="#corrientes"><strong>Corrientes artísticas</strong><span>Del arte griego al arte conceptual, en orden</span></a><a class="big lite" href="#mezcla"><strong>Test mezclado</strong><span>10 preguntas al azar de todas las épocas</span></a></div></div>`;
+}
+
+function epoch(ep){
+  const i=E.indexOf(ep),prev=E[i-1],next=E[i+1];
+  hero.innerHTML=`<div class="top"><a href="#inicio">← Línea del tiempo</a><span>${ROM[i]} / ${E.length}</span></div><div class="ehead"><h1>${ep.n}</h1></div><div class="dates">${ep.f}</div><p class="q">${ep.q}</p><p>${ep.intro}</p>`;
+  const tabs=[["ctx","1 · Contexto"],["why","2 · Por qué se pensaba así"],["fil","3 · Filósofos"],["arte","4 · Corrientes y obras"],["test","5 · Test"]];
+  app.innerHTML=`<nav class="tabs"><div class="wrap scroll">${tabs.map(t=>`<a href="#${ep.id}" data-go="s-${t[0]}">${t[1]}</a>`).join("")}</div></nav>
+  <div class="wrap">
+  <section class="s" id="s-ctx"><h2>Qué estaba pasando</h2><p class="lead">Los hechos que hay que tener en la cabeza antes de leer a ningún filósofo.</p>${ep.ctx.map(c=>`<div class="ev"><b>${c[0]}</b><div>${c[1]}</div></div>`).join("")}</section>
+  <section class="s why" id="s-why"><h2>Por qué se pensaba así</h2><p class="lead">El puente entre los hechos y las ideas.</p>${ep.why.map(p=>`<p>${p}</p>`).join("")}<div class="chain">${ep.chain.map(c=>`<div class="link"><div>${c[0]}</div><i>→</i><div>${c[1]}</div></div>`).join("")}</div></section>
+  <section class="s" id="s-fil"><h2>Filósofos y sus ideas</h2><p class="lead">Cada idea, con la parte de su época que la explica.</p><div class="cards">${ep.fil.map(f=>`<article class="card"><h3>${f.n}</h3><div class="sub">${f.f}</div>${f.cita?`<blockquote>«${f.cita}»</blockquote>`:""}<h4>Idea clave</h4><p>${f.idea}</p><h4>Por qué en su época</h4><p>${f.ctx}</p></article>`).join("")}</div></section>
+  <section class="s" id="s-arte"><h2>Corrientes artísticas y obras</h2><p class="lead">Cada corriente, con sus rasgos, por qué surge en ese momento y sus obras clave. Abre cada obra con el enlace y fíjate en lo que se indica.</p>
+  ${ep.cor.length>1?`<div class="movnav">${ep.cor.map((c,k)=>`<button data-go="m-${k}">${c.n}</button>`).join("")}</div>`:""}
+  ${ep.cor.map((c,k)=>`<div class="mov" id="m-${k}"><div class="movh"><h3>${c.n}</h3><div class="sub">${c.f}</div><div class="chips">${c.rasgos.map(r=>`<span>${r}</span>`).join("")}</div><h4>Por qué surge</h4><p>${c.porque}</p></div><div class="cards">${c.obras.map(a=>`<article class="card"><h3>${a.t}</h3><div class="sub">${a.a} · ${a.f}<br>${a.d}</div><h4>Qué mirar</h4><p>${a.mirar}</p><h4>Qué dice de su época</h4><p>${a.epoca}</p><a class="ver" href="${wiki(a.s)}" target="_blank" rel="noopener">Ver la obra ↗</a></article>`).join("")}</div></div>`).join("")}</section>
+  <section class="s" id="s-test"><h2>Test: ${ep.n}</h2><p class="lead">Las preguntas mezclan hechos, ideas y arte. Las que falles entran en tu repaso espaciado.</p><div id="qz"></div></section>
+  <div class="enav">${prev?`<a href="#${prev.id}">← ${prev.n}</a>`:"<span></span>"}${next?`<a href="#${next.id}">${next.n} →</a>`:`<a href="#mezcla">Test mezclado →</a>`}</div></div>`;
+  app.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",ev=>{ev.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:"smooth"})}));
+  quiz(ep.test.map((t,k)=>({...t,id:ep.id+"-"+k,ep:ep.n})),document.getElementById("qz"),{mode:"test",ep:ep.id});
+}
+
+function corrientes(){
+  hero.innerHTML=`<div class="top"><a href="#inicio">← Línea del tiempo</a></div><h1>Corrientes artísticas</h1><p>Todas las corrientes en orden cronológico. Toca una para verla dentro de su época, con el contexto que la explica y sus obras.</p>`;
+  app.innerHTML=`<div class="wrap" style="padding-bottom:50px">${E.map((ep,i)=>`<div class="era">${ROM[i]} · ${ep.n} · ${ep.f}</div><div class="cgrid">${ep.cor.map((c,k)=>`<article class="card"><h3>${c.n}</h3><div class="sub">${c.f}</div><p>${c.rasgos.join(" · ")}</p><ul>${c.obras.map(o=>`<li>${o.t} <span class="sub">(${o.a})</span></li>`).join("")}</ul><a class="ver" href="#${ep.id}" data-k="${k}">Ver en su época →</a></article>`).join("")}</div>`).join("")}</div>`;
+  app.querySelectorAll("[data-k]").forEach(a=>a.addEventListener("click",()=>{pend="m-"+a.dataset.k}));
+}
+
+const METHOD=`<div class="steps"><div><b>Fallas</b>La pregunta vuelve a la caja 1 y te la repito en esta misma ronda, unas preguntas después.</div><div><b>Empiezas</b>Toda pregunta nueva entra en la caja 1.</div><div><b>Aciertas</b>Sube una caja y vuelve más tarde: mañana, a los 3 días, a la semana, a las 2 semanas, al mes.</div><div><b>Dominada</b>Tras la caja 5 solo reaparece cada 3 meses para que no se olvide. Si la fallas, vuelve a empezar.</div></div>`;
+function special(kind){
+  const rep=kind==="repaso";
+  hero.innerHTML=`<div class="top"><a href="#inicio">← Línea del tiempo</a></div><h1>${rep?"Repaso del día":"Test mezclado"}</h1><p>${rep?"Las preguntas de los tests de las épocas que te tocan hoy según la repetición espaciada. Si aciertas, se alejan en el tiempo; si fallas, vuelven a empezar.":"Diez preguntas al azar de todas las épocas, para conectar unas con otras."}</p>`;
+  app.innerHTML=`<div class="wrap" style="padding-bottom:50px"><section class="s"><div id="qz"></div>${rep?`<h3 class="h3s">Cómo funciona</h3>${METHOD}`:""}</section></div>`;
+  const box=document.getElementById("qz");
+  const list=rep?shuffle(dueAll()).slice(0,20):shuffle(EQ.slice()).slice(0,10);
+  if(!list.length){
+    const tm=Object.values(S.srs).filter(v=>v.due===addD(1)).length;
+    box.innerHTML=`<div class="quiz"><h3>Nada pendiente para hoy.</h3><p>${tm?`Mañana te tocan ${tm} preguntas.`:"Haz los tests de las épocas y lo que falles aparecerá aquí cuando toque."}</p><a class="ghost" href="#inicio">Línea del tiempo</a></div>`;return}
+  quiz(list,box,rep?{mode:"srs",track:true,back:()=>special("repaso")}:{mode:"test"});
+}
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function quiz(list0,box,opt){
+  let list=list0.slice(),i=0,ok=0,wrong=[];
+  const n0=list0.length,lapsed=new Set(),reps={},srs=opt.mode==="srs";
+  const show=()=>{
+    const q=list[i],ord=shuffle(q.o.map((_,k)=>k));
+    const tag=opt.ep?"":`<span class="tag">${q.ep}</span>`;
+    box.innerHTML=`<div class="quiz"><div class="prog"><span>Pregunta ${i+1} de ${list.length}</span><span>${ok} aciertos</span></div><div class="bar"><i style="width:${i/list.length*100}%"></i></div>${tag}${q.again?`<span class="tag again">Otra vez</span>`:""}<h3>${esc(q.q)}</h3>${ord.map(k=>`<button class="opt" data-k="${k}">${esc(q.o[k])}</button>`).join("")}<div id="fb"></div></div>`;
+    box.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>answer(+b.dataset.k)));
+  };
+  const answer=k=>{
+    const q=list[i],right=k===q.a;
+    box.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const n=+b.dataset.k;if(n===q.a)b.classList.add("ok");else if(n===k)b.classList.add("bad")});
+    const st=grade(q,right,lapsed.has(q.id),!!opt.track,!!opt.practice);
+    let note="";
+    if(right){if(!q.again)ok++;if(st&&st.kept)note=`Práctica: se queda en la ${BOXN[st.b].toLowerCase()} · le toca el ${fd(st.due)}.`;else if(st)note=st.b===6?"¡Dominada! Volverá dentro de 3 meses.":`Pasa a la ${BOXN[st.b].toLowerCase()} · vuelve ${WHEN[st.b]}.`}
+    else{
+      lapsed.add(q.id);if(!q.again)wrong.push(q);
+      if(srs&&(reps[q.id]||0)<2){reps[q.id]=(reps[q.id]||0)+1;list.splice(Math.min(i+4,list.length),0,{...q,again:true});note="Vuelve a la caja 1. Te la repito dentro de unas preguntas."}
+      else note="Vuelve a la caja 1: aparecerá en tu repaso de hoy.";
+    }
+    const last=i===list.length-1;
+    box.querySelector("#fb").innerHTML=`<div class="exp"><strong style="color:var(--${right?"ok":"bad"})">${right?"¡Correcto!":"No era esa."}</strong>${esc(q.e)}${note?`<div class="note">${note}</div>`:""}</div><button class="next">${last?"Ver resultado":"Siguiente"}</button>`;
+    const nb=box.querySelector(".next");nb.focus();
+    nb.addEventListener("click",()=>{if(last)end();else{i++;show()}});
+  };
+  const end=()=>{
+    if(opt.ep){const b=S.best[opt.ep];if(b==null||ok>b)S.best[opt.ep]=ok;save()}
+    const msg=ok===n0?"Perfecto, todas a la primera.":ok>=n0*0.6?"Bien. Las falladas ya están programadas para volver.":srs?"Normal al principio: con las repeticiones se irán quedando.":"Vuelve a leer el contexto y el «por qué»: ahí está la clave.";
+    box.innerHTML=`<div class="quiz"><div class="score">${ok}/${n0}</div><p>Aciertos a la primera. ${msg}</p>${wrong.length?`<h4>Falladas (las verás de nuevo)</h4><ul>${wrong.map(w=>`<li>${esc(w.q)} <b>${esc(w.o[w.a])}</b></li>`).join("")}</ul>`:""}${opt.more?`<button class="next" id="more" style="margin-right:8px">Seguir practicando</button>`:""}${opt.back?`<button class="ghost" id="again">Volver al panel</button>`:`<button class="ghost" id="again">Repetir</button>`}${!opt.back&&wrong.length?`<a class="ghost" href="#repaso">Ir al repaso</a>`:""}</div>`;
+    if(opt.more)box.querySelector("#more").addEventListener("click",()=>{opt.more();scrollTo(0,0)});
+    box.querySelector("#again").addEventListener("click",()=>{
+      if(opt.back){opt.back();scrollTo(0,0);return}
+      i=0;ok=0;wrong=[];lapsed.clear();
+      list=opt.ep?list0.slice():shuffle(EQ.slice()).slice(0,10);
+      show();
+    });
+  };
+  show();
+}
+
+function route(){
+  const h=location.hash.slice(1);
+  const ep=E.find(e=>e.id===h);
+  if(ep)epoch(ep);else if(h==="repaso"||h==="mezcla")special(h);else if(h==="corrientes")corrientes();else home();
+  const cur=ep?"inicio":(["repaso","corrientes"].includes(h)?h:"inicio");
+  document.querySelectorAll(".gnav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur));
+  const t=pend&&document.getElementById(pend);pend=null;
+  if(t)setTimeout(()=>t.scrollIntoView(),30);else scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+route();
+}
+
+</script>
+</body>
+</html>
