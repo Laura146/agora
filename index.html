@@ -128,6 +128,33 @@ section.s>h2{font-size:30px;margin-bottom:6px}
 .steps div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
 .steps b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:20px;color:var(--red)}
 .again{margin-left:10px;color:var(--bad);font-weight:600}
+.lk{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-decoration-thickness:2px;text-underline-offset:3px;text-align:inherit;display:inline}
+.lk:hover{text-decoration-color:currentColor}
+.hlk{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.hlk::after{content:" ›";color:var(--acc)}
+.hlk:hover{color:var(--acc)}
+.evb{width:100%;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:0}
+.evb:hover{background:var(--card)}
+.mas{display:block;margin-top:4px;color:var(--acc);font-weight:600;font-size:14px}
+.mas2{display:inline-block;margin-top:10px;background:none;border:0;padding:10px 0;min-height:44px;color:var(--acc);font-weight:600;text-align:left}
+#sheet{position:fixed;inset:0;z-index:50;display:none}
+#sheet.on{display:block}
+.sbg{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.spanel{position:absolute;left:0;right:0;bottom:0;height:92vh;height:92dvh;background:var(--bg);color:var(--ink);border-radius:18px 18px 0 0;display:flex;flex-direction:column;outline:0;box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+@media (min-width:760px){.spanel{left:50%;right:auto;bottom:auto;top:5vh;transform:translateX(-50%);width:min(720px,92vw);height:auto;max-height:90vh;border-radius:16px}}
+.shead{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);flex:none}
+.sbtn{min-width:44px;min-height:44px;border:0;background:var(--card);color:var(--ink);border-radius:10px;font-size:26px;line-height:1}
+.sbc{flex:1;color:var(--mute);font-size:13px}
+.sbody2{overflow-y:auto;padding:18px 20px 40px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.sbody2 h2{font-size:clamp(26px,6vw,34px);color:var(--red)}
+.sbody2 .sub{margin:6px 0 4px}
+.sbody2 h4{margin:20px 0 4px;font-size:13px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.sbody2 p{margin:4px 0;max-width:68ch}
+.sbody2 blockquote{margin:14px 0;padding:8px 12px;border-left:3px solid var(--acc);font-style:italic}
+.rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.relb{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;text-align:left}
+.relb:hover{border-color:var(--acc);color:var(--acc)}
+html.noscroll,html.noscroll body{overflow:hidden}
 
 </style>
 
@@ -394,7 +421,836 @@ function grade(q,right,lapsed,track,practice){
   S.srs[q.id]={b,due:addD(INT[b])};save();return S.srs[q.id];
 }
 const app=document.getElementById("app"),hero=document.getElementById("hero");
-const wiki=s=>"https://es.wikipedia.org/w/index.php?search="+encodeURIComponent(s);
+const F={},EV={};
+Object.assign(F,{
+"Protágoras":{s:"c. 485 – 411 a.C. · sofista griego",p:[
+["Vida y contexto","Nació en Abdera, en el norte de Grecia, y fue el sofista más famoso de su tiempo. Viajaba de ciudad en ciudad y cobraba por enseñar a hablar en público. En Atenas fue amigo de Pericles, que le encargó redactar las leyes de Turios, una colonia fundada por los atenienses en el sur de Italia."],
+["Ideas principales","Su frase «el hombre es la medida de todas las cosas» resume su relativismo: lo que es verdad o bueno depende de quien juzga. Si a uno el viento le parece frío y a otro templado, ninguno se equivoca. Sobre los dioses fue agnóstico: decía que no podía saber si existen, porque el asunto es oscuro y la vida, breve. Defendía que la virtud política se puede enseñar, lo que encajaba con una democracia en la que cualquier ciudadano podía hablar en la asamblea."],
+["Obras","Sus libros se han perdido. Lo conocemos sobre todo por los diálogos de Platón Protágoras y Teeteto, escritos por un rival que no compartía sus ideas."],
+["Influencia","Planteó una pregunta que sigue viva: ¿hay verdades válidas para todos o cada cultura tiene las suyas? Contra su relativismo reaccionaron Sócrates y Platón."]],r:["Sócrates","Sofistas","Democracia ateniense"]},
+
+"Sócrates":{s:"470 – 399 a.C. · filósofo ateniense",p:[
+["Vida y contexto","Hijo de un escultor y de una partera, vivió siempre en Atenas, salvo cuando combatió como soldado en la guerra del Peloponeso. Pasaba el día en el ágora conversando con quien quisiera. No cobraba, a diferencia de los sofistas, y no escribió nada. En el 399 a.C. fue acusado de no honrar a los dioses de la ciudad y de corromper a los jóvenes; condenado a muerte, se negó a huir y bebió la cicuta."],
+["Ideas principales","Su método era preguntar. Primero mostraba a su interlocutor que no sabía lo que creía saber (la ironía socrática); después le ayudaba a llegar por sí mismo a una definición mejor, como una partera ayuda a dar a luz: la mayéutica. Buscaba definiciones universales de la justicia, la valentía o la piedad. Pensaba que nadie hace el mal a sabiendas: quien conoce de verdad el bien, lo hace (intelectualismo moral). Por eso cuidar el alma consiste en examinar la propia vida: «una vida sin examen no merece ser vivida»."],
+["Obras","No escribió. Lo conocemos por los diálogos de Platón (Apología, Critón, Fedón…), por Jenofonte y por la burla que le dedicó Aristófanes en la comedia Las nubes."],
+["Influencia","Marca un antes y un después: a los filósofos anteriores se les llama presocráticos. Casi todas las escuelas griegas posteriores se declararon herederas suyas."]],r:["Platón","Mayéutica","Intelectualismo moral","Sofistas"]},
+
+"Platón":{s:"427 – 347 a.C. · filósofo ateniense",p:[
+["Vida y contexto","De familia aristocrática, quiso dedicarse a la política, pero la condena de su maestro Sócrates le hizo desconfiar de la democracia. Viajó por el Mediterráneo y en Sicilia intentó, sin éxito, convertir al tirano de Siracusa en un gobernante filósofo. Hacia el 387 a.C. fundó en Atenas la Academia, la primera gran escuela de filosofía, que funcionó durante siglos."],
+["Ideas principales","Distingue dos mundos. El mundo sensible, el que vemos, cambia y es una copia imperfecta. El mundo de las Ideas contiene los modelos eternos y perfectos: la Justicia, la Belleza, el Bien. Conocer es recordar esas Ideas, que el alma contempló antes de nacer. El mito de la caverna lo cuenta con una imagen: vivimos como prisioneros que solo ven sombras, y la filosofía es salir a la luz. En La República describe una ciudad justa con tres clases: gobernantes filósofos, guardianes y productores, igual que el alma tiene razón, ánimo y deseo."],
+["Obras","Escribió diálogos, casi siempre con Sócrates como protagonista: Apología, Banquete, Fedón, República, Fedro, Timeo y Leyes, entre otros."],
+["Influencia","Alfred North Whitehead dijo que toda la filosofía occidental es una serie de notas a pie de página de Platón. Su influencia llega al cristianismo a través de San Agustín y al Renacimiento a través del neoplatonismo."]],r:["Sócrates","Aristóteles","Teoría de las Ideas","Mito de la caverna","Neoplatonismo"]},
+
+"Aristóteles":{s:"384 – 322 a.C. · filósofo griego",p:[
+["Vida y contexto","Nació en Estagira, en Macedonia, hijo de un médico. Estudió veinte años en la Academia de Platón. Fue preceptor del joven Alejandro Magno y en el 335 a.C. fundó en Atenas su propia escuela, el Liceo. Sus seguidores se llamaron peripatéticos porque discutían paseando."],
+["Ideas principales","Rechaza el mundo separado de las Ideas: la forma está en las cosas mismas, unida a la materia. Todo lo que cambia pasa de lo que puede ser (potencia) a lo que es (acto) y tiene una finalidad. El conocimiento empieza por los sentidos. Creó la lógica como herramienta del pensamiento, con el silogismo. En ética, la felicidad se alcanza con la virtud, que es un término medio entre dos extremos: el valor está entre la cobardía y la temeridad. En política, el ser humano es un animal político que solo se realiza en la ciudad."],
+["Obras","Se conservan sobre todo sus apuntes de clase: Ética a Nicómaco, Política, Metafísica, Física, Poética, Retórica y los tratados de lógica y de biología."],
+["Influencia","Fue «el filósofo» por excelencia en la Edad Media, primero en el mundo islámico con Averroes y después en la escolástica cristiana de Tomás de Aquino. Su física dominó hasta Galileo."]],r:["Platón","Alejandro Magno","Ética del término medio","Averroes","Tomás de Aquino"]},
+
+"San Agustín":{s:"354 – 430 · filósofo y obispo de Hipona",p:[
+["Vida y contexto","Nació en Tagaste, en el norte de África romano, hijo de una madre cristiana, santa Mónica. Fue profesor de retórica en Cartago, Roma y Milán y vivió una juventud que luego juzgó desordenada. Tras años de búsqueda, pasando por el maniqueísmo y el neoplatonismo, se convirtió al cristianismo en el 386. Fue obispo de Hipona y murió mientras los vándalos asediaban la ciudad."],
+["Ideas principales","Une la fe cristiana con la filosofía de Platón: las Ideas eternas pasan a ser pensamientos de Dios. Para conocer la verdad hay que mirar dentro de uno mismo, donde Dios ilumina la mente. «Cree para entender»: la fe abre el camino a la razón. El mal no es una sustancia, sino falta de bien, y nace del mal uso de la libertad humana. En La ciudad de Dios explica la historia como la lucha entre la ciudad terrena, guiada por el amor a uno mismo, y la ciudad de Dios, guiada por el amor a Dios."],
+["Obras","Confesiones, una autobiografía espiritual pionera, y La ciudad de Dios, escrita tras el saqueo de Roma por los visigodos en el 410."],
+["Influencia","Es el gran puente entre la Antigüedad y la Edad Media. Su pensamiento dominó la teología cristiana hasta el siglo XIII y fue clave para Lutero y para Descartes."]],r:["Platón","Tomás de Aquino","Escolástica"]},
+
+"Averroes":{s:"1126 – 1198 · filósofo andalusí",p:[
+["Vida y contexto","Ibn Rushd nació en Córdoba en una familia de juristas. Fue médico, juez (cadí) en Sevilla y Córdoba y médico de la corte almohade en Marrakech. El califa le encargó comentar las obras de Aristóteles. Al final de su vida cayó en desgracia: sus libros fueron quemados y lo desterraron a Lucena, aunque después fue rehabilitado."],
+["Ideas principales","Defendió que la filosofía y la religión no se contradicen: las dos llegan a la verdad, la primera por demostración racional y la segunda por imágenes al alcance de todos. Cuando parecen chocar, hay que interpretar el texto sagrado. Quiso recuperar al Aristóteles auténtico, sin las capas neoplatónicas añadidas. Su tesis más polémica fue la de un único entendimiento compartido por toda la humanidad."],
+["Obras","Comentarios a casi todo Aristóteles (por eso Dante le llama «el que hizo el gran comentario»), La incoherencia de la incoherencia y el Tratado decisivo."],
+["Influencia","Tuvo más eco en la Europa cristiana que en el mundo islámico. El «averroísmo latino» de la Universidad de París obligó a Tomás de Aquino a responder y a pensar cómo encajar fe y razón."]],r:["Aristóteles","Tomás de Aquino","Escuela de Traductores de Toledo"]},
+
+"Tomás de Aquino":{s:"1225 – 1274 · teólogo y filósofo dominico",p:[
+["Vida y contexto","Nació cerca de Aquino, en el sur de Italia, en una familia noble. Contra la voluntad de los suyos, que llegaron a encerrarlo en un castillo, entró en la orden dominica. Estudió con Alberto Magno y enseñó en la Universidad de París, en plena polémica por la llegada de las obras de Aristóteles."],
+["Ideas principales","Fe y razón son dos caminos distintos que no pueden contradecirse, porque las dos vienen de Dios. Hay verdades que la razón alcanza sola, como que Dios existe, y otras que solo da la fe, como la Trinidad. Propone cinco vías para demostrar a Dios partiendo de lo que vemos: el movimiento, las causas, la contingencia, los grados de perfección y el orden del mundo. Distingue entre esencia y existencia y defiende una ley natural, inscrita en la razón humana, de la que deben derivar las leyes humanas."],
+["Obras","La Suma teológica, inacabada, y la Suma contra los gentiles."],
+["Influencia","Su síntesis de Aristóteles y cristianismo, el tomismo, se convirtió en la filosofía oficial de la Iglesia católica."]],r:["Aristóteles","Averroes","Cinco vías","Escolástica","Guillermo de Ockham"]},
+
+"Guillermo de Ockham":{s:"c. 1287 – 1347 · filósofo franciscano inglés",p:[
+["Vida y contexto","Fraile franciscano formado en Oxford. Acusado de herejía, fue llamado a la corte papal de Aviñón. Allí apoyó a los franciscanos que defendían la pobreza absoluta frente al papa Juan XXII, huyó y se refugió con el emperador Luis de Baviera en Múnich, donde murió, probablemente de peste."],
+["Ideas principales","Solo existen las cosas individuales: los universales, como «hombre» o «caballo», son nombres que usamos para agrupar cosas parecidas (nominalismo). Su principio de economía, la navaja de Ockham, dice que no hay que multiplicar las entidades sin necesidad. Separa la fe de la razón: las verdades religiosas no se pueden demostrar, solo creer. En política defendió que el poder del papa no debe invadir el del emperador."],
+["Obras","Suma de lógica, comentarios a las Sentencias de Pedro Lombardo y escritos políticos contra el papado de Aviñón."],
+["Influencia","Rompe la síntesis de Tomás de Aquino y abre el camino a la ciencia moderna y al empirismo, que confían en la experiencia de lo particular."]],r:["Navaja de Ockham","Tomás de Aquino","Escolástica","Peste Negra"]},
+
+"Pico della Mirandola":{s:"1463 – 1494 · humanista italiano",p:[
+["Vida y contexto","Conde de Mirandola, de familia rica, fue un niño prodigio que estudió latín, griego, hebreo y árabe. En Florencia formó parte del círculo de Marsilio Ficino y Lorenzo de Médici. En 1486 propuso debatir en Roma 900 tesis sobre todo el saber; el papa condenó algunas y tuvo que huir a Francia. Murió con 31 años, probablemente envenenado."],
+["Ideas principales","Quería mostrar que todas las tradiciones, la griega, la cristiana, la judía e incluso la cábala, comparten una misma verdad. En el Discurso sobre la dignidad del hombre imagina que Dios creó al ser humano sin un lugar fijo en el universo: puede rebajarse hasta la bestia o elevarse hasta lo divino. Su dignidad está en esa libertad para decidir lo que llega a ser."],
+["Obras","Discurso sobre la dignidad del hombre (1486), Heptaplus y De ente et uno."],
+["Influencia","Su discurso se considera el manifiesto del humanismo renacentista."]],r:["Humanismo","Neoplatonismo","Sandro Botticelli"]},
+
+"Erasmo de Róterdam":{s:"1466 – 1536 · humanista neerlandés",p:[
+["Vida y contexto","Hijo ilegítimo de un sacerdote, se ordenó canónigo, aunque pronto dejó el convento para estudiar y viajar. Vivió en París, Inglaterra (donde fue amigo de Tomás Moro), Italia y Basilea. Fue el escritor más leído de su época gracias a la imprenta y se carteaba con reyes y papas."],
+["Ideas principales","Defiende un cristianismo interior, basado en la lectura del Evangelio y en el ejemplo de Cristo, más que en ritos, reliquias y peregrinaciones. Critica con ironía la ignorancia de los clérigos y la corrupción de la Iglesia. Quiere volver a los textos originales, como los clásicos y la Biblia en griego. Es pacifista y defiende la tolerancia y la libertad humana."],
+["Obras","Elogio de la locura (1511), Enquiridion o manual del caballero cristiano, Adagios y su edición del Nuevo Testamento en griego (1516)."],
+["Influencia","Se decía que «Erasmo puso el huevo y Lutero lo empolló», pero él no rompió con Roma y polemizó con Lutero sobre el libre albedrío. En España tuvo mucha influencia en tiempos de Carlos I."]],r:["Humanismo","Tomás Moro","Martín Lutero","Imprenta"]},
+
+"Nicolás Maquiavelo":{s:"1469 – 1527 · pensador político florentino",p:[
+["Vida y contexto","Fue secretario de la república de Florencia y diplomático: trató con el rey de Francia, el emperador y César Borgia. Cuando los Médici volvieron al poder en 1512 perdió su cargo y, al año siguiente, acusado de conspirar, fue encarcelado y torturado. Retirado en su finca, escribió por las noches, «vestido con ropas de corte», sus grandes obras."],
+["Ideas principales","Analiza la política como es, no como debería ser. El gobernante debe ser capaz de actuar mal si la conservación del Estado lo exige; lo que se juzga es el resultado. Necesita virtù (habilidad, energía, decisión) para dominar a la fortuna, la suerte cambiante. Es mejor ser temido que amado si no se pueden ambas cosas, pero nunca odiado. En los Discursos prefiere la república, con ciudadanos armados y leyes."],
+["Obras","El Príncipe (1513), Discursos sobre la primera década de Tito Livio, El arte de la guerra y la comedia La mandrágora."],
+["Influencia","Funda la ciencia política moderna al separar política y moral. Su nombre dio el adjetivo «maquiavélico», aunque esa fama simplifica mucho su pensamiento."]],r:["Humanismo","Renacimiento"]},
+
+"Tomás Moro":{s:"1478 – 1535 · humanista y político inglés",p:[
+["Vida y contexto","Abogado londinense y gran amigo de Erasmo, llegó a lord canciller de Enrique VIII. Cuando el rey rompió con Roma para divorciarse de Catalina de Aragón y se proclamó jefe de la Iglesia de Inglaterra, Moro se negó a jurarlo. Fue encerrado en la Torre de Londres y decapitado en 1535. La Iglesia católica lo canonizó en 1935."],
+["Ideas principales","En Utopía describe una isla imaginaria sin propiedad privada, donde todos trabajan seis horas, hay tolerancia religiosa y se desprecia el oro. Más que un plan para aplicar, es una crítica a la Inglaterra de su época: la pobreza, la pena de muerte por pequeños robos y los cercamientos de tierras, que expulsaban a los campesinos para criar ovejas."],
+["Obras","Utopía (1516) e Historia del rey Ricardo III."],
+["Influencia","Inventó la palabra «utopía», que en griego significa «ningún lugar», y con ella un género literario y político."]],r:["Erasmo de Róterdam","Humanismo"]},
+
+"René Descartes":{s:"1596 – 1650 · filósofo y matemático francés",p:[
+["Vida y contexto","Estudió con los jesuitas en La Flèche y se alistó como soldado al empezar la guerra de los Treinta Años. Pasó casi veinte años en Holanda, más tolerante. Al saber de la condena de Galileo en 1633, renunció a publicar un tratado sobre el mundo. Murió en Estocolmo, adonde había ido invitado por la reina Cristina de Suecia."],
+["Ideas principales","Quiere un saber tan seguro como las matemáticas. Su método empieza dudando de todo: de los sentidos, que engañan; de si está despierto o soñando; incluso de las matemáticas, por si un genio maligno lo engañara. Pero mientras duda, piensa, y si piensa, existe: «pienso, luego existo». Desde esa certeza demuestra a Dios y la existencia del mundo. Distingue dos sustancias: la mente, que piensa, y el cuerpo, que ocupa espacio y funciona como una máquina (dualismo)."],
+["Obras","Discurso del método (1637), Meditaciones metafísicas (1641), Principios de la filosofía y Las pasiones del alma. En matemáticas creó la geometría analítica: los ejes «cartesianos» llevan su nombre."],
+["Influencia","Es el padre del racionalismo y de la filosofía moderna, que empieza preguntándose qué podemos conocer con certeza."]],r:["Duda metódica","Racionalismo","Galileo Galilei","Baruch Spinoza"]},
+
+"Thomas Hobbes":{s:"1588 – 1679 · filósofo inglés",p:[
+["Vida y contexto","Nació el año de la Armada Invencible y decía que su madre dio a luz gemelos: él y el miedo. Fue preceptor de una familia noble, conoció a Galileo y a Descartes y vivió exiliado en París durante la guerra civil inglesa. Volvió a Inglaterra en 1651."],
+["Ideas principales","Es materialista: todo, incluido el pensamiento, es materia en movimiento. Imagina cómo vivirían los seres humanos sin Estado: en ese estado de naturaleza todos son iguales, desean lo mismo y desconfían unos de otros, de modo que hay una guerra de todos contra todos y la vida es «solitaria, pobre, desagradable, brutal y breve». Por miedo y por razón, las personas pactan entregar todo su poder a un soberano que garantice la paz. Ese soberano absoluto es el Leviatán."],
+["Obras","Leviatán (1651), Del ciudadano y Behemoth, sobre la guerra civil."],
+["Influencia","Es el primer gran teórico del contrato social. Locke y Rousseau partirán de su idea, pero llegarán a conclusiones opuestas a su absolutismo."]],r:["Estado de naturaleza","Contrato social","Jean-Jacques Rousseau"]},
+
+"Baruch Spinoza":{s:"1632 – 1677 · filósofo neerlandés",p:[
+["Vida y contexto","Nació en Ámsterdam en una familia de judíos sefardíes de origen portugués. En 1656 la comunidad judía lo expulsó por sus ideas. Vivió modestamente puliendo lentes para microscopios y telescopios y rechazó una cátedra en Heidelberg para no perder su libertad de pensar."],
+["Ideas principales","Solo hay una sustancia infinita, que puede llamarse Dios o Naturaleza: todo lo que existe son modos de ella. Ese Dios no es una persona que premia o castiga, sino el orden necesario del universo. El ser humano no es libre porque elija sin causa, sino cuando entiende las causas de lo que le pasa y deja de ser esclavo de sus pasiones. Defendió la libertad de pensamiento y la lectura histórica de la Biblia."],
+["Obras","Ética demostrada según el orden geométrico, publicada tras su muerte, y el Tratado teológico-político (1670)."],
+["Influencia","Inspiró a la Ilustración radical, a Goethe, al romanticismo alemán y a Einstein, que decía creer en «el Dios de Spinoza»."]],r:["René Descartes","Racionalismo"]},
+
+"Blaise Pascal":{s:"1623 – 1662 · matemático y filósofo francés",p:[
+["Vida y contexto","Niño prodigio, a los 19 años inventó una calculadora mecánica, la pascalina, para ayudar a su padre, recaudador de impuestos. Estudió la presión atmosférica y el vacío y fundó con Fermat el cálculo de probabilidades. Tras una intensa experiencia religiosa en 1654 se acercó a Port-Royal, centro del jansenismo, un catolicismo muy riguroso."],
+["Ideas principales","Distingue el espíritu de geometría, que razona con principios claros, del espíritu de finura, que capta lo que no se puede demostrar. «El corazón tiene razones que la razón no conoce.» El ser humano es frágil, una caña, pero una caña que piensa, y en eso está su grandeza. Su «apuesta» dice que conviene creer en Dios: si existe, se gana todo; si no, se pierde poco."],
+["Obras","Pensamientos, publicados tras su muerte a partir de sus notas, y Cartas provinciales, contra los jesuitas."],
+["Influencia","Precursor del existencialismo cristiano y uno de los grandes prosistas franceses."]],r:["René Descartes"]},
+
+"Montesquieu":{s:"1689 – 1755 · pensador ilustrado francés",p:[
+["Vida y contexto","Charles-Louis de Secondat, barón de Montesquieu, fue magistrado del Parlamento de Burdeos. Se hizo famoso con las Cartas persas, una sátira de la sociedad francesa vista por dos viajeros persas imaginarios. Viajó por Europa y pasó casi dos años en Inglaterra, cuyo sistema político admiraba."],
+["Ideas principales","Las leyes dependen del clima, la geografía, las costumbres y la religión de cada pueblo: no hay un modelo único. Distingue tres formas de gobierno: república, monarquía y despotismo, cada una con su principio (la virtud, el honor y el miedo). Para que haya libertad, el poder debe frenar al poder: el legislativo, el ejecutivo y el judicial deben estar en manos distintas."],
+["Obras","Cartas persas (1721), Consideraciones sobre la grandeza y decadencia de los romanos y El espíritu de las leyes (1748)."],
+["Influencia","La separación de poderes inspiró la Constitución de Estados Unidos de 1787 y casi todas las constituciones democráticas, incluida la española."]],r:["Separación de poderes","Ilustración"]},
+
+"Voltaire":{s:"1694 – 1778 · escritor ilustrado francés",p:[
+["Vida y contexto","François-Marie Arouet, llamado Voltaire, estuvo dos veces encerrado en la Bastilla por sus sátiras y vivió exiliado en Inglaterra, donde admiró la libertad de prensa y la ciencia de Newton. Pasó años en la corte de Federico II de Prusia y al final se instaló en Ferney, junto a la frontera suiza, para escapar de la censura. Fue el intelectual más famoso de Europa."],
+["Ideas principales","Lucha contra el fanatismo religioso y la superstición («¡Aplastad al infame!»). No era ateo, sino deísta: creía en un Dios creador que no interviene en el mundo. Defiende la tolerancia, la libertad de expresión y una justicia sin torturas. En Cándido se burla del optimismo de quienes decían que vivimos en el mejor de los mundos posibles, tras el terremoto de Lisboa de 1755."],
+["Obras","Cartas filosóficas (1734), Cándido (1759), Tratado sobre la tolerancia (1763) y Diccionario filosófico (1764)."],
+["Influencia","Su defensa de Jean Calas, un protestante ejecutado injustamente, lo convirtió en modelo del intelectual que interviene en causas públicas."]],r:["Ilustración","Isaac Newton","Enciclopedia"]},
+
+"Jean-Jacques Rousseau":{s:"1712 – 1778 · filósofo ginebrino",p:[
+["Vida y contexto","Nació en Ginebra; su madre murió al nacer él. Llevó una vida errante, fue copista de música y compositor, y colaboró en la Enciclopedia. Después se enfrentó con los demás ilustrados, como Voltaire y Diderot. Sus libros fueron condenados en París y Ginebra y vivió perseguido sus últimos años."],
+["Ideas principales","El ser humano es bueno por naturaleza; es la sociedad, con la propiedad privada y la desigualdad, la que lo corrompe. Para recuperar la libertad propone un contrato social en el que cada uno se entrega a la comunidad y obedece a la voluntad general, que busca el bien común. La soberanía es del pueblo y no se puede delegar. En Emilio defiende una educación natural, que respete las etapas del niño."],
+["Obras","Discurso sobre el origen de la desigualdad (1755), El contrato social (1762), Emilio (1762), la novela Julia o la nueva Eloísa y las Confesiones."],
+["Influencia","Inspiró a los revolucionarios franceses, a la pedagogía moderna y al Romanticismo por su culto al sentimiento y a la naturaleza."]],r:["Voluntad general","Contrato social","Thomas Hobbes","Romanticismo"]},
+
+"Immanuel Kant":{s:"1724 – 1804 · filósofo alemán",p:[
+["Vida y contexto","Nunca salió de los alrededores de Königsberg, en Prusia Oriental, donde fue profesor. Era tan puntual en sus paseos que, según la leyenda, los vecinos ponían el reloj en hora al verlo pasar. Dijo que la lectura de Hume le despertó de su «sueño dogmático»."],
+["Ideas principales","Concilia racionalismo y empirismo: todo conocimiento empieza con la experiencia, pero la mente le pone sus propias formas, como el espacio, el tiempo y la causalidad. Por eso conocemos las cosas como se nos aparecen, no como son en sí mismas. En ética, actuar bien es obrar por deber, siguiendo el imperativo categórico: actúa solo según una regla que puedas querer que valga para todos, y trata siempre a las personas como fines, nunca solo como medios. Definió la Ilustración como la salida de la minoría de edad: «¡Atrévete a pensar!»."],
+["Obras","Crítica de la razón pura (1781), ¿Qué es la Ilustración? (1784), Crítica de la razón práctica (1788), Crítica del juicio (1790) y La paz perpetua (1795)."],
+["Influencia","Es uno de los filósofos más influyentes de la historia. Su idea de una federación de Estados para la paz anticipa la Sociedad de Naciones y la ONU."]],r:["Ilustración","Racionalismo","G. W. F. Hegel"]},
+
+"G. W. F. Hegel":{s:"1770 – 1831 · filósofo alemán",p:[
+["Vida y contexto","Estudió teología en Tubinga, donde compartió habitación con el poeta Hölderlin y el filósofo Schelling; los tres celebraron la Revolución francesa. En 1806 terminó la Fenomenología del espíritu en Jena mientras Napoleón entraba en la ciudad. Acabó siendo catedrático en Berlín, el filósofo más influyente de Alemania."],
+["Ideas principales","La realidad es un proceso: el Espíritu (la razón) se va desplegando en la naturaleza y en la historia hasta conocerse a sí mismo. Ese proceso avanza por contradicciones: una situación (tesis) genera su opuesto (antítesis) y el choque se supera en algo nuevo que conserva lo mejor de ambos (síntesis); es la dialéctica. La historia es el progreso de la conciencia de la libertad, y los grandes personajes, como Napoleón, son instrumentos de ese avance, a veces sin saberlo."],
+["Obras","Fenomenología del espíritu (1807), Ciencia de la lógica, Enciclopedia de las ciencias filosóficas y Principios de la filosofía del derecho (1820)."],
+["Influencia","Tras su muerte sus discípulos se dividieron en una derecha conservadora y una izquierda crítica, de la que salió Karl Marx."]],r:["Dialéctica","Karl Marx","Napoleón Bonaparte","Søren Kierkegaard"]},
+
+"Arthur Schopenhauer":{s:"1788 – 1860 · filósofo alemán",p:[
+["Vida y contexto","Hijo de un rico comerciante de Danzig y de una novelista de éxito, vivió de su herencia. En Berlín puso sus clases a la misma hora que las de Hegel, al que despreciaba, y casi nadie fue. Su obra fue ignorada durante décadas y solo tuvo éxito al final de su vida, en Fráncfort."],
+["Ideas principales","El mundo que conocemos es una representación de nuestra mente. Debajo hay una fuerza ciega e irracional, la voluntad, que se manifiesta como deseo de vivir en todo lo que existe. Por eso la vida oscila entre el dolor del deseo insatisfecho y el aburrimiento del deseo cumplido. Hay vías de alivio: el arte, sobre todo la música, que nos permite contemplar sin desear; la compasión por el sufrimiento ajeno; y la renuncia ascética, cercana al budismo, que él admiraba."],
+["Obras","El mundo como voluntad y representación (1819) y Parerga y paralipómena (1851)."],
+["Influencia","Influyó en Nietzsche, Wagner, Thomas Mann y Freud: su idea de una voluntad inconsciente anticipa el psicoanálisis."]],r:["G. W. F. Hegel","Friedrich Nietzsche","Inconsciente"]},
+
+"Søren Kierkegaard":{s:"1813 – 1855 · filósofo danés",p:[
+["Vida y contexto","Vivió en Copenhague de la herencia de su padre, un comerciante muy religioso y atormentado. Rompió su compromiso con Regine Olsen, a la que amaba, una decisión que marcó toda su obra. Publicó casi todo bajo seudónimos y al final de su vida atacó duramente a la Iglesia oficial danesa."],
+["Ideas principales","Frente al gran sistema de Hegel, que lo explica todo, defiende al individuo concreto, que tiene que decidir. Describe tres estadios de la existencia: el estético, de quien busca el placer y evita comprometerse; el ético, de quien asume deberes; y el religioso, de quien da un «salto de fe» más allá de la razón. La libertad produce angustia, el vértigo ante todo lo que podemos elegir."],
+["Obras","O lo uno o lo otro (1843), Temor y temblor (1843), El concepto de la angustia (1844) y La enfermedad mortal (1849)."],
+["Influencia","Casi desconocido fuera de Dinamarca en vida, en el siglo XX se le consideró el padre del existencialismo e influyó en Unamuno, Heidegger y Sartre."]],r:["Existencialismo","G. W. F. Hegel","Miguel de Unamuno"]},
+
+"Karl Marx":{s:"1818 – 1883 · filósofo y economista alemán",p:[
+["Vida y contexto","Nació en Tréveris en una familia de origen judío. Estudió derecho y filosofía en Berlín, donde se unió a los jóvenes hegelianos de izquierda. Como periodista radical fue expulsado de Alemania, Francia y Bélgica y vivió desde 1849 en Londres, a menudo en la pobreza, ayudado por su amigo Friedrich Engels, hijo de un industrial textil. Participó en la fundación de la Primera Internacional obrera (1864)."],
+["Ideas principales","Da la vuelta a Hegel: no son las ideas las que mueven la historia, sino las condiciones materiales, es decir, cómo se produce y quién posee los medios de producción (materialismo histórico). La historia es la historia de la lucha de clases. En el capitalismo, el obrero vende su fuerza de trabajo y el capitalista se queda con la plusvalía, el valor que el obrero produce de más. Además, el trabajador se aliena: no se reconoce en lo que hace. Marx pensaba que el capitalismo acabaría superado por una sociedad sin clases."],
+["Obras","Manuscritos económico-filosóficos (1844), Manifiesto comunista (1848, con Engels) y El capital (primer tomo, 1867)."],
+["Influencia","Sus ideas inspiraron a los partidos socialistas y comunistas y a revoluciones como la rusa de 1917. Sus análisis siguen usándose en sociología, economía e historia, aunque sus predicciones y los regímenes que se proclamaron marxistas han sido muy criticados."]],r:["Materialismo histórico","Lucha de clases","G. W. F. Hegel","Revolución industrial"]},
+
+"Friedrich Nietzsche":{s:"1844 – 1900 · filósofo alemán",p:[
+["Vida y contexto","Hijo de un pastor protestante, fue catedrático de filología clásica en Basilea con solo 24 años. Fue amigo de Wagner y después rompió con él. Una mala salud crónica le obligó a dejar la universidad y vivió como un viajero solitario entre Suiza e Italia. En 1889 sufrió un colapso mental en Turín y pasó sus últimos años incapacitado."],
+["Ideas principales","Con «Dios ha muerto» diagnostica que los valores cristianos ya no sostienen la cultura europea, lo que lleva al nihilismo. Critica la moral cristiana como «moral de esclavos», nacida del resentimiento de los débiles. Propone crear nuevos valores que afirmen la vida: el superhombre, que se supera a sí mismo; la voluntad de poder, impulso de crecer; y el eterno retorno, que pregunta si querríamos vivir nuestra vida infinitas veces. En El nacimiento de la tragedia opone lo apolíneo, el orden, a lo dionisíaco, la pasión."],
+["Obras","El nacimiento de la tragedia (1872), La gaya ciencia (1882), Así habló Zaratustra (1883–1885), Más allá del bien y del mal (1886) y La genealogía de la moral (1887)."],
+["Influencia","Su hermana manipuló sus textos y los nazis lo usaron, aunque él despreciaba el antisemitismo y el nacionalismo alemán. Influyó en el existencialismo, Freud, Foucault y la literatura del siglo XX."]],r:["Nihilismo","Superhombre","Arthur Schopenhauer","Michel Foucault"]},
+
+"Sigmund Freud":{s:"1856 – 1939 · médico neurólogo austriaco",p:[
+["Vida y contexto","De familia judía, vivió casi toda su vida en Viena. Estudió medicina y trabajó con el neurólogo Charcot en París, que trataba la histeria con hipnosis. Desarrolló el psicoanálisis escuchando a sus pacientes. En 1938, tras la anexión de Austria por Hitler, se exilió en Londres, donde murió al año siguiente."],
+["Ideas principales","Gran parte de nuestra mente es inconsciente: deseos y recuerdos reprimidos que siguen actuando y aparecen en los sueños, los lapsus y los síntomas. Divide la psique en tres instancias: el ello, los impulsos; el superyó, las normas interiorizadas; y el yo, que media entre ambos y la realidad. Da gran importancia a la sexualidad y a la infancia. El psicoanálisis busca hacer consciente lo reprimido mediante la palabra, la «cura por el habla»."],
+["Obras","La interpretación de los sueños (1900), Psicopatología de la vida cotidiana (1901), Tres ensayos sobre teoría sexual (1905) y El malestar en la cultura (1930)."],
+["Influencia","Cambió la forma de pensar al ser humano: ya no somos dueños de nuestra propia mente. Inspiró directamente al surrealismo, aunque muchas de sus teorías han sido discutidas por la psicología científica."]],r:["Psicoanálisis","Inconsciente","Surrealismo"]},
+
+"Henri Bergson":{s:"1859 – 1941 · filósofo francés",p:[
+["Vida y contexto","Profesor en el Collège de France, sus clases eran tan populares que acudía el público elegante de París. Recibió el Nobel de Literatura en 1927. Judío, se acercó al catolicismo al final de su vida, pero no se convirtió por solidaridad con los judíos perseguidos; murió en el París ocupado por los nazis."],
+["Ideas principales","Distingue el tiempo de los relojes, medido y dividido en instantes iguales, de la duración: el tiempo vivido, continuo, en el que el pasado se acumula y lo transforma todo. La inteligencia corta la realidad en pedazos para manejarla; la intuición capta su fluir. La vida es un impulso creador, el élan vital, que produce novedades imprevisibles."],
+["Obras","Ensayo sobre los datos inmediatos de la conciencia (1889), Materia y memoria (1896), La risa (1900) y La evolución creadora (1907)."],
+["Influencia","Influyó en escritores como Proust, en los impresionistas y simbolistas por su interés en lo fugaz, y en la filosofía de la vida de principios del siglo XX."]],r:["Impresionismo"]},
+
+"Miguel de Unamuno":{s:"1864 – 1936 · escritor y filósofo español",p:[
+["Vida y contexto","Nació en Bilbao y fue catedrático de griego y rector de la Universidad de Salamanca. Miembro de la Generación del 98, fue desterrado a Fuerteventura por criticar la dictadura de Primo de Rivera. En octubre de 1936, en plena Guerra Civil, se enfrentó en un acto público al general Millán-Astray («venceréis, pero no convenceréis»); fue destituido y murió poco después bajo arresto domiciliario."],
+["Ideas principales","Vive un conflicto entre la razón, que le dice que tras la muerte no hay nada, y el deseo profundo de no morir. Ese choque es el «sentimiento trágico de la vida». No lo resuelve: lo convierte en lucha y en duda vital (agonía, en griego, significa lucha). Le preocupa también España y su identidad."],
+["Obras","Niebla (1914), donde el protagonista discute con su autor; Del sentimiento trágico de la vida (1913); La agonía del cristianismo y San Manuel Bueno, mártir (1931)."],
+["Influencia","Precursor del existencialismo en España y uno de los grandes intelectuales europeos de su tiempo."]],r:["Søren Kierkegaard","Existencialismo","José Ortega y Gasset"]},
+
+"José Ortega y Gasset":{s:"1883 – 1955 · filósofo español",p:[
+["Vida y contexto","Madrileño, se formó en Alemania y fue catedrático de Metafísica en Madrid. Fundó la Revista de Occidente (1923), que dio a conocer en España el pensamiento europeo. Fue diputado en la Segunda República y vivió exiliado durante la Guerra Civil y la posguerra en Francia, Argentina y Portugal."],
+["Ideas principales","«Yo soy yo y mi circunstancia»: la persona no se entiende separada de su mundo concreto. La razón no es abstracta, sino vital e histórica: sirve para vivir y cambia con cada época (raciovitalismo). En La rebelión de las masas describe al «hombre masa», que exige derechos sin asumir deberes ni esfuerzo. En La deshumanización del arte explica que el arte de vanguardia se aleja de lo humano y divide al público entre quienes lo entienden y quienes no."],
+["Obras","Meditaciones del Quijote (1914), España invertebrada (1921), La deshumanización del arte (1925) y La rebelión de las masas (1930)."],
+["Influencia","Es el filósofo español más influyente del siglo XX y formó a toda una generación, la Escuela de Madrid, con discípulos como María Zambrano y Julián Marías."]],r:["Vanguardias y entreguerras","Miguel de Unamuno"]},
+
+"Ludwig Wittgenstein":{s:"1889 – 1951 · filósofo austriaco",p:[
+["Vida y contexto","Hijo de uno de los hombres más ricos de Viena, regaló su herencia. Estudió ingeniería y luego lógica con Bertrand Russell en Cambridge. Escribió el Tractatus en las trincheras de la Primera Guerra Mundial. Creyendo haber resuelto la filosofía, fue maestro rural en Austria; después volvió a Cambridge y cambió de ideas."],
+["Ideas principales","En el Tractatus, el lenguaje es una imagen del mundo: una frase tiene sentido si representa un hecho posible. De la ética, la estética o Dios no se puede hablar con sentido, solo mostrarlo: «de lo que no se puede hablar, hay que callar». Más tarde, en las Investigaciones filosóficas, rectifica: el significado de una palabra es su uso en distintos «juegos de lenguaje» ligados a formas de vida, y muchos problemas filosóficos nacen de confusiones del lenguaje."],
+["Obras","Tractatus logico-philosophicus (1921) e Investigaciones filosóficas (1953, publicadas tras su muerte)."],
+["Influencia","Fue clave para la filosofía analítica y la filosofía del lenguaje del siglo XX."]],r:["René Magritte"]},
+
+"Martin Heidegger":{s:"1889 – 1976 · filósofo alemán",p:[
+["Vida y contexto","Discípulo de Husserl, fue profesor en Marburgo y Friburgo. En 1933 se afilió al partido nazi y fue rector de la Universidad de Friburgo durante un año. Tras la guerra se le prohibió enseñar unos años. Sus Cuadernos negros, publicados en 2014, confirmaron rasgos antisemitas en su pensamiento."],
+["Ideas principales","La filosofía ha olvidado preguntar por el sentido del ser. Para recuperarlo parte del ser humano, al que llama Dasein («ser-ahí»): estamos arrojados a un mundo que no elegimos, ocupados con cosas y personas. Solemos vivir de forma inauténtica, como «se» vive, haciendo lo que hace todo el mundo. La angustia ante la muerte, el hecho de que somos «seres para la muerte», nos devuelve a nuestra propia existencia y permite vivir de forma auténtica. Más tarde criticó la técnica moderna, que lo convierte todo en recurso explotable."],
+["Obras","Ser y tiempo (1927), ¿Qué es metafísica? (1929) y La pregunta por la técnica (1953)."],
+["Influencia","Influyó enormemente en el existencialismo de Sartre, en Hannah Arendt (que fue su alumna) y en la filosofía francesa posterior, pero su compromiso con el nazismo sigue siendo objeto de debate."]],r:["Existencialismo","Hannah Arendt","Jean-Paul Sartre"]},
+
+"Walter Benjamin":{s:"1892 – 1940 · filósofo y crítico alemán",p:[
+["Vida y contexto","Nació en Berlín en una familia judía acomodada. Fue crítico literario, traductor de Proust y Baudelaire y estuvo cerca de la Escuela de Fráncfort. Con la llegada de Hitler se exilió en París. En 1940 intentó cruzar a España por los Pirineos para huir de los nazis; retenido en Portbou, se quitó la vida."],
+["Ideas principales","Una obra de arte tradicional tiene «aura»: es única, está en un lugar y tiene algo de culto. La fotografía y el cine permiten reproducirla infinitas veces y le quitan el aura, pero también la acercan a las masas y la vuelven política. En sus tesis sobre la historia critica la idea de progreso y pide mirar la historia desde los vencidos: «no hay documento de cultura que no sea a la vez documento de barbarie»."],
+["Obras","La obra de arte en la época de su reproductibilidad técnica (1936), Sobre el concepto de historia (1940) y el inacabado Libro de los pasajes, sobre el París del siglo XIX."],
+["Influencia","Es una referencia básica para pensar la cultura de masas, los medios y la fotografía."]],r:["Pop art","Andy Warhol"]},
+
+"Jean-Paul Sartre":{s:"1905 – 1980 · filósofo y escritor francés",p:[
+["Vida y contexto","Fue profesor de filosofía, prisionero de guerra en 1940 y, ya liberado, participó en un pequeño grupo de resistentes intelectuales. Tras la liberación se convirtió en el intelectual más famoso de Francia: fundó la revista Les Temps modernes, se comprometió con la izquierda y apoyó la independencia de Argelia. Compañero de vida de Simone de Beauvoir, rechazó el Nobel de Literatura en 1964."],
+["Ideas principales","En el ser humano la existencia precede a la esencia: no nacemos con una naturaleza fija, sino que nos hacemos con nuestras elecciones. Estamos «condenados a ser libres»: no podemos dejar de elegir y somos responsables de todo lo que hacemos. Engañarse para no asumir esa libertad («nací así», «no tenía elección») es la mala fe. Al elegir, además, elegimos un modelo de humanidad para todos."],
+["Obras","La náusea (1938), El ser y la nada (1943), A puerta cerrada (1944, con la frase «el infierno son los otros») y El existencialismo es un humanismo (1946)."],
+["Influencia","El existencialismo fue una moda cultural de posguerra que llegó al cine, la literatura y la manera de vestir de una generación."]],r:["Existencialismo","Simone de Beauvoir","Martin Heidegger"]},
+
+"Simone de Beauvoir":{s:"1908 – 1986 · filósofa y escritora francesa",p:[
+["Vida y contexto","Parisina de familia burguesa, quedó segunda en la oposición de filosofía de 1929, detrás de Sartre, con quien mantuvo una relación libre toda su vida. Fue profesora, novelista y ensayista, y en los años 70 participó activamente en el movimiento feminista francés, por ejemplo en la lucha por legalizar el aborto."],
+["Ideas principales","«No se nace mujer: se llega a serlo.» Lo que se llama femenino no viene dado por la biología, sino que se aprende y se impone desde la infancia. La cultura ha definido al hombre como lo universal y a la mujer como «el otro», el segundo sexo, siempre en relación con él. Aplica el existencialismo: las mujeres, como cualquier persona, deben poder elegir su proyecto de vida, y para ello necesitan independencia económica."],
+["Obras","El segundo sexo (1949), la novela Los mandarines (premio Goncourt, 1954), Memorias de una joven formal y La vejez."],
+["Influencia","El segundo sexo es el texto fundador del feminismo de la segunda mitad del siglo XX."]],r:["Jean-Paul Sartre","Existencialismo"]},
+
+"Hannah Arendt":{s:"1906 – 1975 · pensadora política germano-estadounidense",p:[
+["Vida y contexto","De familia judía, estudió con Heidegger y Jaspers. En 1933 fue detenida por la Gestapo y huyó a Francia; en 1941 llegó a Nueva York. Fue apátrida durante años, hasta obtener la nacionalidad estadounidense. En 1961 cubrió para la revista The New Yorker el juicio en Jerusalén contra Adolf Eichmann, organizador de las deportaciones de judíos."],
+["Ideas principales","El totalitarismo, nazi o estalinista, es algo nuevo: no solo oprime, sino que quiere dominar a la persona entera mediante el terror y la ideología, y aísla a los individuos. Ante Eichmann habló de la «banalidad del mal»: no vio un monstruo, sino un burócrata que obedecía sin pensar. El mal extremo puede nacer de la incapacidad de pensar por uno mismo. Valoraba la acción política, el espacio en el que los ciudadanos hablan y actúan juntos."],
+["Obras","Los orígenes del totalitarismo (1951), La condición humana (1958) y Eichmann en Jerusalén (1963)."],
+["Influencia","Es una referencia imprescindible para pensar la política, los derechos humanos y la responsabilidad individual."]],r:["Banalidad del mal","Martin Heidegger"]},
+
+"Michel Foucault":{s:"1926 – 1984 · filósofo e historiador francés",p:[
+["Vida y contexto","Estudió filosofía y psicología, trabajó en hospitales psiquiátricos y fue profesor en el Collège de France. Participó en las luchas que siguieron a mayo del 68, como la defensa de los derechos de los presos. Murió en París de una enfermedad relacionada con el sida."],
+["Ideas principales","Estudia cómo cambian en la historia lo que se considera locura, enfermedad, delito o sexualidad «normal». El poder no está solo en el Estado: circula por toda la sociedad, en prisiones, hospitales, escuelas, cuarteles y fábricas, que vigilan, clasifican y disciplinan los cuerpos. El panóptico, una cárcel en la que el preso puede ser observado siempre sin saber cuándo, es el modelo de una sociedad que nos hace vigilarnos a nosotros mismos. Saber y poder van unidos."],
+["Obras","Historia de la locura (1961), Las palabras y las cosas (1966), Vigilar y castigar (1975) e Historia de la sexualidad (1976–1984)."],
+["Influencia","Muy influyente en los estudios de género, la sociología, la criminología y los movimientos sociales."]],r:["Friedrich Nietzsche"]}
+});
+Object.assign(F,{
+"Fidias":{s:"c. 490 – 430 a.C. · escultor ateniense",p:[
+["Quién fue","El escultor más admirado de la Grecia clásica. Amigo de Pericles, dirigió las obras de la Acrópolis de Atenas. Según una tradición antigua, fue acusado de robar parte del oro de una estatua y murió en prisión o en el exilio."],
+["Su estilo","Figuras serenas, majestuosas e idealizadas, con paños que parecen mojados y dejan adivinar el cuerpo. Marca el clasicismo pleno: equilibrio entre naturalidad y perfección."],
+["Obras clave","Los relieves y frontones del Partenón (parte de ellos en el Museo Británico), la gigantesca Atenea Parthenos de oro y marfil del Partenón y el Zeus de Olimpia, una de las siete maravillas del mundo antiguo. Las dos estatuas se han perdido."]],r:["Partenón","Pericles","Policleto"]},
+"Policleto":{s:"siglo V a.C. · escultor griego",p:[
+["Quién fue","Escultor de Argos, especializado en estatuas de atletas en bronce. Escribió un tratado, el Canon, hoy perdido, sobre las proporciones ideales del cuerpo humano."],
+["Su estilo","Busca la belleza a través del número: cada parte del cuerpo guarda una proporción exacta con las demás (la cabeza mide una séptima parte del total). Perfecciona el contrapposto, que da equilibrio y naturalidad a la figura en reposo."],
+["Obras clave","Doríforo (el portador de la lanza) y Diadúmeno, conocidos por copias romanas en mármol."]],r:["Canon de Policleto","Contrapposto","Doríforo"]},
+"Mirón":{s:"siglo V a.C. · escultor griego",p:[
+["Quién fue","Escultor de Eleutera, activo en Atenas a mediados del siglo V a.C., en la transición entre el estilo severo y el clásico. Trabajaba sobre todo el bronce."],
+["Su estilo","Le interesa el movimiento: congela el instante de máxima tensión de una acción, algo muy difícil en escultura, aunque mantiene el rostro sereno."],
+["Obras clave","Discóbolo y el grupo de Atenea y Marsias, conocidos por copias romanas. En la Antigüedad era famosa una vaca de bronce suya, tan realista que, según los poetas, engañaba a los terneros."]],r:["Discóbolo"]},
+"Maestro Mateo":{s:"activo c. 1161 – 1217 · arquitecto y escultor",p:[
+["Quién fue","Uno de los pocos artistas medievales españoles conocidos por su nombre. Dirigió durante décadas las obras de la catedral de Santiago de Compostela, con una pensión del rey Fernando II de León."],
+["Su estilo","Trabaja en el paso del románico al gótico: sus figuras dejan de ser rígidas, sonríen, giran la cabeza y parecen conversar entre ellas. Originalmente estaban pintadas con colores vivos."],
+["Obras clave","El Pórtico de la Gloria (1188), el coro de piedra de la catedral y la cripta. La tradición dice que la figura arrodillada tras el parteluz del pórtico es su autorretrato, el «Santo dos Croques»."]],r:["Pórtico de la Gloria","Románico"]},
+"Giotto":{s:"c. 1267 – 1337 · pintor y arquitecto florentino",p:[
+["Quién fue","Según la tradición, era un pastor al que el pintor Cimabue descubrió dibujando ovejas sobre una piedra. Trabajó en Asís, Padua, Roma y Florencia, donde diseñó el campanile de la catedral. Dante y Boccaccio ya lo elogiaban como el pintor que superó a todos."],
+["Su estilo","Rompe con la pintura bizantina, plana y dorada: sus figuras tienen volumen y peso, ocupan un espacio y expresan emociones humanas reconocibles. Es el primer paso hacia el naturalismo del Renacimiento."],
+["Obras clave","Los frescos de la capilla Scrovegni en Padua (c. 1305), con escenas de la vida de la Virgen y de Cristo, y los atribuidos de la basílica de San Francisco de Asís."]],r:["Llanto sobre Cristo muerto","Gótico","Renacimiento"]},
+"Masaccio":{s:"1401 – 1428 · pintor florentino",p:[
+["Quién fue","Tommaso di ser Giovanni, apodado Masaccio («Tomasón»), murió con solo 26 años en Roma. En muy poco tiempo revolucionó la pintura."],
+["Su estilo","Fue el primero en aplicar a la pintura la perspectiva lineal de su amigo el arquitecto Brunelleschi. Sus figuras son macizas, iluminadas por una luz coherente que viene de una dirección, y expresan dramatismo humano."],
+["Obras clave","La Trinidad en Santa Maria Novella y los frescos de la capilla Brancacci, en Florencia, como El tributo de la moneda y La expulsión del Paraíso."]],r:["La Trinidad","Perspectiva lineal","Quattrocento"]},
+"Sandro Botticelli":{s:"c. 1445 – 1510 · pintor florentino",p:[
+["Quién fue","Pintor protegido por los Médici, trabajó también en la Capilla Sixtina. Al final de su vida se dejó influir por el fraile Savonarola, que predicaba contra el lujo, y su pintura se volvió más religiosa y sombría."],
+["Su estilo","Línea elegante y ondulante, figuras delicadas e idealizadas más que anatómicas, colores claros. Pinta mitología leída en clave neoplatónica: la belleza física como reflejo de la belleza espiritual."],
+["Obras clave","La primavera (c. 1480) y El nacimiento de Venus (c. 1485), ambas en los Uffizi de Florencia."]],r:["El nacimiento de Venus","Neoplatonismo","Quattrocento"]},
+"Leonardo da Vinci":{s:"1452 – 1519 · pintor, ingeniero y científico",p:[
+["Quién fue","Nació en Vinci, cerca de Florencia, y se formó en el taller de Verrocchio. Trabajó para Ludovico Sforza en Milán, para César Borgia y para el rey Francisco I de Francia, en cuya corte murió. Es el ejemplo del «hombre universal» renacentista."],
+["Su estilo","Inventa el sfumato: contornos difuminados en una bruma suave que da vida y misterio. Estudia la anatomía diseccionando cadáveres, la perspectiva aérea (lo lejano se ve más azulado y borroso), el vuelo de las aves y las máquinas. Llenó miles de páginas de cuadernos escritas al revés, de derecha a izquierda."],
+["Obras clave","La última cena (Milán), La Gioconda (Louvre), La Virgen de las rocas y el dibujo del Hombre de Vitruvio."]],a:["Leonardo"],r:["Hombre de Vitruvio","Cinquecento (Alto Renacimiento)","Sfumato"]},
+"Miguel Ángel":{s:"1475 – 1564 · escultor, pintor y arquitecto",p:[
+["Quién fue","Michelangelo Buonarroti se formó en Florencia en el jardín de esculturas de Lorenzo de Médici. Trabajó para varios papas, con los que tuvo relaciones tormentosas, sobre todo con Julio II. Vivió casi 89 años y escribió también poesía."],
+["Su estilo","Se consideraba ante todo escultor: decía que la figura ya estaba dentro del bloque de mármol y él solo quitaba lo que sobraba. Cuerpos poderosos y musculosos, tensión interior (la «terribilità»). Su obra tardía, más inquieta, abre el camino al manierismo."],
+["Obras clave","La Piedad del Vaticano, el David, la bóveda de la Capilla Sixtina (1508–1512) con La creación de Adán, El Juicio Final y la cúpula de San Pedro."]],a:["Miguel Ángel Buonarroti"],r:["David","Cinquecento (Alto Renacimiento)","Manierismo"]},
+"Rafael":{s:"1483 – 1520 · pintor y arquitecto",p:[
+["Quién fue","Rafael Sanzio, de Urbino, se formó con Perugino. Llegó a Roma en 1508, llamado por Julio II, y se convirtió en el pintor favorito de los papas. Murió con 37 años, cuando dirigía las obras de San Pedro."],
+["Su estilo","Es el pintor de la armonía: composiciones equilibradas, figuras serenas, colores suaves y una gracia que se convirtió en modelo académico durante siglos. Sintetiza lo aprendido de Leonardo y Miguel Ángel."],
+["Obras clave","Las Estancias del Vaticano (La escuela de Atenas, La disputa del Sacramento), numerosas Madonnas, como la Madonna del Prato, y La Transfiguración."]],r:["La escuela de Atenas","Cinquecento (Alto Renacimiento)"]},
+"El Greco":{s:"1541 – 1614 · pintor",p:[
+["Quién fue","Doménikos Theotokópoulos nació en Creta, entonces veneciana, donde pintaba iconos bizantinos. Pasó por Venecia, donde aprendió de Tiziano, y por Roma. Llegó a España atraído por las obras de El Escorial y se instaló en Toledo, donde vivió hasta su muerte. Un cuadro que pintó para el monasterio no gustó a Felipe II y ya no volvió a trabajar para el rey."],
+["Su estilo","Figuras muy alargadas, colores fríos y ácidos, luces irreales y composiciones que ascienden hacia lo alto: una pintura espiritual, al servicio de la Contrarreforma. Tras siglos de olvido, fue redescubierto por los pintores modernos."],
+["Obras clave","El entierro del señor de Orgaz, El caballero de la mano en el pecho, El expolio y Vista de Toledo."]],a:["Greco"],r:["El entierro del señor de Orgaz","Manierismo","Contrarreforma"]},
+"Caravaggio":{s:"1571 – 1610 · pintor italiano",p:[
+["Quién fue","Michelangelo Merisi, llamado Caravaggio por el pueblo de su familia, vivió en Roma una vida violenta de peleas y detenciones. En 1606 mató a un hombre y huyó a Nápoles, Malta y Sicilia. Murió con 38 años cuando intentaba volver a Roma para obtener el perdón papal."],
+["Su estilo","Crea el tenebrismo: fondos oscuros de los que surgen las figuras iluminadas por un foco de luz intenso. Usa como modelos a gente de la calle, con los pies sucios y las manos de trabajadores, incluso para santos y vírgenes, lo que escandalizó a algunos clientes."],
+["Obras clave","La vocación de san Mateo, La muerte de la Virgen, Judit y Holofernes y David con la cabeza de Goliat."]],r:["Tenebrismo","La vocación de san Mateo","Barroco católico"]},
+"Gian Lorenzo Bernini":{s:"1598 – 1680 · escultor y arquitecto",p:[
+["Quién fue","Hijo de escultor, a los veinte años ya asombraba a Roma. Trabajó para ocho papas y fue el gran artista de la Roma barroca. Su rival fue el arquitecto Borromini."],
+["Su estilo","Convierte el mármol en carne, tela o nube. Busca el instante dramático y la emoción del espectador, y une arquitectura, escultura y luz en una especie de teatro total."],
+["Obras clave","Apolo y Dafne, el Éxtasis de santa Teresa, el baldaquino y la plaza de San Pedro del Vaticano y la Fuente de los Cuatro Ríos en la plaza Navona."]],a:["Bernini"],r:["Éxtasis de santa Teresa","Barroco católico","Contrarreforma"]},
+"Diego Velázquez":{s:"1599 – 1660 · pintor sevillano",p:[
+["Quién fue","Se formó en Sevilla con Francisco Pacheco, con cuya hija se casó. En 1623 fue nombrado pintor del rey Felipe IV y pasó el resto de su vida en la corte de Madrid, donde también ocupó cargos de palacio. Viajó dos veces a Italia."],
+["Su estilo","Empezó con un naturalismo tenebrista y fue soltando la pincelada hasta pintar con manchas que, de cerca, parecen sueltas y, de lejos, forman la imagen. Logra la «perspectiva aérea»: el aire entre las figuras. Retrata con la misma dignidad a reyes, bufones y gente humilde."],
+["Obras clave","Las Meninas, La rendición de Breda, Las hilanderas, El aguador de Sevilla y el retrato del papa Inocencio X."]],a:["Velázquez"],r:["Las Meninas","Barroco católico"]},
+"Rembrandt":{s:"1606 – 1669 · pintor holandés",p:[
+["Quién fue","Rembrandt van Rijn nació en Leiden y triunfó en Ámsterdam como retratista de la burguesía. Después llegaron las desgracias: la muerte de su esposa Saskia y de varios hijos y la bancarrota en 1656."],
+["Su estilo","Domina el claroscuro: una luz dorada que sale de la oscuridad y revela el mundo interior de los personajes. Pinta casi cien autorretratos a lo largo de su vida, que muestran su envejecimiento sin disimulos. También fue un gran grabador."],
+["Obras clave","La ronda de noche, La lección de anatomía del doctor Tulp, El regreso del hijo pródigo y sus autorretratos."]],r:["La ronda de noche","Barroco holandés"]},
+"Johannes Vermeer":{s:"1632 – 1675 · pintor holandés",p:[
+["Quién fue","Vivió siempre en Delft, donde también comerciaba con cuadros. Tuvo quince hijos, pintó muy despacio y murió arruinado. Se conservan solo unas 35 obras suyas. Estuvo olvidado hasta que un crítico lo redescubrió en el siglo XIX."],
+["Su estilo","Interiores silenciosos con una o dos figuras ocupadas en tareas cotidianas, bañados por una luz que entra por una ventana a la izquierda. Usa pigmentos caros, como el azul ultramar del lapislázuli, y probablemente la cámara oscura."],
+["Obras clave","La joven de la perla, La lechera, Vista de Delft y El arte de la pintura."]],a:["Vermeer"],r:["La joven de la perla","Barroco holandés"]},
+"Jean-Honoré Fragonard":{s:"1732 – 1806 · pintor francés",p:[
+["Quién fue","Alumno de Boucher, ganó el premio de Roma. Pintó sobre todo para coleccionistas privados de la aristocracia. La Revolución francesa acabó con su clientela y murió casi olvidado."],
+["Su estilo","Pincelada rápida y ligera, colores pastel, escenas galantes, juegos amorosos y jardines de ensueño: la esencia del rococó."],
+["Obras clave","El columpio, La lectora y la serie Los progresos del amor."]],a:["Fragonard"],r:["El columpio","Rococó"]},
+"Jacques-Louis David":{s:"1748 – 1825 · pintor francés",p:[
+["Quién fue","Ganó el premio de Roma y estudió allí el arte antiguo. Fue diputado durante la Revolución, votó la muerte de Luis XVI y organizó grandes fiestas revolucionarias. Después fue primer pintor de Napoleón. Con la vuelta de los Borbones se exilió en Bruselas, donde murió."],
+["Su estilo","Es el gran pintor neoclásico: dibujo nítido, composiciones ordenadas, colores sobrios y temas que exaltan la virtud cívica y el sacrificio por la patria."],
+["Obras clave","El juramento de los Horacios, La muerte de Marat y La coronación de Napoleón."]],r:["El juramento de los Horacios","Neoclasicismo","Napoleón Bonaparte"]},
+"Antonio Canova":{s:"1757 – 1822 · escultor italiano",p:[
+["Quién fue","Nacido cerca de Treviso, trabajó en Roma y fue el escultor más famoso de Europa. Esculpió a Napoleón y a su familia y, tras la caída del emperador, negoció en París la devolución a Italia de las obras de arte que se había llevado."],
+["Su estilo","Neoclasicismo puro: mármol pulidísimo, belleza ideal, serenidad y gracia inspiradas en la escultura griega."],
+["Obras clave","Psique reanimada por el beso del Amor, Paulina Bonaparte como Venus Victrix y Las tres Gracias."]],a:["Canova"],r:["Psique reanimada por el beso del Amor","Neoclasicismo"]},
+"Francisco de Goya":{s:"1746 – 1828 · pintor aragonés",p:[
+["Quién fue","Nació en Fuendetodos (Zaragoza). Empezó pintando cartones para tapices de la Real Fábrica y llegó a primer pintor de cámara de Carlos IV. En 1793 una enfermedad le dejó completamente sordo. Vivió la Guerra de la Independencia y, desencantado con el absolutismo de Fernando VII, se exilió en Burdeos, donde murió."],
+["Su estilo","Evoluciona del tono alegre de los cartones a una pintura cada vez más libre, crítica y oscura. Ilustrado, denuncia la superstición, la Inquisición y la violencia. Su pincelada suelta y su mundo de pesadillas anuncian el Romanticismo, el impresionismo y el expresionismo."],
+["Obras clave","La familia de Carlos IV, Los Caprichos, El 3 de mayo en Madrid, Los desastres de la guerra y las Pinturas negras de la Quinta del Sordo, como Saturno devorando a su hijo."]],a:["Goya"],r:["El sueño de la razón produce monstruos","El 3 de mayo en Madrid (Los fusilamientos)","Romanticismo"]},
+"Caspar David Friedrich":{s:"1774 – 1840 · pintor alemán",p:[
+["Quién fue","Nació en Greifswald, a orillas del Báltico, y vivió en Dresde. Una tragedia infantil, la muerte de un hermano al intentar salvarle cuando se hundió en el hielo, marcó su carácter melancólico."],
+["Su estilo","Paisajes inmensos y silenciosos, nieblas, montañas, ruinas y mares helados, a menudo con figuras de espaldas que contemplan la naturaleza. Es la pintura de lo sublime y de lo espiritual."],
+["Obras clave","Caminante sobre un mar de nubes, El monje junto al mar, El mar de hielo y Dos hombres contemplando la luna."]],a:["Friedrich"],r:["Caminante sobre un mar de nubes","Lo sublime","Romanticismo"]},
+"Eugène Delacroix":{s:"1798 – 1863 · pintor francés",p:[
+["Quién fue","El gran pintor romántico francés. En 1832 viajó a Marruecos y Andalucía, y ese viaje llenó su obra de luz y de exotismo. Decoró edificios públicos de París, como la iglesia de Saint-Sulpice."],
+["Su estilo","Frente al dibujo frío del neoclasicismo, defiende el color y la pincelada vibrante. Escenas de pasión, violencia, revolución y Oriente."],
+["Obras clave","La libertad guiando al pueblo, La muerte de Sardanápalo, La matanza de Quíos y Mujeres de Argel."]],a:["Delacroix"],r:["La libertad guiando al pueblo","Romanticismo"]},
+"Gustave Courbet":{s:"1819 – 1877 · pintor francés",p:[
+["Quién fue","Nació en Ornans, en el Franco Condado. Rechazado en la Exposición Universal de 1855, montó su propio pabellón, al que llamó «Del realismo». Participó en la Comuna de París de 1871, fue acusado de derribar la columna de la plaza Vendôme y murió exiliado en Suiza."],
+["Su estilo","Pinta solo lo que ve: campesinos, trabajadores, entierros de pueblo y paisajes, en grandes formatos antes reservados a la historia y la religión. «Muéstrenme un ángel y lo pintaré.»"],
+["Obras clave","Un entierro en Ornans, Los picapedreros (destruido en 1945), El taller del pintor y Buenos días, señor Courbet."]],a:["Courbet"],r:["Un entierro en Ornans","Realismo"]},
+"Jean-François Millet":{s:"1814 – 1875 · pintor francés",p:[
+["Quién fue","Hijo de campesinos de Normandía, se instaló en Barbizon, cerca del bosque de Fontainebleau, con otros paisajistas. Vivió muchos años en la pobreza."],
+["Su estilo","Pinta la vida y el trabajo del campo con dignidad casi religiosa, sin idealizar la dureza. Sus campesinos tienen un aire monumental."],
+["Obras clave","Las espigadoras, El Ángelus y El sembrador, que inspiró a Van Gogh."]],a:["Millet"],r:["Las espigadoras","Realismo"]},
+"Claude Monet":{s:"1840 – 1926 · pintor francés",p:[
+["Quién fue","Creció en Le Havre, donde el pintor Eugène Boudin le enseñó a pintar al aire libre. Vivió años de pobreza antes del éxito. Desde 1883 vivió en Giverny, donde creó un jardín con un estanque de nenúfares que pintó durante treinta años."],
+["Su estilo","El impresionista por excelencia: quiere captar la luz de un momento concreto con pinceladas rápidas de color puro. Pinta series del mismo motivo a distintas horas y estaciones para mostrar cómo cambia la luz."],
+["Obras clave","Impresión, sol naciente, La estación de Saint-Lazare, las series de los almiares, la catedral de Ruan y los nenúfares."]],a:["Monet"],r:["Impresión, sol naciente","Impresionismo"]},
+"Pierre-Auguste Renoir":{s:"1841 – 1919 · pintor francés",p:[
+["Quién fue","Empezó decorando porcelanas en un taller de Limoges y París. Fue amigo de Monet, con quien pintó al aire libre. Al final de su vida, con artritis grave, siguió pintando con el pincel atado a la mano."],
+["Su estilo","Pinta la alegría de vivir: fiestas, bailes, comidas al aire libre, retratos y desnudos femeninos, con luz que se filtra entre los árboles y una pincelada suave y vibrante."],
+["Obras clave","Baile en el Moulin de la Galette, El almuerzo de los remeros y Las grandes bañistas."]],a:["Renoir"],r:["Baile en el Moulin de la Galette","Impresionismo"]},
+"Edgar Degas":{s:"1834 – 1917 · pintor y escultor francés",p:[
+["Quién fue","De familia de banqueros parisinos, participó en casi todas las exposiciones impresionistas, aunque prefería llamarse realista. Con los años fue perdiendo vista y trabajó cada vez más con pastel y escultura."],
+["Su estilo","Le interesa el movimiento y la vida moderna: bailarinas, carreras de caballos, cafés, lavanderas. Encuadres descentrados y cortados, como instantáneas fotográficas, influidos por la estampa japonesa. A diferencia de Monet, trabajaba en el taller."],
+["Obras clave","La clase de danza, La absenta, La estrella y la escultura La pequeña bailarina de catorce años."]],a:["Degas"],r:["La clase de danza","Impresionismo"]},
+"Georges Seurat":{s:"1859 – 1891 · pintor francés",p:[
+["Quién fue","Formado en la Escuela de Bellas Artes de París, estudió las teorías científicas sobre el color de Chevreul. Murió con solo 31 años."],
+["Su estilo","Crea el puntillismo o divisionismo: pequeños puntos de color puro yuxtapuestos que el ojo mezcla a distancia. Composiciones ordenadas, figuras geométricas y estáticas."],
+["Obras clave","Tarde de domingo en la isla de la Grande Jatte, Un baño en Asnières y El circo."]],a:["Seurat"],r:["Tarde de domingo en la isla de la Grande Jatte","Puntillismo","Postimpresionismo"]},
+"Vincent van Gogh":{s:"1853 – 1890 · pintor neerlandés",p:[
+["Quién fue","Hijo de un pastor protestante, fue marchante de arte, profesor y predicador entre los mineros de Bélgica antes de dedicarse a pintar, con 27 años. Su hermano Theo lo mantuvo y con él se escribió cientos de cartas. En Arlés vivió una crisis en la que se cortó parte de una oreja; después estuvo internado en el sanatorio de Saint-Rémy. Murió en Auvers-sur-Oise en 1890. En vida vendió muy pocos cuadros."],
+["Su estilo","Colores intensos y simbólicos, aplicados en pinceladas gruesas y ondulantes que transmiten emoción. Se inspira en la estampa japonesa. Abre el camino al expresionismo y al fauvismo."],
+["Obras clave","Los comedores de patatas, Los girasoles, La habitación en Arlés, La noche estrellada y Trigal con cuervos."]],a:["Van Gogh"],r:["La noche estrellada","Postimpresionismo","Expresionismo"]},
+"Paul Cézanne":{s:"1839 – 1906 · pintor francés",p:[
+["Quién fue","Nació en Aix-en-Provence, hijo de un banquero, y fue amigo de infancia del escritor Émile Zola. Expuso con los impresionistas, pero se retiró a Provenza, donde trabajó en solitario. El éxito le llegó al final de su vida."],
+["Su estilo","Quiere hacer del impresionismo «algo sólido y duradero, como el arte de los museos». Construye los objetos con planos de color y reduce la naturaleza a formas geométricas: «el cilindro, la esfera y el cono». Usa varios puntos de vista en un mismo cuadro."],
+["Obras clave","La serie de la montaña Sainte-Victoire, Los jugadores de cartas, sus bodegones de manzanas y Las grandes bañistas."]],a:["Cézanne"],r:["La montaña Sainte-Victoire","Postimpresionismo","Cubismo"]},
+"Gustav Klimt":{s:"1862 – 1918 · pintor austriaco",p:[
+["Quién fue","Hijo de un grabador de oro, empezó decorando edificios públicos de Viena. En 1897 fundó y presidió la Secesión vienesa, un grupo de artistas que rompió con el arte académico. Murió en 1918, tras un ictus agravado por una neumonía."],
+["Su estilo","Une figura y ornamento: cuerpos realistas envueltos en superficies decorativas de pan de oro, espirales y mosaicos inspirados en el arte bizantino. Erotismo, sensualidad y simbolismo."],
+["Obras clave","El beso, Retrato de Adele Bloch-Bauer I, el Friso de Beethoven y Judith I."]],a:["Klimt"],r:["El beso","Modernismo (Art Nouveau)"]},
+"Antoni Gaudí":{s:"1852 – 1926 · arquitecto catalán",p:[
+["Quién fue","Nació en Reus o Riudoms (Tarragona) y estudió arquitectura en Barcelona. Su gran mecenas fue el industrial Eusebi Güell. Dedicó sus últimos años casi en exclusiva a la Sagrada Familia y murió atropellado por un tranvía; al principio no lo reconocieron por su aspecto humilde."],
+["Su estilo","Modernismo muy personal, inspirado en la naturaleza: formas curvas, columnas inclinadas como árboles, trencadís (mosaico de cerámica rota) y estructuras calculadas con maquetas colgantes. Une técnica, simbolismo religioso y artesanía."],
+["Obras clave","Sagrada Familia, Park Güell, Casa Batlló, Casa Milà (La Pedrera) y la cripta de la Colonia Güell."]],a:["Gaudí"],r:["Sagrada Familia","Modernismo (Art Nouveau)"]},
+"Henri Matisse":{s:"1869 – 1954 · pintor francés",p:[
+["Quién fue","Empezó a estudiar derecho y descubrió la pintura convaleciente de una enfermedad. Fue el líder de los fauves. Al final de su vida, operado y en silla de ruedas, creó obras recortando papeles pintados con tijeras."],
+["Su estilo","El color manda: tintas planas, puras e intensas que no imitan la realidad, sino que buscan armonía y expresión. Quería un arte de equilibrio y serenidad, «como un buen sillón»."],
+["Obras clave","Mujer con sombrero, La alegría de vivir, La danza, La habitación roja y los recortables de Jazz."]],a:["Matisse"],r:["Mujer con sombrero","Fauvismo"]},
+"Edvard Munch":{s:"1863 – 1944 · pintor noruego",p:[
+["Quién fue","Su infancia estuvo marcada por la muerte de su madre y de una hermana por tuberculosis. Vivió entre Kristiania (hoy Oslo), Berlín y París. Los nazis incluyeron su obra en el «arte degenerado»."],
+["Su estilo","Pinta estados de ánimo: angustia, celos, enfermedad, soledad, amor y muerte. Líneas ondulantes, colores intensos y formas simplificadas. Es el gran precursor del expresionismo."],
+["Obras clave","El grito (varias versiones desde 1893), La niña enferma, Madonna y el ciclo del Friso de la vida."]],a:["Munch"],r:["El grito","Expresionismo"]},
+"Ernst Ludwig Kirchner":{s:"1880 – 1938 · pintor alemán",p:[
+["Quién fue","Estudió arquitectura en Dresde, donde en 1905 fundó con otros estudiantes el grupo expresionista Die Brücke (El Puente). Tras una crisis nerviosa durante la Primera Guerra Mundial se retiró a Davos, en Suiza. Los nazis requisaron cientos de obras suyas y en 1938 se suicidó."],
+["Su estilo","Colores violentos, formas angulosas y alargadas, perspectiva distorsionada. Retrata la gran ciudad como un lugar de soledad, artificio y prostitución."],
+["Obras clave","La serie de escenas callejeras de Berlín (1913–1915) y Autorretrato como soldado."]],a:["Kirchner"],r:["Calle, Berlín","Expresionismo"]},
+"Pablo Picasso":{s:"1881 – 1973 · pintor y escultor malagueño",p:[
+["Quién fue","Hijo de un profesor de dibujo, se formó en A Coruña y Barcelona y en 1904 se instaló en París. Pasó por etapas muy distintas: azul, rosa, cubista, clásica, surrealista. Nunca volvió a España tras la Guerra Civil y murió en Mougins, en Francia, con 91 años. Es uno de los artistas más prolíficos de la historia."],
+["Su estilo","Con Braque inventa el cubismo, que rompe la perspectiva única, y el collage. Toma ideas de la escultura africana e ibérica. Después nunca deja de reinventarse y trabaja en pintura, escultura, cerámica y grabado."],
+["Obras clave","La vida (época azul), Las señoritas de Aviñón, Retrato de Ambroise Vollard, Guernica y la serie Las Meninas, inspirada en Velázquez."]],a:["Picasso"],r:["Las señoritas de Aviñón","Guernica","Cubismo"]},
+"Umberto Boccioni":{s:"1882 – 1916 · pintor y escultor italiano",p:[
+["Quién fue","Firmó en 1910 el Manifiesto de los pintores futuristas. Se alistó voluntario en la Primera Guerra Mundial y murió con 33 años al caer de un caballo durante un ejercicio militar."],
+["Su estilo","Quiere representar el dinamismo: no un cuerpo quieto, sino su movimiento y su relación con el espacio que lo rodea. Combina influencias del cubismo con la pasión futurista por la velocidad."],
+["Obras clave","La ciudad que sube, Estados de ánimo y Formas únicas de continuidad en el espacio."]],a:["Boccioni"],r:["Formas únicas de continuidad en el espacio","Futurismo"]},
+"Marcel Duchamp":{s:"1887 – 1968 · artista francés",p:[
+["Quién fue","Su Desnudo bajando una escalera escandalizó en la exposición del Armory Show de Nueva York en 1913. Se instaló en Estados Unidos, se acercó a dadá y al surrealismo y en los años 20 dijo haber dejado el arte por el ajedrez, que jugó a nivel de competición."],
+["Su estilo","Inventa el ready-made: un objeto industrial elegido por el artista y presentado como arte. Le interesa un arte para la mente, no solo para la vista («arte retiniano», lo llamaba con desdén)."],
+["Obras clave","Rueda de bicicleta (1913), Fuente (1917), L.H.O.O.Q. (una Gioconda con bigote) y El gran vidrio."]],a:["Duchamp"],r:["Fuente","Ready-made","Dadaísmo","Arte conceptual"]},
+"Salvador Dalí":{s:"1904 – 1989 · pintor catalán",p:[
+["Quién fue","Nació en Figueres. En la Residencia de Estudiantes de Madrid fue amigo de Lorca y Buñuel, con quien hizo la película Un perro andaluz. En París entró en el grupo surrealista, del que fue expulsado. Su musa y esposa fue Gala. Cultivó su propia imagen extravagante y fundó su Teatro-Museo en Figueres."],
+["Su estilo","Inventa el método «paranoico-crítico»: pinta imágenes delirantes y dobles con una técnica minuciosa y académica, como fotografías de sueños."],
+["Obras clave","La persistencia de la memoria, El gran masturbador, Construcción blanda con judías hervidas y Cristo de san Juan de la Cruz."]],a:["Dalí"],r:["La persistencia de la memoria","Surrealismo"]},
+"René Magritte":{s:"1898 – 1967 · pintor belga",p:[
+["Quién fue","Trabajó en publicidad y diseño de papeles pintados antes de dedicarse al surrealismo. Pasó unos años en París con el grupo de Breton y luego vivió en Bruselas una vida tranquila de apariencia burguesa."],
+["Su estilo","Pinta objetos cotidianos con un estilo frío y preciso, pero los combina de forma imposible: hombres con bombín, cielos dentro de pájaros, una noche bajo un cielo de día. Juega con la relación entre imagen, palabra y realidad."],
+["Obras clave","La traición de las imágenes («Esto no es una pipa»), El imperio de las luces, Golconda y El hijo del hombre."]],a:["Magritte"],r:["La traición de las imágenes","Surrealismo"]},
+"Joan Miró":{s:"1893 – 1983 · pintor catalán",p:[
+["Quién fue","Nació en Barcelona y pasó largas temporadas en la masía familiar de Mont-roig. En París se unió a los surrealistas. Vivió sus últimos años en Mallorca. Su fundación está en Montjuïc, en Barcelona."],
+["Su estilo","Crea un lenguaje propio de signos: estrellas, lunas, ojos, pájaros y figuras sencillas sobre fondos lisos, con colores primarios y negro. Surrealismo poético, cercano a la abstracción y al dibujo infantil."],
+["Obras clave","La masía, Carnaval de Arlequín, la serie Constelaciones y el logotipo de La Caixa."]],a:["Miró"],r:["Carnaval de Arlequín","Surrealismo"]},
+"Vasili Kandinsky":{s:"1866 – 1944 · pintor ruso",p:[
+["Quién fue","Abogado en Moscú, dejó el derecho a los treinta años al ver un cuadro de almiares de Monet. En Múnich fundó el grupo El Jinete Azul (1911). Fue profesor de la Bauhaus y, cuando los nazis la cerraron, se instaló en París."],
+["Su estilo","Es uno de los pioneros de la pintura abstracta. Quiere que el color y la forma actúen como la música, directamente sobre el alma, sin representar nada. Sufría sinestesia: decía oír los colores."],
+["Obras clave","Composición VII, Amarillo-rojo-azul y su libro De lo espiritual en el arte (1911)."]],a:["Kandinsky"],r:["Composición VII","Abstracción"]},
+"Piet Mondrian":{s:"1872 – 1944 · pintor neerlandés",p:[
+["Quién fue","Empezó pintando paisajes y fue simplificando hasta la abstracción, pasando por el cubismo en París. Fundó con Theo van Doesburg el grupo De Stijl. Huyendo de la guerra se instaló en Nueva York, cuyo jazz y cuadrícula urbana le fascinaron."],
+["Su estilo","Neoplasticismo: solo líneas rectas horizontales y verticales negras, colores primarios (rojo, amarillo, azul) y no colores (blanco, negro, gris). Busca una armonía universal."],
+["Obras clave","Composición con rojo, amarillo y azul (varias), y Broadway Boogie-Woogie."]],a:["Mondrian"],r:["Composición con rojo, amarillo y azul","Abstracción"]},
+"Jackson Pollock":{s:"1912 – 1956 · pintor estadounidense",p:[
+["Quién fue","Nació en Wyoming. Influido por el muralismo mexicano y el surrealismo, se convirtió en la gran figura del expresionismo abstracto de Nueva York. Luchó toda su vida contra el alcoholismo y murió en un accidente de tráfico."],
+["Su estilo","Inventa el dripping: extiende la tela en el suelo y deja chorrear y gotear la pintura moviéndose alrededor, casi como en una danza. Es la action painting: el cuadro es el rastro del gesto."],
+["Obras clave","Número 1 (Bruma de lavanda), Ritmo de otoño (Número 30) y Postes azules."]],a:["Pollock"],r:["Ritmo de otoño (Número 30)","Action painting","Expresionismo abstracto"]},
+"Mark Rothko":{s:"1903 – 1970 · pintor estadounidense",p:[
+["Quién fue","Nació en Daugavpils, en la actual Letonia, entonces parte del Imperio ruso, y emigró de niño a Estados Unidos. Fue una figura clave del expresionismo abstracto, aunque rechazaba esa etiqueta. Se suicidó en su estudio en 1970."],
+["Su estilo","Pintura de campos de color: grandes rectángulos de bordes difusos que flotan sobre fondos de color. Quería provocar emociones profundas, «tragedia, éxtasis, condena», y pedía que se vieran de cerca."],
+["Obras clave","Los murales Seagram, la Capilla Rothko de Houston y numerosas obras tituladas solo con números o colores."]],a:["Rothko"],r:["Capilla Rothko","Expresionismo abstracto"]},
+"Andy Warhol":{s:"1928 – 1987 · artista estadounidense",p:[
+["Quién fue","Hijo de inmigrantes eslovacos de Pittsburgh, empezó como dibujante publicitario en Nueva York. Su estudio, The Factory, fue un centro de la vida artística. En 1968 sobrevivió a un intento de asesinato."],
+["Su estilo","Usa la serigrafía para repetir en serie imágenes de consumo y de famosos, como si el arte fuera un producto industrial. Borra la frontera entre arte, publicidad y cultura de masas."],
+["Obras clave","Latas de sopa Campbell, Díptico de Marilyn, las Cajas Brillo y las series de accidentes y sillas eléctricas."]],a:["Warhol"],r:["Latas de sopa Campbell","Pop art"]},
+"Roy Lichtenstein":{s:"1923 – 1997 · pintor estadounidense",p:[
+["Quién fue","Profesor de arte en Nueva York y Ohio, se hizo famoso en 1961 al empezar a pintar viñetas de cómic ampliadas."],
+["Su estilo","Imita a mano los procedimientos de la imprenta barata: los puntos Ben-Day, contornos negros gruesos, colores planos y bocadillos con texto. Convierte el cómic de guerra y de amor en gran pintura."],
+["Obras clave","Whaam!, Chica ahogándose y Look Mickey."]],a:["Lichtenstein"],r:["Whaam!","Pop art"]},
+"Joseph Kosuth":{s:"1945 · artista estadounidense",p:[
+["Quién fue","Uno de los pioneros del arte conceptual, que empezó a exponer en Nueva York con apenas veinte años. Ha sido también teórico y profesor."],
+["Su estilo","Trabaja con palabras, definiciones de diccionario, fotografías y objetos para preguntar qué es el arte. En su ensayo El arte después de la filosofía (1969) sostiene que el arte es, sobre todo, una investigación sobre su propia naturaleza."],
+["Obras clave","Una y tres sillas (1965) y la serie Arte como idea como idea."]],a:["Kosuth"],r:["Una y tres sillas","Arte conceptual"]},
+
+"Pericles":{s:"c. 495 – 429 a.C. · político ateniense",p:[
+["Quién fue","El gran líder de la Atenas democrática. Fue elegido estratego (general) quince años seguidos. Murió en la peste que asoló Atenas al comienzo de la guerra del Peloponeso."],
+["Qué hizo","Amplió la democracia pagando un sueldo a los ciudadanos que ejercían cargos públicos, para que también los pobres pudieran participar. Usó el tesoro de la Liga de Delos para reconstruir la Acrópolis tras las guerras médicas, con Fidias al frente. En su famoso discurso fúnebre, recogido por Tucídides, presentó a Atenas como la «escuela de Grecia»."],
+["Por qué importa","Su época da nombre a la edad de oro de Atenas: el siglo de Pericles."]],r:["Democracia ateniense","Fidias","Partenón"]},
+"Alejandro Magno":{s:"356 – 323 a.C. · rey de Macedonia",p:[
+["Quién fue","Hijo de Filipo II de Macedonia y alumno de Aristóteles. Subió al trono con 20 años y en poco más de diez años conquistó el Imperio persa, Egipto y llegó hasta el río Indo. Murió en Babilonia con 32 años."],
+["Qué hizo","Fundó numerosas ciudades, la más famosa Alejandría de Egipto, y difundió la lengua y la cultura griegas por todo Oriente. Tras su muerte, sus generales se repartieron el imperio en reinos helenísticos."],
+["Por qué importa","Con él termina la época de las polis independientes y empieza el helenismo, un mundo mucho más grande y mezclado en el que la filosofía se preocupa más por la felicidad individual que por la política."]],a:["Alejandro"],r:["Aristóteles"]},
+"Martín Lutero":{s:"1483 – 1546 · reformador alemán",p:[
+["Quién fue","Fraile agustino y profesor de teología en Wittenberg. En 1517 publicó 95 tesis contra la venta de indulgencias. Excomulgado por el papa y declarado fuera de la ley por Carlos V en la Dieta de Worms (1521), fue protegido por el elector de Sajonia, en cuyo castillo de Wartburg tradujo la Biblia al alemán."],
+["Qué hizo","Defendió que la salvación llega solo por la fe y la gracia de Dios, no por las obras ni por comprarla; que la única autoridad es la Biblia, que cada creyente puede leer; y que no hace falta una Iglesia mediadora con el papa al frente."],
+["Por qué importa","Rompió la unidad religiosa de Europa y provocó guerras de religión durante más de un siglo. La Iglesia católica respondió con la Contrarreforma."]],a:["Lutero"],r:["Reforma protestante","Contrarreforma","Erasmo de Róterdam"]},
+"Nicolás Copérnico":{s:"1473 – 1543 · astrónomo polaco",p:[
+["Quién fue","Canónigo, médico y astrónomo, estudió en Cracovia y en Italia. Publicó su gran obra, Sobre las revoluciones de las esferas celestes, el mismo año de su muerte."],
+["Qué hizo","Propuso que el Sol, y no la Tierra, está en el centro del universo y que la Tierra gira sobre sí misma cada día y alrededor del Sol cada año (heliocentrismo)."],
+["Por qué importa","Desplazó a la Tierra, y con ella al ser humano, del centro del cosmos. El «giro copernicano» se usa desde entonces para hablar de cualquier cambio radical de perspectiva."]],a:["Copérnico"],r:["Galileo Galilei","Isaac Newton"]},
+"Galileo Galilei":{s:"1564 – 1642 · científico italiano",p:[
+["Quién fue","Profesor en Pisa y Padua. En 1609 perfeccionó el telescopio y lo apuntó al cielo. En 1633 la Inquisición lo obligó a abjurar del heliocentrismo y pasó sus últimos años en arresto domiciliario cerca de Florencia."],
+["Qué hizo","Descubrió las montañas de la Luna, los satélites de Júpiter y las fases de Venus, que apoyaban a Copérnico. Estudió la caída de los cuerpos y el péndulo, y defendió que el libro de la naturaleza está escrito en lenguaje matemático y se lee con experimentos."],
+["Por qué importa","Es uno de los padres de la ciencia moderna. Su condena simboliza el choque entre la autoridad religiosa y la investigación científica; la Iglesia reconoció su error en 1992."]],a:["Galileo"],r:["Nicolás Copérnico","Isaac Newton","René Descartes"]},
+"Isaac Newton":{s:"1643 – 1727 · científico inglés",p:[
+["Quién fue","Profesor en Cambridge, presidente de la Royal Society y director de la Casa de la Moneda. Fue enterrado con honores en la abadía de Westminster."],
+["Qué hizo","En los Principia (1687) formuló las tres leyes del movimiento y la ley de la gravitación universal: la misma fuerza que hace caer una manzana mantiene a la Luna en su órbita. También descompuso la luz blanca en colores con un prisma y desarrolló el cálculo, a la vez que Leibniz."],
+["Por qué importa","Su universo, ordenado por leyes matemáticas, dio a la Ilustración una enorme confianza en la razón."]],a:["Newton"],r:["Galileo Galilei","Ilustración","Voltaire"]},
+"Napoleón Bonaparte":{s:"1769 – 1821 · emperador de los franceses",p:[
+["Quién fue","Militar corso que ascendió gracias a la Revolución. En 1799 tomó el poder con un golpe de Estado y en 1804 se coronó emperador. Dominó gran parte de Europa hasta su derrota en Rusia (1812), en Leipzig y finalmente en Waterloo (1815). Murió desterrado en la isla de Santa Elena."],
+["Qué hizo","Extendió por Europa algunas conquistas de la Revolución, como la igualdad ante la ley y el Código Civil (1804), pero gobernó de forma autoritaria. En 1808 invadió España y puso en el trono a su hermano José, lo que provocó la Guerra de la Independencia."],
+["Por qué importa","Su figura fascinó a los románticos y a Hegel, que lo vio como el «alma del mundo a caballo», y a la vez despertó los nacionalismos de los pueblos que conquistó."]],a:["Napoleón"],r:["G. W. F. Hegel","Francisco de Goya","Jacques-Louis David"]},
+"Charles Darwin":{s:"1809 – 1882 · naturalista inglés",p:[
+["Quién fue","Estudió medicina y teología sin terminar ninguna. Entre 1831 y 1836 dio la vuelta al mundo como naturalista a bordo del Beagle, y sus observaciones en las islas Galápagos fueron decisivas. Publicó tarde su teoría, empujado porque Alfred Russel Wallace había llegado a la misma idea."],
+["Qué hizo","Explicó la evolución de las especies por selección natural: dentro de cada especie hay variaciones y sobreviven y se reproducen más los individuos mejor adaptados, de modo que las especies cambian lentamente. En El origen del hombre aplicó la teoría a nuestra especie."],
+["Por qué importa","El origen de las especies (1859) cambió la biología y obligó a repensar el lugar del ser humano en la naturaleza."]],a:["Darwin"],r:["Friedrich Nietzsche"]}
+});
+Object.assign(F,{
+"Democracia ateniense":{s:"concepto · Grecia",a:["democracia directa","democracia ateniense"],p:[
+["Qué es","Sistema de gobierno de Atenas en los siglos V y IV a.C. Los ciudadanos varones adultos votaban directamente las leyes en la asamblea (ekklesía), que se reunía en la colina de la Pnix. Muchos cargos se sorteaban y estaban pagados, para que los pobres pudieran ejercerlos."],
+["Sus límites","Solo eran ciudadanos los hombres libres hijos de atenienses: quedaban fuera las mujeres, los esclavos y los extranjeros residentes (metecos), la mayoría de la población."],
+["Por qué importa a la filosofía","Si las decisiones se toman convenciendo a la asamblea, saber hablar da poder. De ahí el éxito de los sofistas y la crítica de Platón, que pensaba que la mayoría no siempre sabe lo que es justo."]],r:["Pericles","Sofistas","Platón"]},
+"Sofistas":{s:"concepto · Grecia",a:["sofistas","Sofista"],p:[
+["Qué es","Profesores itinerantes del siglo V a.C. que cobraban por enseñar retórica, el arte de hablar y convencer, y cultura general a los jóvenes que querían triunfar en la política."],
+["Qué pensaban","Muchos eran relativistas: no hay una verdad absoluta, sino opiniones mejores o peores según su utilidad. Distinguían lo que es así por naturaleza (physis) de lo que es así por convención humana (nomos), como las leyes."],
+["Por qué tienen mala fama","Platón los presentó como vendedores de palabras que enseñaban a defender cualquier cosa. De ahí viene la palabra «sofisma», un argumento engañoso."]],r:["Protágoras","Sócrates","Democracia ateniense"]},
+"Mayéutica":{s:"concepto · Sócrates",a:["mayéutica"],p:[
+["Qué es","El método de Sócrates. La palabra significa en griego «arte de la partera»: su madre era comadrona, y él decía que ayudaba a los demás a dar a luz la verdad que ya llevaban dentro."],
+["Cómo funciona","Primero, con preguntas, hace ver al otro que no sabe lo que creía saber (ironía). Después sigue preguntando para que llegue por sí mismo a una definición mejor. Sócrates no da respuestas: guía."],
+["Ejemplo","En el diálogo Menón, Sócrates consigue que un esclavo sin estudios descubra un teorema geométrico solo respondiendo a sus preguntas."]],r:["Sócrates","Intelectualismo moral"]},
+"Intelectualismo moral":{s:"concepto · Sócrates",a:["intelectualismo moral"],p:[
+["Qué es","La idea socrática de que la virtud es conocimiento: quien sabe de verdad qué es el bien, lo hace. Nadie obra mal a sabiendas; el mal nace de la ignorancia."],
+["Consecuencia","Si el mal es ignorancia, la educación y el examen de uno mismo son el camino para ser mejores personas."],
+["Críticas","Aristóteles le objetó que a veces sabemos lo que está bien y no lo hacemos por debilidad de la voluntad, algo que todos hemos vivido."]],r:["Sócrates","Mayéutica","Aristóteles"]},
+"Teoría de las Ideas":{s:"concepto · Platón",a:["mundo de las Ideas","Teoría de las Ideas","las Ideas"],p:[
+["Qué es","La doctrina central de Platón. Por encima del mundo que vemos, cambiante e imperfecto, existe un mundo de Ideas o Formas eternas, inmutables y perfectas. Las cosas son copias de esas Ideas: todos los círculos dibujados imitan imperfectamente la Idea de Círculo."],
+["El conocimiento","Los sentidos solo dan opinión. El verdadero conocimiento es captar las Ideas con la razón. Según Platón, el alma ya las contempló antes de nacer y conocer es recordarlas (reminiscencia). La Idea más alta es la del Bien, que ilumina a todas como el sol."],
+["Influencia","Inspiró el neoplatonismo y, a través de San Agustín, la teología cristiana. Aristóteles la criticó: la forma está en las cosas, no en otro mundo."]],r:["Platón","Mito de la caverna","Aristóteles","La escuela de Atenas"]},
+"Mito de la caverna":{s:"concepto · Platón",a:["mito de la caverna"],p:[
+["El relato","En el libro VII de La República, Platón imagina unos prisioneros encadenados desde niños en una cueva, de cara a la pared. Detrás de ellos arde un fuego y pasan objetos cuyas sombras ven proyectadas: creen que las sombras son la realidad. Uno se libera, sale y, tras quedar deslumbrado, ve el mundo real y el sol. Cuando vuelve para liberar a los demás, se burlan de él y quieren matarlo."],
+["Qué significa","La caverna es el mundo sensible; el exterior, el mundo de las Ideas; el sol, la Idea del Bien. Salir es el camino de la educación filosófica, y el prisionero que vuelve recuerda a Sócrates, condenado por quienes no querían ver."]],r:["Teoría de las Ideas","Platón","Sócrates"]},
+"Ética del término medio":{s:"concepto · Aristóteles",a:["término medio"],p:[
+["Qué es","Para Aristóteles, la virtud es un hábito que consiste en elegir el término medio entre dos vicios, uno por exceso y otro por defecto. El valor está entre la temeridad y la cobardía; la generosidad, entre el derroche y la tacañería."],
+["No es una media matemática","El punto justo depende de la persona y de la situación, y lo encuentra la prudencia (phrónesis), la sabiduría práctica. La virtud se aprende practicándola, igual que se aprende a tocar un instrumento tocando."],
+["Para qué","El objetivo es la felicidad (eudaimonía), que no es placer pasajero, sino vivir bien desarrollando lo mejor de nosotros, sobre todo la razón."]],r:["Aristóteles"]},
+"Neoplatonismo":{s:"corriente filosófica",a:["neoplatonismo","neoplatónico"],p:[
+["Qué es","Renovación de la filosofía de Platón iniciada por Plotino en el siglo III. Todo procede del Uno, un principio supremo, por emanación, como la luz sale del sol, y el alma desea volver a él."],
+["En el Renacimiento","En la Florencia de los Médici, Marsilio Ficino tradujo a Platón y fundó la Academia platónica. Para ellos, la belleza física es un reflejo de la belleza divina y un primer escalón para ascender hacia ella."],
+["En el arte","Explica por qué Botticelli pinta diosas paganas desnudas en un ambiente cristiano: Venus simboliza el amor que eleva el alma."]],r:["Platón","San Agustín","Sandro Botticelli","Pico della Mirandola"]},
+"Feudalismo":{s:"concepto · Edad Media",a:["feudalismo","feudal"],p:[
+["Qué es","Organización social y política de la Europa medieval, sobre todo entre los siglos IX y XIII. El poder se repartía mediante pactos personales: un señor daba a su vasallo un feudo, normalmente tierras, a cambio de fidelidad y ayuda militar."],
+["La sociedad","Se pensaba dividida en tres órdenes: los que rezan (clero), los que luchan (nobleza) y los que trabajan (campesinos, muchos de ellos siervos atados a la tierra)."],
+["En el arte","Explica el románico: iglesias que parecen fortalezas en un mundo rural e inseguro y un Dios representado como señor y juez todopoderoso."]],r:["Románico"]},
+"Escolástica":{s:"corriente filosófica · siglos XI – XIV",a:["escolástica"],p:[
+["Qué es","El método de enseñanza y pensamiento de las escuelas y universidades medievales. Trata de entender y defender racionalmente la fe cristiana usando la lógica y, desde el siglo XIII, la filosofía de Aristóteles."],
+["Cómo trabajaba","Mediante la lectura comentada de textos de autoridad y la disputa: se plantea una cuestión, se exponen los argumentos a favor y en contra y se da una solución que responde a las objeciones."],
+["Figuras","San Anselmo, Pedro Abelardo, Alberto Magno, Tomás de Aquino, Duns Escoto y Guillermo de Ockham."]],r:["Tomás de Aquino","Guillermo de Ockham","Aristóteles"]},
+"Escuela de Traductores de Toledo":{s:"Toledo · siglos XII – XIII",a:["Escuela de Traductores"],p:[
+["Qué fue","Tras la conquista castellana de Toledo en 1085, la ciudad conservó a sabios cristianos, musulmanes y judíos. Desde el siglo XII se tradujeron allí del árabe al latín obras griegas y árabes de filosofía, medicina, matemáticas y astronomía. En el siglo XIII, con Alfonso X el Sabio, también al castellano."],
+["Qué llegó a Europa","Gran parte de Aristóteles, los comentarios de Averroes y Avicena, la medicina de Galeno, el álgebra de al-Juarismi y los números arábigos."],
+["Por qué importa","Hizo llegar a las universidades cristianas una filosofía racional que obligó a repensar la relación entre fe y razón."]],r:["Averroes","Aristóteles","Escolástica"]},
+"Cinco vías":{s:"concepto · Tomás de Aquino",a:["cinco vías"],p:[
+["Qué son","Cinco argumentos de la Suma teológica para demostrar que Dios existe partiendo de lo que observamos en el mundo, no de la fe."],
+["Las cinco","1) Todo lo que se mueve es movido por otro: debe haber un primer motor inmóvil. 2) Toda cosa tiene una causa: debe haber una causa primera. 3) Las cosas pueden existir o no: debe haber un ser necesario. 4) Hay grados de perfección: debe haber un ser perfectísimo. 5) Las cosas naturales actúan con orden hacia un fin: debe haber una inteligencia que las ordene."],
+["De dónde vienen","Varias se inspiran en Aristóteles, que ya hablaba de un primer motor."]],r:["Tomás de Aquino","Aristóteles"]},
+"Navaja de Ockham":{s:"concepto · Guillermo de Ockham",a:["navaja de Ockham","Navaja de Ockham"],p:[
+["Qué es","Principio de economía: no hay que multiplicar las entidades sin necesidad. Entre dos explicaciones que dan cuenta de lo mismo, hay que preferir la más sencilla, la que supone menos cosas."],
+["Para qué la usó","Ockham la usó para «afeitar» entidades innecesarias de la filosofía medieval, como los universales con existencia real."],
+["Hoy","Sigue siendo una regla básica en ciencia: no es una prueba de verdad, sino un criterio para elegir hipótesis."]],r:["Guillermo de Ockham"]},
+"Peste Negra":{s:"epidemia · 1347 – 1351",a:["Peste Negra"],p:[
+["Qué fue","Una epidemia de peste bubónica, causada por la bacteria Yersinia pestis y transmitida por las pulgas de las ratas, que llegó a Europa en barcos procedentes del mar Negro en 1347. En pocos años murió entre un tercio y la mitad de la población europea."],
+["Consecuencias","Faltó mano de obra, hubo revueltas campesinas, persecuciones de judíos acusados de envenenar los pozos y una religiosidad obsesionada con la muerte. El arte se llenó de danzas de la muerte y triunfos de la muerte."],
+["Por qué importa","Agrietó la seguridad del orden medieval justo cuando Ockham separaba fe y razón."]],r:["Guillermo de Ockham","Edad Media"]},
+"Humanismo":{s:"corriente cultural · siglos XIV – XVI",a:["humanismo","humanista","humanistas"],p:[
+["Qué es","Movimiento intelectual que nace en Italia con Petrarca y se extiende por Europa. Quiere recuperar los textos de la Antigüedad griega y latina, leídos en su lengua original, y poner al ser humano, su dignidad y su capacidad, en el centro, sin abandonar la fe cristiana."],
+["Qué cambia","La educación se basa en los studia humanitatis: gramática, retórica, historia, poesía y filosofía moral. Se valoran la vida activa, la fama y la creatividad humana."],
+["Figuras","Petrarca, Pico della Mirandola, Erasmo de Róterdam, Tomás Moro y, en España, Nebrija y Luis Vives."]],r:["Pico della Mirandola","Erasmo de Róterdam","Imprenta","Renacimiento"]},
+"Imprenta":{s:"invento · c. 1450",a:["imprenta"],p:[
+["Qué fue","Johannes Gutenberg, en Maguncia, desarrolló hacia 1450 la imprenta de tipos móviles metálicos, que permitía componer y reutilizar letras sueltas. Su Biblia de 42 líneas (c. 1455) es el primer gran libro impreso en Europa."],
+["Consecuencias","Los libros se abarataron y multiplicaron: en cincuenta años se imprimieron millones de ejemplares. Las ideas de los humanistas y después de Lutero se difundieron con una rapidez nunca vista."]],r:["Humanismo","Erasmo de Róterdam","Martín Lutero"]},
+"Reforma protestante":{s:"movimiento religioso · siglo XVI",a:["Reforma protestante","la Reforma","Reforma"],p:[
+["Qué fue","La ruptura de la cristiandad occidental que empezó Lutero en 1517. Siguieron otras Iglesias: la calvinista en Ginebra y la anglicana de Enrique VIII."],
+["Qué defendía","La salvación solo por la fe, la Biblia como única autoridad, leída en lengua propia, y el sacerdocio de todos los creyentes. Los calvinistas rechazaron además las imágenes en las iglesias."],
+["En el arte","En los países protestantes el arte religioso casi desaparece y los pintores trabajan para la burguesía: retratos, paisajes y escenas cotidianas, como en Holanda."]],r:["Martín Lutero","Contrarreforma","Barroco holandés"]},
+"Contrarreforma":{s:"movimiento religioso · siglos XVI – XVII",a:["Contrarreforma"],p:[
+["Qué fue","La respuesta de la Iglesia católica a la Reforma protestante, fijada en el Concilio de Trento (1545–1563). Reafirmó el valor de las obras, los sacramentos, el culto a la Virgen y los santos y la autoridad del papa. Creó seminarios y se apoyó en nuevas órdenes como los jesuitas."],
+["En el arte","Trento pidió imágenes claras, que enseñaran y conmovieran a los fieles. De ahí el barroco católico: luces dramáticas, éxtasis de santos, martirios y gran teatralidad."]],r:["Reforma protestante","Barroco católico","Gian Lorenzo Bernini","Caravaggio"]},
+"Canon de Policleto":{s:"concepto · escultura griega",a:["Canon","canon"],p:[
+["Qué es","Sistema de proporciones ideales del cuerpo humano que el escultor Policleto expuso en un tratado y aplicó en el Doríforo. Cada parte se mide en relación con las demás y con el todo; la altura total equivale a siete cabezas."],
+["Más tarde","Lisipo, en el siglo IV a.C., propuso un canon más esbelto, de ocho cabezas. La búsqueda de proporciones ideales vuelve en el Renacimiento, por ejemplo en el Hombre de Vitruvio de Leonardo."]],r:["Policleto","Contrapposto","Hombre de Vitruvio"]},
+"Contrapposto":{s:"concepto · escultura",a:["contrapposto"],p:[
+["Qué es","Postura en la que la figura apoya el peso del cuerpo en una pierna, mientras la otra queda relajada. Las caderas y los hombros se inclinan en sentidos opuestos y el cuerpo forma una suave curva en S."],
+["Por qué importa","Rompe la rigidez de las estatuas arcaicas, que estaban de frente con el peso repartido, y da sensación de vida, naturalidad y equilibrio. Los griegos lo perfeccionaron en el siglo V a.C. y el Renacimiento lo recuperó, como en el David de Miguel Ángel."]],r:["Doríforo","David","Policleto"]},
+"Perspectiva lineal":{s:"técnica · Renacimiento",a:["perspectiva lineal","perspectiva matemática","punto de fuga"],p:[
+["Qué es","Sistema geométrico para representar el espacio tridimensional en una superficie plana: las líneas paralelas que se alejan convergen en un punto de fuga situado a la altura de los ojos del espectador, y los objetos disminuyen de tamaño con la distancia."],
+["Quién la inventó","La formuló el arquitecto Filippo Brunelleschi hacia 1415 y la explicó Leon Battista Alberti en su tratado Sobre la pintura (1435). Masaccio fue el primero en aplicarla con rigor en La Trinidad."],
+["Qué significa","El mundo se ordena a la medida del ojo humano: una idea muy humanista."]],r:["Masaccio","La Trinidad","Quattrocento"]},
+"Sfumato":{s:"técnica · Leonardo",a:["sfumato"],p:[
+["Qué es","Técnica pictórica de Leonardo da Vinci que difumina los contornos con capas finísimas de pintura translúcida (veladuras), de modo que las formas se funden suavemente con la sombra, «como el humo»."],
+["Efecto","Da a las figuras un aire vivo, misterioso y atmosférico. El ejemplo más famoso son las comisuras de los labios y los ojos de La Gioconda."]],r:["Leonardo da Vinci"]},
+"Tenebrismo":{s:"técnica · Barroco",a:["tenebrismo"],p:[
+["Qué es","Forma extrema de claroscuro creada por Caravaggio: las figuras surgen de un fondo casi negro iluminadas por un foco de luz intenso y dirigido, como un rayo."],
+["Efecto","Dramatiza la escena y centra la atención en lo esencial. En la pintura religiosa, la luz se lee como la gracia divina que irrumpe en la vida."],
+["En España","Lo cultivaron Ribera, Zurbarán y el joven Velázquez."]],r:["Caravaggio","La vocación de san Mateo","Barroco católico"]},
+"Duda metódica":{s:"concepto · Descartes",a:["duda metódica"],p:[
+["Qué es","El método de Descartes para encontrar una verdad absolutamente segura: rechazar como falso todo aquello de lo que se pueda dudar mínimamente."],
+["Los pasos","Duda de los sentidos, porque a veces engañan. Duda de que esté despierto, porque los sueños parecen reales. Duda incluso de las matemáticas, imaginando un genio maligno que le engañara. Pero no puede dudar de que está dudando, es decir, pensando. De ahí su primera certeza: «pienso, luego existo» (cogito, ergo sum)."],
+["Matiz","No es escepticismo: la duda es un medio para llegar a la certeza, no un fin."]],r:["René Descartes","Racionalismo"]},
+"Racionalismo":{s:"corriente filosófica · siglo XVII",a:["racionalismo"],p:[
+["Qué es","Corriente que sostiene que la razón es la fuente principal del conocimiento verdadero. Hay ideas innatas que no proceden de la experiencia, y el conocimiento puede construirse deductivamente, como en las matemáticas."],
+["Figuras","Descartes, Spinoza y Leibniz."],
+["Su rival","El empirismo inglés (Locke, Hume) defendía lo contrario: todo conocimiento procede de la experiencia y la mente nace como una hoja en blanco. Kant intentó unir ambas posturas."]],r:["René Descartes","Baruch Spinoza","Immanuel Kant"]},
+"Estado de naturaleza":{s:"concepto · filosofía política",a:["estado de naturaleza"],p:[
+["Qué es","Una hipótesis: cómo vivirían los seres humanos si no existiera ningún Estado ni ley. Sirve para explicar por qué necesitamos un gobierno y qué límites debe tener."],
+["Tres versiones","Para Hobbes es una guerra de todos contra todos, así que el Estado debe ser absoluto. Para Locke los seres humanos ya tienen derechos naturales (vida, libertad, propiedad) que el gobierno debe proteger. Para Rousseau el ser humano natural es bueno y libre, y es la sociedad la que lo corrompe."]],r:["Thomas Hobbes","Contrato social","Jean-Jacques Rousseau"]},
+"Contrato social":{s:"concepto · filosofía política",a:["contrato social","El contrato social"],p:[
+["Qué es","La idea de que la sociedad política y el poder del Estado nacen de un acuerdo entre individuos libres, y no de Dios ni de la tradición. Si el poder viene de un pacto, se puede juzgar si lo cumple."],
+["Versiones","Hobbes: los individuos ceden todo su poder a un soberano absoluto a cambio de seguridad. Locke: el gobierno protege los derechos naturales y, si no lo hace, el pueblo puede rebelarse. Rousseau: cada uno se une a todos y obedece a la voluntad general, de modo que obedece a una ley que él mismo se da."],
+["Por qué importa","Está en la base de las revoluciones liberales y de las democracias modernas."]],r:["Thomas Hobbes","Jean-Jacques Rousseau","Voluntad general"]},
+"Separación de poderes":{s:"concepto · Montesquieu",a:["separación de poderes","separar los poderes"],p:[
+["Qué es","El principio de que el poder del Estado debe dividirse en tres: legislativo (hace las leyes), ejecutivo (gobierna y las aplica) y judicial (juzga), en manos de órganos distintos que se controlan mutuamente."],
+["Por qué","Montesquieu: «para que no se pueda abusar del poder, es preciso que el poder frene al poder». Si un mismo órgano hace las leyes y juzga, no hay libertad."],
+["Hoy","Es un pilar del Estado de derecho y aparece en la Constitución española de 1978: Cortes Generales, Gobierno y jueces."]],r:["Montesquieu"]},
+"Voluntad general":{s:"concepto · Rousseau",a:["voluntad general"],p:[
+["Qué es","Para Rousseau, la voluntad del pueblo como cuerpo político cuando busca el bien común. No es la suma de los intereses particulares (eso es la «voluntad de todos»), sino lo que conviene a todos."],
+["Consecuencias","La soberanía pertenece al pueblo y no se puede delegar ni dividir. Obedecer la ley que expresa la voluntad general es obedecerse a uno mismo, y por tanto ser libre."],
+["Debate","Algunos críticos han visto en ella un peligro: que se use para justificar la opresión de quien piensa distinto en nombre de la voluntad general."]],r:["Jean-Jacques Rousseau","Contrato social"]},
+"Despotismo ilustrado":{s:"concepto · siglo XVIII",a:["despotismo ilustrado"],p:[
+["Qué es","Forma de gobierno de algunos monarcas absolutos del siglo XVIII que aplicaron reformas inspiradas en la Ilustración (en educación, economía, obras públicas o administración) sin renunciar a su poder absoluto ni dar participación al pueblo."],
+["Lema","«Todo para el pueblo, pero sin el pueblo»."],
+["Ejemplos","Federico II de Prusia, Catalina II de Rusia, José II de Austria y Carlos III en España, que creó el Jardín Botánico y la Puerta de Alcalá de Madrid."]],r:["Ilustración","Immanuel Kant"]},
+"Enciclopedia":{s:"obra · 1751 – 1772",a:["Enciclopedia"],p:[
+["Qué fue","El gran proyecto editorial de la Ilustración francesa, dirigido por Diderot y el matemático d'Alembert: 28 volúmenes, 17 de textos y 11 de láminas, que querían reunir todo el saber humano, incluidas las artes y oficios."],
+["Por qué fue polémica","Además de informar, criticaba de forma más o menos disimulada la intolerancia religiosa, los privilegios y la superstición. Fue prohibida varias veces y se terminó casi a escondidas."],
+["Colaboradores","Voltaire, Rousseau, Montesquieu y muchos otros."]],r:["Voltaire","Ilustración"]},
+"Lo sublime":{s:"concepto · estética",a:["sublime","lo sublime"],p:[
+["Qué es","Sentimiento que mezcla asombro, admiración y miedo ante algo inmenso o poderoso: una tormenta, un abismo, una montaña, el mar embravecido. Lo bello agrada; lo sublime sobrecoge."],
+["Quién lo pensó","Edmund Burke (1757) y Kant lo distinguieron de lo bello. Kant explica que, ante lo sublime, sentimos lo pequeño que es nuestro cuerpo, pero también la grandeza de nuestra razón, que puede pensar el infinito."],
+["En el arte","Es clave en el Romanticismo, sobre todo en los paisajes de Friedrich y de Turner."]],r:["Caspar David Friedrich","Romanticismo","Immanuel Kant"]},
+"Dialéctica":{s:"concepto · Hegel y Marx",a:["dialéctica"],p:[
+["Qué es","En Hegel, el movimiento por el que la realidad y el pensamiento avanzan a través de contradicciones. Toda situación lleva dentro su contrario; el choque entre ambos se resuelve en una situación nueva que supera a las dos y conserva lo mejor de cada una. Se suele resumir como tesis, antítesis y síntesis."],
+["En Marx","Marx aplica la dialéctica a la historia material: el conflicto entre clases sociales y entre las fuerzas productivas y las relaciones de propiedad es lo que hace avanzar la sociedad."],
+["Origen","En Platón, la dialéctica era el arte del diálogo que lleva a las Ideas."]],r:["G. W. F. Hegel","Karl Marx","Materialismo histórico"]},
+"Materialismo histórico":{s:"concepto · Marx",a:["materialismo histórico"],p:[
+["Qué es","La teoría de Marx y Engels según la cual la base de toda sociedad es su economía: cómo se produce y quién posee los medios de producción (tierras, fábricas, máquinas). Sobre esa base se levantan las leyes, la política, la religión y las ideas, que tienden a justificar el poder de la clase dominante."],
+["La historia","Cada modo de producción (esclavista, feudal, capitalista) entra en crisis por sus propias contradicciones y da paso al siguiente, a través de la lucha de clases."]],r:["Karl Marx","Lucha de clases","Dialéctica"]},
+"Lucha de clases":{s:"concepto · Marx",a:["lucha de clases"],p:[
+["Qué es","El conflicto entre grupos sociales con intereses opuestos por su posición en la economía: amos y esclavos, señores y siervos, burgueses y proletarios. El Manifiesto comunista empieza así: «La historia de todas las sociedades hasta nuestros días es la historia de la lucha de clases»."],
+["En el capitalismo","La burguesía posee los medios de producción y el proletariado solo tiene su trabajo, que vende a cambio de un salario. Marx pensaba que este conflicto llevaría a una revolución y a una sociedad sin clases."]],r:["Karl Marx","Materialismo histórico","Revolución industrial"]},
+"Revolución industrial":{s:"proceso histórico · c. 1760 – 1850",a:["Revolución industrial","industrialización"],p:[
+["Qué fue","El paso de una economía agraria y artesanal a otra basada en fábricas y máquinas. Empezó en Gran Bretaña con la industria textil y la máquina de vapor perfeccionada por James Watt, y se extendió con el ferrocarril."],
+["Consecuencias","Crecieron ciudades industriales como Manchester, nació el proletariado, con jornadas de catorce horas, trabajo infantil y barrios insalubres, y una burguesía industrial muy rica. De ahí surgieron el movimiento obrero, los sindicatos y el socialismo."],
+["En el arte","Inspira el Realismo, que mira al trabajo, y más tarde la fascinación futurista por la máquina."]],r:["Karl Marx","Realismo","Lucha de clases"]},
+"Nihilismo":{s:"concepto · Nietzsche",a:["nihilismo"],p:[
+["Qué es","Del latín nihil, «nada». Es la situación en la que los valores supremos pierden su valor y la vida parece no tener sentido. Para Nietzsche, es la consecuencia de la «muerte de Dios» en la cultura europea."],
+["Dos nihilismos","El pasivo se resigna a que nada vale nada. El activo destruye los viejos valores para dejar sitio a otros nuevos, que afirmen la vida."]],r:["Friedrich Nietzsche","Superhombre"]},
+"Superhombre":{s:"concepto · Nietzsche",a:["superhombre"],p:[
+["Qué es","En Así habló Zaratustra, el ideal de un ser humano que, tras la muerte de Dios, crea sus propios valores, se supera a sí mismo continuamente y afirma la vida tal como es, con su dolor, sin buscar consuelo en otro mundo."],
+["Malentendido","No es una raza superior ni un dominador de los demás, aunque los nazis manipularon así la idea. Es una tarea personal de superación."]],r:["Friedrich Nietzsche","Nihilismo"]},
+"Inconsciente":{s:"concepto · Freud",a:["inconsciente"],p:[
+["Qué es","La parte de la mente de la que no nos damos cuenta y que, según Freud, contiene deseos, recuerdos y conflictos reprimidos porque resultan inaceptables. Aunque no lo sepamos, sigue influyendo en lo que hacemos y sentimos."],
+["Cómo se manifiesta","En los sueños, que Freud llamó «la vía regia» hacia el inconsciente; en los lapsus, olvidos y actos fallidos; y en los síntomas neuróticos."],
+["En el arte","Los surrealistas quisieron liberarlo con la escritura y el dibujo automáticos y pintando sueños."]],r:["Sigmund Freud","Psicoanálisis","Surrealismo"]},
+"Psicoanálisis":{s:"método · Freud",a:["psicoanálisis"],p:[
+["Qué es","El método terapéutico y la teoría de la mente creados por Freud a finales del siglo XIX. El paciente, tumbado en un diván, dice todo lo que le pasa por la cabeza (asociación libre) y el analista interpreta lo que aparece para hacer consciente lo reprimido."],
+["Ideas clave","El inconsciente, la represión, la importancia de la infancia y de la sexualidad, y la división de la mente en ello, yo y superyó."],
+["Hoy","Fue enormemente influyente en la cultura del siglo XX, aunque la psicología científica ha discutido muchas de sus hipótesis."]],r:["Sigmund Freud","Inconsciente"]},
+"Existencialismo":{s:"corriente filosófica · siglo XX",a:["existencialismo","existencialista"],p:[
+["Qué es","Corriente que pone en el centro la existencia concreta del individuo: su libertad, su responsabilidad, la angustia, el absurdo y la muerte. No hay una naturaleza humana dada ni un sentido garantizado: cada uno se hace a sí mismo con sus actos."],
+["Precursores y figuras","Kierkegaard y Nietzsche en el siglo XIX; Unamuno; y, tras la Segunda Guerra Mundial, Sartre, Simone de Beauvoir y Albert Camus, con influencia de Heidegger."],
+["Por qué entonces","Tras Auschwitz e Hiroshima, la confianza en el progreso se había hundido: había que pensar cómo vivir con sentido sin garantías."]],r:["Jean-Paul Sartre","Simone de Beauvoir","Søren Kierkegaard","Martin Heidegger"]},
+"Banalidad del mal":{s:"concepto · Hannah Arendt",a:["banalidad del mal"],p:[
+["Qué es","Expresión que Hannah Arendt usó en su libro sobre el juicio a Adolf Eichmann (1963). El organizador de la deportación de millones de judíos no le pareció un monstruo sádico, sino un funcionario gris que hablaba con frases hechas, obedecía órdenes y se preocupaba por su carrera."],
+["Qué significa","Los peores crímenes pueden cometerlos personas normales que no piensan por sí mismas ni se ponen en el lugar de los demás. Por eso pensar, juzgar por uno mismo, es una responsabilidad moral."],
+["Polémica","El libro causó un gran escándalo; algunos le reprocharon minimizar la culpa de Eichmann, cosa que ella no pretendía."]],r:["Hannah Arendt"]},
+"Puntillismo":{s:"técnica · postimpresionismo",a:["puntillismo","divisionismo"],p:[
+["Qué es","Técnica creada por Georges Seurat hacia 1884: pintar con pequeños puntos de colores puros, sin mezclar en la paleta, para que se combinen en el ojo del espectador a cierta distancia."],
+["Por qué","Se basa en las teorías científicas del color de Chevreul y otros: la mezcla óptica debía dar colores más luminosos que la mezcla de pigmentos. Seguidor destacado fue Paul Signac."]],r:["Georges Seurat","Postimpresionismo"]},
+"Ready-made":{s:"concepto · Duchamp",a:["ready-made","Ready-made"],p:[
+["Qué es","Un objeto fabricado en serie (una rueda de bicicleta, un botellero, un urinario) que el artista elige, firma y presenta como obra de arte sin apenas modificarlo. Lo inventó Marcel Duchamp a partir de 1913."],
+["Qué plantea","Si un urinario puede ser arte, lo que hace arte a una obra no es la habilidad ni la belleza, sino la decisión del artista y el contexto del museo. Es el origen del arte conceptual."]],r:["Marcel Duchamp","Fuente","Arte conceptual"]},
+"Action painting":{s:"técnica · expresionismo abstracto",a:["action painting","Action painting","dripping"],p:[
+["Qué es","Nombre que dio el crítico Harold Rosenberg en 1952 a la pintura gestual de Pollock y otros artistas de Nueva York: el lienzo se convierte en un espacio donde actuar, y el cuadro es el rastro de esa acción."],
+["Dripping","La técnica de Pollock: con la tela en el suelo, deja chorrear la pintura desde palos o latas agujereadas moviéndose alrededor, sin tocar el lienzo con el pincel."]],r:["Jackson Pollock","Expresionismo abstracto"]}
+});
+Object.assign(EV,{
+"grecia:0":{t:"Las guerras médicas",p:[
+["Qué pasó","El Imperio persa, el mayor de su tiempo, intentó dos veces someter Grecia. En el 490 a.C. los atenienses vencieron en la llanura de Maratón. Diez años después, el rey Jerjes invadió Grecia con un ejército enorme: los espartanos de Leónidas lo retrasaron en las Termópilas, Atenas fue saqueada, pero la flota griega, dirigida por Temístocles, ganó en Salamina (480 a.C.) y al año siguiente los griegos vencieron en Platea."],
+["Por qué importa","Los griegos sintieron que había triunfado la libertad de las polis frente al despotismo oriental. Atenas, gracias a su flota, salió como gran potencia y creó la Liga de Delos, una alianza que acabó convirtiendo en su imperio."]],r:["Pericles","Democracia ateniense"]},
+"grecia:1":{t:"La época de Pericles",p:[
+["Qué pasó","Durante unos treinta años, Pericles dominó la política ateniense siendo elegido estratego una y otra vez. Pagó sueldos a los ciudadanos que ejercían cargos y jurados, y la democracia se hizo más igualitaria entre los ciudadanos."],
+["Por qué importa","Atenas vivió su edad de oro: tragedias de Esquilo, Sófocles y Eurípides, historia de Heródoto y Tucídides, la Acrópolis de Fidias, los sofistas y Sócrates. Pero esa riqueza salía en parte de los tributos de sus aliados, lo que generó resentimiento y acabó en guerra."]],r:["Pericles","Democracia ateniense","Sofistas"]},
+"grecia:2":{t:"La construcción del Partenón",p:[
+["Qué pasó","Tras la destrucción de la Acrópolis por los persas, Pericles impulsó su reconstrucción con dinero de la Liga de Delos. El Partenón, templo de Atenea Parthenos, lo diseñaron los arquitectos Ictino y Calícrates y Fidias dirigió la decoración escultórica."],
+["Por qué importa","Es la obra cumbre del orden dórico y del clasicismo, y también una propaganda del poder ateniense. Siglos después fue iglesia, mezquita y polvorín; en 1687 una bomba veneciana hizo estallar la pólvora otomana que guardaba y lo dejó en ruinas."]],r:["Partenón","Fidias","Pericles"]},
+"grecia:3":{t:"La guerra del Peloponeso",p:[
+["Qué pasó","Esparta y sus aliados se enfrentaron a Atenas y su imperio durante casi treinta años. Atenas sufrió una terrible peste (430 a.C.) en la que murió Pericles y un desastre militar en Sicilia (413 a.C.). En el 404 a.C. se rindió y Esparta impuso el gobierno de los Treinta Tiranos."],
+["Por qué importa","Atenas perdió su imperio y vivió años de violencia y desconfianza. La historia de la guerra la contó Tucídides, que inventó la historia crítica. La crisis explica el clima en que se juzgó a Sócrates."]],r:["Sócrates","Pericles"]},
+"grecia:4":{t:"La condena de Sócrates",p:[
+["Qué pasó","En el 399 a.C., ya restaurada la democracia, tres ciudadanos acusaron a Sócrates de no reconocer a los dioses de la ciudad, introducir nuevas divinidades y corromper a los jóvenes. Algunos de sus antiguos discípulos, como Critias, uno de los Treinta Tiranos, habían sido enemigos de la democracia. Un jurado de unos 500 ciudadanos lo condenó a muerte."],
+["Por qué importa","Sócrates rechazó huir, como le ofrecieron sus amigos, para no desobedecer las leyes, y bebió la cicuta. Platón lo narró en la Apología, el Critón y el Fedón, y su muerte le hizo desconfiar para siempre de la democracia."]],r:["Sócrates","Platón"]},
+"grecia:5":{t:"Alejandro Magno y el helenismo",p:[
+["Qué pasó","Alejandro de Macedonia, alumno de Aristóteles, conquistó en once años el Imperio persa, Egipto y llegó hasta la India. Al morir en el 323 a.C., sus generales se repartieron el imperio en reinos como el de los Ptolomeos en Egipto."],
+["Por qué importa","Empieza el helenismo: la cultura griega se extiende por todo Oriente, y ciudades como Alejandría, con su gran biblioteca, se convierten en centros del saber. Las polis pierden su independencia y la filosofía se centra en cómo ser feliz y sereno: estoicos, epicúreos y escépticos."]],r:["Alejandro Magno","Aristóteles"]},
+
+"medieval:0":{t:"La caída del Imperio romano de Occidente",p:[
+["Qué pasó","Tras siglos de crisis y presión de pueblos germánicos, en el 476 el jefe hérulo Odoacro depuso al último emperador de Occidente, el joven Rómulo Augústulo, y envió las insignias imperiales a Constantinopla. El Imperio de Oriente, Bizancio, siguió existiendo casi mil años más."],
+["Por qué importa","Se considera el inicio de la Edad Media. Europa occidental se divide en reinos germánicos, las ciudades decaen y la Iglesia se convierte en la gran institución que conserva el latín, la escritura y la cultura clásica en los monasterios."]],r:["San Agustín"]},
+"medieval:1":{ref:"Feudalismo"},
+"medieval:2":{t:"Las Cruzadas",p:[
+["Qué pasó","En 1095 el papa Urbano II llamó a liberar Jerusalén, en manos musulmanas. La primera cruzada tomó la ciudad en 1099 y fundó reinos cristianos en Tierra Santa. Hubo varias cruzadas más; en la cuarta (1204), los cruzados saquearon Constantinopla, una ciudad cristiana. En 1291 cayó Acre, el último bastión cruzado."],
+["Por qué importa","Fueron guerras de religión con mucha violencia, también contra judíos en Europa. Pero intensificaron el comercio con Oriente, enriquecieron a ciudades italianas como Venecia y Génova y pusieron en contacto a Europa con la cultura bizantina e islámica."]],r:["Escuela de Traductores de Toledo"]},
+"medieval:3":{ref:"Escuela de Traductores de Toledo"},
+"medieval:4":{t:"El nacimiento de las universidades",p:[
+["Qué pasó","Entre finales del siglo XI y el siglo XIII, maestros y estudiantes se organizaron en corporaciones (universitas) en ciudades como Bolonia, París, Oxford y Salamanca (1218), con privilegios del papa o del rey. Se estudiaba primero artes liberales y después teología, derecho o medicina, todo en latín."],
+["Por qué importa","Coincide con el renacer de las ciudades y el comercio. Las universidades fueron el lugar de la escolástica y de los grandes debates sobre Aristóteles, y el modelo de las universidades actuales."]],r:["Escolástica","Tomás de Aquino"]},
+"medieval:5":{ref:"Peste Negra"},
+
+"renacimiento:0":{t:"La Florencia de los Médici",p:[
+["Qué pasó","Florencia era una república rica gracias a la industria de la lana y a la banca. Desde 1434 la familia Médici, banqueros del papa, la gobernó de hecho sin ocupar formalmente el poder. Su figura más famosa fue Lorenzo el Magnífico (1449–1492)."],
+["Por qué importa","Los Médici fueron mecenas de artistas y sabios: Botticelli, el joven Miguel Ángel, la Academia platónica de Ficino. Las grandes familias y los gremios competían encargando obras para ganar prestigio, y eso explica el florecimiento del Quattrocento."]],r:["Sandro Botticelli","Neoplatonismo","Quattrocento","Nicolás Maquiavelo"]},
+"renacimiento:1":{ref:"Imprenta"},
+"renacimiento:2":{t:"La caída de Constantinopla",p:[
+["Qué pasó","El 29 de mayo de 1453 el sultán otomano Mehmed II tomó Constantinopla, capital del Imperio bizantino, tras un asedio en el que usó enormes cañones. La ciudad pasó a llamarse Estambul y Santa Sofía se convirtió en mezquita."],
+["Por qué importa","Acabó el Imperio romano de Oriente. Muchos sabios bizantinos ya habían llegado o llegaron a Italia con manuscritos griegos, lo que alimentó el estudio de Platón y de los clásicos. Además, los otomanos dificultaron las rutas comerciales hacia Oriente, un estímulo para buscar otras por mar."]],r:["Humanismo","Neoplatonismo"]},
+"renacimiento:3":{t:"La llegada de Colón a América",p:[
+["Qué pasó","Financiado por los Reyes Católicos, Cristóbal Colón buscaba llegar a Asia navegando hacia el oeste. El 12 de octubre de 1492 desembarcó en una isla de las Bahamas, creyendo estar en las Indias."],
+["Por qué importa","Empieza la conquista y colonización europea de América, con enormes consecuencias: la muerte de gran parte de la población indígena por guerras y epidemias, el comercio de esclavos africanos y la llegada de plata y nuevos productos a Europa. También surgen debates sobre los derechos de los pueblos indígenas, como el de Bartolomé de las Casas, y la sensación de que el mundo conocido era más grande de lo que decían los antiguos, lo que inspira obras como Utopía."]],r:["Tomás Moro"]},
+"renacimiento:4":{ref:"Reforma protestante"},
+"renacimiento:5":{t:"El saco de Roma",p:[
+["Qué pasó","En mayo de 1527 las tropas del emperador Carlos V, muchas sin cobrar y entre ellas lansquenetes alemanes luteranos, asaltaron Roma, que estaba aliada con Francia. Durante semanas saquearon iglesias y palacios y mataron a miles de personas. El papa Clemente VII tuvo que refugiarse en el castillo de Sant'Angelo."],
+["Por qué importa","Fue un trauma para la cultura italiana: la ciudad que se veía como nueva capital del arte y del humanismo quedó devastada. Junto a la Reforma, rompe la confianza optimista del Renacimiento y ayuda a explicar el manierismo."]],r:["Manierismo","Reforma protestante"]},
+"renacimiento:6":{ref:"Nicolás Copérnico"},
+
+"barroco:0":{ref:"Contrarreforma"},
+"barroco:1":{ref:"Galileo Galilei"},
+"barroco:2":{t:"La guerra de los Treinta Años",p:[
+["Qué pasó","Empezó en 1618 como una revuelta de los protestantes de Bohemia contra los Habsburgo católicos y se convirtió en una guerra europea en la que participaron el Imperio, España, Suecia, Dinamarca y Francia, que siendo católica apoyó a los protestantes contra los Habsburgo."],
+["Por qué importa","Devastó Alemania, que perdió en algunas regiones más de un tercio de su población. La paz de Westfalia (1648) reconoció la libertad religiosa de los príncipes y la independencia de las Provincias Unidas (Holanda), y marcó el declive de la hegemonía española. Descartes sirvió como soldado en sus primeros años."]],r:["René Descartes","Barroco holandés"]},
+"barroco:3":{t:"La guerra civil inglesa",p:[
+["Qué pasó","El rey Carlos I quiso gobernar sin el Parlamento y cobrar impuestos sin su permiso, y además chocaba con los puritanos por la religión. En 1642 estalló la guerra entre los partidarios del rey y los del Parlamento, dirigidos por Oliver Cromwell. El rey fue derrotado, juzgado y decapitado en 1649, y Cromwell gobernó como Lord Protector."],
+["Por qué importa","Fue la primera vez que un pueblo juzgaba y ejecutaba a su rey. La experiencia del caos llevó a Hobbes a defender un poder absoluto que garantizara la paz."]],r:["Thomas Hobbes","Estado de naturaleza"]},
+"barroco:4":{t:"Luis XIV y la España del Siglo de Oro",p:[
+["Qué pasó","Luis XIV gobernó Francia 72 años (1643–1715), el reinado más largo de la historia europea. Convirtió el palacio de Versalles en escenario de su poder y sometió a la nobleza a la vida de corte. Mientras, la España de Felipe IV y Carlos II perdía poder en Europa, pero vivía un esplendor cultural: Velázquez, Zurbarán, Murillo, Calderón, Quevedo o Góngora."],
+["Por qué importa","Es el modelo de la monarquía absoluta, la que reina por derecho divino. El arte barroco cortesano sirve para mostrar ese poder."]],r:["Diego Velázquez","Barroco católico"]},
+"barroco:5":{ref:"Isaac Newton"},
+
+"ilustracion:0":{t:"Newton, la Revolución Gloriosa y Locke",p:[
+["Qué pasó","En 1687 Newton publicó sus Principia. En 1688 el Parlamento inglés destronó a Jacobo II, católico y absolutista, sin apenas violencia, y ofreció la corona a Guillermo de Orange y María. En 1689 aprobaron la Declaración de Derechos (Bill of Rights), que limita el poder del rey."],
+["Por qué importa","Inglaterra se convierte en una monarquía parlamentaria. Ese mismo año, John Locke publica sus Tratados sobre el gobierno civil: las personas tienen derechos naturales a la vida, la libertad y la propiedad, y si el gobierno no los respeta, el pueblo puede rebelarse. Es la base del liberalismo."]],r:["Isaac Newton","Contrato social","Montesquieu"]},
+"ilustracion:1":{t:"Las excavaciones de Herculano y Pompeya",p:[
+["Qué pasó","Estas dos ciudades romanas habían quedado sepultadas por la erupción del Vesubio en el año 79. En 1738 empezaron las excavaciones en Herculano y en 1748 en Pompeya, impulsadas por el rey de Nápoles, el futuro Carlos III de España."],
+["Por qué importa","Por primera vez se veía cómo vivían los romanos: casas, pinturas, objetos cotidianos. Junto a los escritos de Winckelmann sobre el arte griego, despertó la pasión por la Antigüedad que dio lugar al neoclasicismo."]],r:["Neoclasicismo","Despotismo ilustrado"]},
+"ilustracion:2":{ref:"Enciclopedia"},
+"ilustracion:3":{ref:"Despotismo ilustrado"},
+"ilustracion:4":{t:"La independencia de Estados Unidos",p:[
+["Qué pasó","Las trece colonias británicas de Norteamérica se rebelaron contra los impuestos decididos en Londres sin su participación. El 4 de julio de 1776 proclamaron su independencia y, tras una guerra en la que les ayudaron Francia y España, la consiguieron en 1783."],
+["Por qué importa","La Declaración de Independencia, redactada por Thomas Jefferson, aplica las ideas de Locke: todos los hombres tienen derechos inalienables a la vida, la libertad y la búsqueda de la felicidad. La Constitución de 1787 recoge la separación de poderes de Montesquieu. Sin embargo, mantuvo la esclavitud."]],r:["Separación de poderes","Contrato social"]},
+"ilustracion:5":{t:"La Revolución francesa",p:[
+["Qué pasó","La monarquía estaba en bancarrota y Luis XVI convocó los Estados Generales. El Tercer Estado se proclamó Asamblea Nacional y el 14 de julio de 1789 el pueblo de París tomó la Bastilla. En agosto se abolieron los privilegios feudales y se aprobó la Declaración de los Derechos del Hombre y del Ciudadano."],
+["Por qué importa","Acabó con el Antiguo Régimen en Francia: libertad, igualdad ante la ley y soberanía nacional. Después vinieron la república, la ejecución del rey (1793), el Terror de Robespierre y finalmente Napoleón. Sus ideas, muchas tomadas de los ilustrados como Rousseau y Montesquieu, se extendieron por todo el mundo."]],r:["Jean-Jacques Rousseau","Napoleón Bonaparte","Jacques-Louis David"]},
+
+"sigloxix:0":{t:"Revolución, Terror y Napoleón",p:[
+["Qué pasó","La Revolución francesa derivó en el Terror (1793–1794), con miles de ejecutados en la guillotina. En 1799 Napoleón tomó el poder y conquistó media Europa. En 1808 invadió España y colocó en el trono a su hermano José; el 2 de mayo el pueblo de Madrid se levantó y empezó la Guerra de la Independencia, que duró hasta 1814. Napoleón fue derrotado definitivamente en Waterloo en 1815."],
+["Por qué importa","Muchos intelectuales que habían celebrado la Revolución se desencantaron de una razón que acababa en violencia. Las invasiones despertaron el sentimiento nacional de los pueblos ocupados. Todo ello alimenta el Romanticismo."]],r:["Napoleón Bonaparte","Francisco de Goya","Romanticismo","G. W. F. Hegel"]},
+"sigloxix:1":{ref:"Revolución industrial"},
+"sigloxix:2":{t:"El Congreso de Viena",p:[
+["Qué pasó","Tras la derrota de Napoleón, las grandes potencias (Austria, Rusia, Prusia y Gran Bretaña) se reunieron en Viena en 1814–1815, bajo la dirección del canciller austriaco Metternich, para redibujar el mapa de Europa."],
+["Por qué importa","Restauraron las monarquías absolutas, como la de Fernando VII en España, y crearon la Santa Alianza para sofocar revoluciones. Pero las ideas liberales y nacionalistas ya no se podían borrar y estallaron en las revoluciones de 1820, 1830 y 1848."]],r:["Napoleón Bonaparte"]},
+"sigloxix:3":{t:"Las revoluciones de 1830 y 1848",p:[
+["Qué pasó","En julio de 1830 una revolución en París derrocó a Carlos X, el último Borbón francés, y la oleada llegó a Bélgica, que se independizó. En 1848 estallaron revoluciones casi a la vez en Francia, los Estados alemanes, Austria, Hungría e Italia: la «primavera de los pueblos»."],
+["Por qué importa","Se pedían constituciones, sufragio y unidad nacional; por primera vez aparecen también los obreros con reivindicaciones propias. Casi todas fracasaron, pero acabaron con la servidumbre en Austria y trajeron el sufragio universal masculino en Francia. Ese año se publicó el Manifiesto comunista. Delacroix pintó la revolución de 1830."]],r:["La libertad guiando al pueblo","Karl Marx","Realismo"]},
+"sigloxix:4":{t:"El nacimiento de la fotografía",p:[
+["Qué pasó","En 1839 se presentó en la Academia de Ciencias de París el daguerrotipo, inventado por Louis Daguerre a partir de los experimentos de Nicéphore Niépce. Ese mismo año el británico Fox Talbot dio a conocer un procedimiento con negativos en papel que permitía hacer copias."],
+["Por qué importa","Por primera vez una máquina podía fijar la imagen de la realidad. Los retratos se democratizaron y la pintura empezó a preguntarse para qué servía si no era para copiar: un camino que lleva al impresionismo y a las vanguardias."]],r:["Impresionismo","Walter Benjamin"]},
+"sigloxix:5":{ref:"Charles Darwin"},
+
+"findesiglo:0":{t:"La segunda revolución industrial",p:[
+["Qué pasó","Desde 1870 aparecieron nuevas fuentes de energía, la electricidad y el petróleo, e inventos como la bombilla, el teléfono, el motor de explosión y el automóvil. Crecieron el acero y la química, y Alemania y Estados Unidos alcanzaron a Gran Bretaña."],
+["Por qué importa","Nacen las grandes empresas, la producción en masa, los grandes almacenes y la sociedad de masas. Las ciudades se llenan de luz eléctrica, tranvías y publicidad: la vida moderna que retratan los impresionistas."]],r:["Revolución industrial","Impresionismo"]},
+"findesiglo:1":{t:"La reforma de París de Haussmann",p:[
+["Qué pasó","Napoleón III encargó al barón Haussmann transformar París. Derribó buena parte de las callejuelas medievales y abrió grandes bulevares arbolados, plazas, parques, alcantarillado y edificios de fachadas uniformes."],
+["Por qué importa","La ciudad se volvió más higiénica, más fácil de controlar en caso de revuelta y más cara para los pobres, que fueron desplazados a las afueras. En los nuevos bulevares, cafés, teatros y parques nació el ocio burgués que pintaron Monet, Renoir y Degas."]],r:["Impresionismo","Pierre-Auguste Renoir"]},
+"findesiglo:2":{t:"La primera exposición impresionista",p:[
+["Qué pasó","Cansados de ser rechazados por el Salón oficial de la Academia, un grupo de pintores (Monet, Renoir, Degas, Pissarro, Cézanne, Berthe Morisot…) organizó en abril de 1874 su propia exposición en el antiguo estudio del fotógrafo Nadar. Un crítico se burló de ellos llamándolos «impresionistas» por el cuadro de Monet Impresión, sol naciente."],
+["Por qué importa","Fue el primer gran desafío de un grupo de artistas al sistema oficial. Hicieron ocho exposiciones hasta 1886 y abrieron el camino a un mercado del arte libre, con marchantes y galerías."]],r:["Impresionismo","Impresión, sol naciente","Claude Monet"]},
+"findesiglo:3":{t:"La Conferencia de Berlín",p:[
+["Qué pasó","Entre 1884 y 1885, convocadas por el canciller alemán Bismarck, las potencias europeas se reunieron en Berlín para fijar las reglas del reparto de África, sin ningún representante africano. En pocos años casi todo el continente quedó bajo dominio europeo."],
+["Por qué importa","Es el momento cumbre del imperialismo. Las fronteras trazadas entonces siguen marcando África. Además, objetos y esculturas africanas llegaron a los museos europeos y años después influyeron en Picasso y en las vanguardias."]],r:["Las señoritas de Aviñón","Cubismo"]},
+"findesiglo:4":{t:"Nace el cine y el psicoanálisis",p:[
+["Qué pasó","El 28 de diciembre de 1895 los hermanos Lumière proyectaron en un café de París sus primeras películas ante un público que pagaba entrada: el nacimiento del cine como espectáculo. Pocos años después, Freud publicó La interpretación de los sueños, con fecha de 1900."],
+["Por qué importa","El cine cambia la forma de ver: imágenes en movimiento, montaje, primeros planos. El psicoanálisis cambia la forma de entendernos: no somos dueños de nuestra mente. Las dos novedades marcarán el arte del siglo XX."]],r:["Sigmund Freud","Inconsciente","Walter Benjamin"]},
+"findesiglo:5":{t:"El Desastre del 98",p:[
+["Qué pasó","Tras la explosión del acorazado Maine en La Habana, Estados Unidos declaró la guerra a España en 1898. En pocos meses la flota española fue destruida en Cavite (Filipinas) y en Santiago de Cuba. Por el Tratado de París, España perdió Cuba, Puerto Rico, Filipinas y Guam, los restos de su imperio."],
+["Por qué importa","Provocó una profunda crisis de identidad nacional. Escritores como Unamuno, Azorín, Baroja, Machado y Valle-Inclán, la Generación del 98, reflexionaron sobre el «problema de España» y su regeneración."]],r:["Miguel de Unamuno","José Ortega y Gasset"]},
+"findesiglo:6":{t:"Estalla la Primera Guerra Mundial",p:[
+["Qué pasó","El 28 de junio de 1914, un estudiante nacionalista serbio asesinó en Sarajevo al heredero del trono austrohúngaro, Francisco Fernando. Por el juego de alianzas, en pocas semanas Austria-Hungría y Alemania estaban en guerra contra Serbia, Rusia, Francia y Gran Bretaña."],
+["Por qué importa","Muchos creyeron que sería una guerra corta y la recibieron con entusiasmo; los futuristas la exaltaron. Fue el final de la Belle Époque y de la confianza en el progreso."]],r:["Futurismo"]},
+
+"vanguardias:0":{t:"El nacimiento de las vanguardias",p:[
+["Qué pasó","En el Salón de Otoño de París de 1905, un crítico llamó «fieras» (fauves) a Matisse y sus amigos por sus colores violentos. Ese mismo año Einstein publicó la teoría de la relatividad especial, que acaba con el espacio y el tiempo absolutos. En 1907 Picasso pintó Las señoritas de Aviñón, que ni sus amigos entendieron."],
+["Por qué importa","En apenas dos años, el arte y la ciencia rompen con las certezas heredadas. Empieza la época de las vanguardias: grupos que se suceden rápidamente, publican manifiestos y quieren romper con todo lo anterior."]],r:["Fauvismo","Cubismo","Henri Matisse","Las señoritas de Aviñón"]},
+"vanguardias:1":{t:"La Primera Guerra Mundial",p:[
+["Qué pasó","La guerra se estancó en el frente occidental en kilómetros de trincheras, donde los soldados vivían entre barro, ratas y cadáveres. Se usaron por primera vez a gran escala ametralladoras, gases tóxicos, tanques y aviones. En batallas como Verdún o el Somme murieron cientos de miles de soldados por avances de pocos kilómetros. En total murieron unos diez millones de soldados. Terminó en 1918 con la derrota de Alemania y Austria-Hungría."],
+["Por qué importa","La ciencia y la técnica habían servido para matar de forma industrial: se hundió la fe en el progreso. Cayeron cuatro imperios (alemán, austrohúngaro, ruso y otomano). Como respuesta nació dadá y, más tarde, el surrealismo; Wittgenstein escribió el Tractatus en el frente."]],r:["Dadaísmo","Ludwig Wittgenstein","Expresionismo"]},
+"vanguardias:2":{t:"La Revolución rusa",p:[
+["Qué pasó","Agotada por la guerra y el hambre, Rusia vivió dos revoluciones en 1917. En febrero cayó el zar Nicolás II. En octubre los bolcheviques de Lenin tomaron el poder en Petrogrado. Tras una guerra civil sangrienta, en 1922 nació la Unión Soviética."],
+["Por qué importa","Fue el primer Estado que se declaró basado en las ideas de Marx. Durante unos años hubo allí vanguardias muy creativas, como el constructivismo, pero con Stalin se impuso una dictadura totalitaria y un arte oficial, el realismo socialista."]],r:["Karl Marx","Hannah Arendt"]},
+"vanguardias:3":{t:"El ascenso de los totalitarismos",p:[
+["Qué pasó","En 1922 Mussolini llegó al poder en Italia tras la Marcha sobre Roma y creó el primer régimen fascista. En la Alemania de la república de Weimar, golpeada por la derrota, la inflación y la crisis, el partido nazi de Hitler ganó apoyos hasta que en 1933 fue nombrado canciller y en pocos meses instauró una dictadura."],
+["Por qué importa","Partido único, culto al líder, propaganda de masas, persecución de opositores y, en el caso nazi, un antisemitismo que acabaría en genocidio. Los nazis persiguieron el arte moderno como «degenerado» y muchos artistas e intelectuales se exiliaron."]],r:["Hannah Arendt","Martin Heidegger","Walter Benjamin"]},
+"vanguardias:4":{t:"El crack de 1929 y la Gran Depresión",p:[
+["Qué pasó","En octubre de 1929 se hundió la Bolsa de Nueva York tras años de especulación. Quebraron bancos y empresas y la crisis se extendió por todo el mundo. En Estados Unidos y Alemania, uno de cada cuatro trabajadores llegó a estar en paro."],
+["Por qué importa","La miseria y la desesperación hicieron crecer los movimientos extremistas, sobre todo el nazismo. En Estados Unidos, el New Deal de Roosevelt aumentó la intervención del Estado en la economía."]],r:[]},
+"vanguardias:5":{t:"La Guerra Civil española y Gernika",p:[
+["Qué pasó","El 18 de julio de 1936 parte del ejército se sublevó contra el gobierno de la Segunda República. Comenzó una guerra civil que duró hasta abril de 1939 y terminó con la victoria del bando sublevado y la dictadura del general Franco. Los sublevados recibieron ayuda de la Alemania nazi y la Italia fascista, y la República, de la Unión Soviética y de las Brigadas Internacionales. El 26 de abril de 1937 la Legión Cóndor alemana, con aviones italianos, bombardeó la villa vasca de Gernika."],
+["Por qué importa","Gernika fue uno de los primeros bombardeos contra población civil y se convirtió en símbolo de los horrores de la guerra gracias al cuadro de Picasso. Murieron cientos de miles de personas en la guerra y muchos intelectuales, como Ortega, tuvieron que exiliarse."]],r:["Guernica","Pablo Picasso","Miguel de Unamuno"]},
+"vanguardias:6":{t:"La Segunda Guerra Mundial y el Holocausto",p:[
+["Qué pasó","Comenzó en 1939 con la invasión alemana de Polonia y terminó en 1945 con la derrota de Alemania y de Japón. Fue la guerra más mortífera de la historia: murieron entre 60 y 70 millones de personas, la mayoría civiles. Los nazis asesinaron de forma sistemática a unos seis millones de judíos, además de gitanos, discapacitados y opositores, en el Holocausto o Shoá, en campos de exterminio como Auschwitz."],
+["Por qué importa","El Holocausto mostró hasta dónde podía llegar un Estado moderno y organizado. Tras la guerra, la filosofía se preguntó cómo había sido posible: Arendt habló de la banalidad del mal y el existencialismo se preguntó por el sentido de la vida."]],r:["Banalidad del mal","Hannah Arendt","Existencialismo"]},
+
+"contemporaneo:0":{t:"1945: la bomba atómica y el fin de la guerra",p:[
+["Qué pasó","Los días 6 y 9 de agosto de 1945, Estados Unidos lanzó bombas atómicas sobre las ciudades japonesas de Hiroshima y Nagasaki, que mataron a más de cien mil personas en el acto y a muchas más después por las heridas y la radiación. Japón se rindió. Ese año los aliados liberaron los campos de exterminio nazis y el mundo vio sus imágenes. En octubre se fundó la ONU."],
+["Por qué importa","Por primera vez, la humanidad tenía los medios para destruirse a sí misma. La ciencia, que prometía progreso, había creado el arma definitiva."]],r:["Existencialismo"]},
+"contemporaneo:1":{t:"La Declaración Universal de los Derechos Humanos",p:[
+["Qué pasó","El 10 de diciembre de 1948 la Asamblea General de la ONU, reunida en París, aprobó la Declaración Universal de los Derechos Humanos. En su redacción participaron, entre otros, Eleanor Roosevelt y el jurista francés René Cassin."],
+["Por qué importa","Sus 30 artículos reconocen derechos para todas las personas, sin distinción: a la vida, a la libertad, a la igualdad ante la ley, a no ser torturado, a la educación, al trabajo. Aunque no es obligatoria por sí misma, inspira constituciones y tratados, y cada 10 de diciembre se celebra el Día de los Derechos Humanos."]],r:["Hannah Arendt"]},
+"contemporaneo:2":{t:"La Guerra Fría",p:[
+["Qué pasó","Tras 1945, Estados Unidos y la Unión Soviética se enfrentaron durante más de cuarenta años sin luchar directamente entre ellos: dos bloques, capitalista y comunista, con alianzas militares (la OTAN y el Pacto de Varsovia), carrera armamentística, carrera espacial y guerras en otros países, como Corea y Vietnam. El momento más peligroso fue la crisis de los misiles de Cuba en 1962."],
+["Por qué importa","Marcó toda la segunda mitad del siglo XX, hasta en el arte: Estados Unidos promocionó el expresionismo abstracto como símbolo de libertad individual frente al realismo socialista soviético."]],r:["Expresionismo abstracto","Pop art"]},
+"contemporaneo:3":{t:"La sociedad de consumo",p:[
+["Qué pasó","Tras la guerra, Occidente vivió casi treinta años de crecimiento económico. Las familias se llenaron de electrodomésticos, coches y televisores, y la publicidad y los supermercados se convirtieron en parte de la vida diaria."],
+["Por qué importa","Nacen la cultura de masas, la juventud como grupo social, el rock y las estrellas de la televisión. El pop art toma esas imágenes y se pregunta qué pasa con el arte cuando todo es producto. Pensadores como Marcuse o Baudrillard criticaron ese consumismo."]],r:["Pop art","Andy Warhol","Walter Benjamin"]},
+"contemporaneo:4":{t:"La descolonización",p:[
+["Qué pasó","Tras la Segunda Guerra Mundial, la mayoría de las colonias de Asia y África consiguieron la independencia: India y Pakistán en 1947, Indonesia, más de una docena de países africanos en 1960 y Argelia en 1962, tras una guerra muy dura contra Francia."],
+["Por qué importa","Cambió el mapa del mundo y la composición de la ONU. Pensadores como Frantz Fanon denunciaron la violencia colonial, y Sartre se comprometió con la independencia de Argelia."]],r:["Jean-Paul Sartre"]},
+"contemporaneo:5":{t:"1968",p:[
+["Qué pasó","En mayo de 1968, en París, los estudiantes ocuparon universidades y levantaron barricadas, y a ellos se sumó una huelga general de millones de trabajadores. Ese año hubo protestas en todo el mundo: contra la guerra de Vietnam, por los derechos civiles de los afroamericanos en Estados Unidos (asesinato de Martin Luther King) y contra el comunismo soviético en la Primavera de Praga."],
+["Por qué importa","Aunque políticamente no triunfó, cambió las costumbres: más libertad sexual, feminismo, ecologismo y crítica de la autoridad en la familia, la escuela y las instituciones. Pensadores como Foucault reflexionaron sobre el poder en esas instituciones."]],r:["Michel Foucault","Simone de Beauvoir"]},
+"contemporaneo:6":{t:"La caída del muro de Berlín",p:[
+["Qué pasó","El 9 de noviembre de 1989, tras semanas de protestas en la Alemania comunista, se abrieron los pasos del muro que dividía Berlín desde 1961 y miles de personas lo cruzaron y empezaron a derribarlo. Cayeron uno tras otro los regímenes comunistas de Europa del Este, Alemania se reunificó en 1990 y en 1991 se disolvió la Unión Soviética."],
+["Por qué importa","Terminó la Guerra Fría y empezó la globalización, con un mundo más interconectado por el comercio, la tecnología e internet."]],r:[]}
+});
+const img=s=>"https://www.google.com/search?tbm=isch&q="+encodeURIComponent(s);
+const escH=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const AL={"Erasmo de Róterdam":["Erasmo"],"Nicolás Maquiavelo":["Maquiavelo"],"René Descartes":["Descartes"],"Thomas Hobbes":["Hobbes"],"Baruch Spinoza":["Spinoza"],"Blaise Pascal":["Pascal"],"Jean-Jacques Rousseau":["Rousseau"],"Immanuel Kant":["Kant"],"G. W. F. Hegel":["Hegel"],"Arthur Schopenhauer":["Schopenhauer"],"Søren Kierkegaard":["Kierkegaard"],"Karl Marx":["Marx"],"Friedrich Nietzsche":["Nietzsche"],"Sigmund Freud":["Freud"],"Henri Bergson":["Bergson"],"Miguel de Unamuno":["Unamuno"],"José Ortega y Gasset":["Ortega y Gasset","Ortega"],"Ludwig Wittgenstein":["Wittgenstein"],"Martin Heidegger":["Heidegger"],"Walter Benjamin":["Benjamin"],"Jean-Paul Sartre":["Sartre"],"Simone de Beauvoir":["Beauvoir"],"Hannah Arendt":["Arendt"],"Michel Foucault":["Foucault"],"Pico della Mirandola":["Pico"],"Guillermo de Ockham":["Ockham"],
+"Grecia clásica":["Grecia clásica"],"Barroco y Revolución Científica":["Barroco"],"Vanguardias y entreguerras":["Vanguardias","vanguardias"],
+"Románico":["románico"],"Gótico":["gótico"],"Manierismo":["manierismo"],"Rococó":["rococó"],"Neoclasicismo":["neoclasicismo","neoclásico"],"Romanticismo":["románticos","romántico"],"Impresionismo":["impresionismo","impresionistas"],"Postimpresionismo":["postimpresionismo","postimpresionistas"],"Modernismo (Art Nouveau)":["Modernismo","modernismo","Art Nouveau"],"Fauvismo":["fauvismo","fauvistas","fauves"],"Expresionismo":["expresionismo","expresionistas"],"Cubismo":["cubismo","cubista"],"Futurismo":["futurismo","futuristas"],"Dadaísmo":["dadaísmo","Dadá"],"Surrealismo":["surrealismo","surrealistas"],"Expresionismo abstracto":["expresionismo abstracto"],"Pop art":["pop art"],"Arte conceptual":["arte conceptual"],"Cinquecento (Alto Renacimiento)":["Cinquecento","Alto Renacimiento"],"Barroco católico":["barroco católico"],"Barroco holandés":["barroco holandés"]};
+const NOLINK=new Set(["David","Fuente","Abstracción","Realismo"]);
+const OBRA={},EPF={};
+E.forEach(ep=>{
+  EPF[ep.n]=ep;
+  if(!F[ep.n])F[ep.n]={s:"época · "+ep.f,ep:ep.id,p:[["La pregunta de la época",ep.q],["En pocas palabras",ep.intro]],r:ep.fil.map(f=>f.n).concat(ep.cor.map(c=>c.n))};
+  ep.fil.forEach(f=>{if(F[f.n]){F[f.n].cita=f.cita;F[f.n].ep=ep.id}});
+  ep.cor.forEach(c=>{
+    if(!F[c.n])F[c.n]={s:"corriente artística · "+c.f,ep:ep.id,p:[["Rasgos",c.rasgos.join(" · ")],["Por qué surge",c.porque],["Obras clave",c.obras.map(o=>o.t+" ("+o.a+", "+o.f+")").join(" · ")]],r:c.obras.map(o=>o.t)};
+    c.obras.forEach(o=>{OBRA[o.t]=1;if(!F[o.t])F[o.t]={s:"obra · "+o.a+" · "+o.f,ep:ep.id,img:o.s,p:[["Dónde está",o.d],["Qué mirar",o.mirar],["Qué dice de su época",o.epoca]],r:[c.n]}});
+  });
+});
+const PAIRS=[];
+Object.keys(F).forEach(k=>{if(!NOLINK.has(k))PAIRS.push([k,k]);(F[k].a||[]).concat(AL[k]||[]).forEach(a=>PAIRS.push([a,k]))});
+["Cabaret Voltaire","El existencialismo es un humanismo","puntos de imprenta"].forEach(x=>PAIRS.push([x,null]));
+PAIRS.sort((x,y)=>y[0].length-x[0].length);
+const KEYOF=Object.fromEntries(PAIRS.map(p=>[p[0],p[1]]));
+const RX=new RegExp("(?<![\\p{L}\\p{N}])("+PAIRS.map(p=>p[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")(?![\\p{L}\\p{N}])","gu");
+const ART=(s,self,acc)=>{(String(s).match(RX)||[]).forEach(m=>{const k=KEYOF[m];if(k&&k!==self&&!acc.includes(k))acc.push(k)});return acc};
+Object.keys(OBRA).forEach(t=>{const f=F[t];if(f.s.startsWith("obra")){const a=ART(f.s.split(" · ")[1],t,[]);f.r=a.concat(f.r.filter(x=>!a.includes(x)))}});
+E.forEach(ep=>ep.cor.forEach(c=>{const f=F[c.n];if(f&&f.s.startsWith("corriente")){const a=[];c.obras.forEach(o=>ART(o.a,c.n,a));f.r=f.r.concat(a.filter(x=>!f.r.includes(x)))}}));
+function lk(t,self){
+  const seen=new Set(self?[self]:[]);
+  return escH(t).replace(RX,m=>{const k=KEYOF[m];if(!k||seen.has(k))return m;seen.add(k);return `<button class="lk" data-f="${escH(k)}">${m}</button>`});
+}
+const fbtn=(k,label,cls)=>F[k]?`<button class="${cls||"lk"}" data-f="${escH(k)}">${label||escH(k)}</button>`:(label||escH(k));
+let STK=[];
+function openF(k){if(!F[k])return;STK.push(["f",k]);showS()}
+function openEV(id){const e=EV[id];if(!e)return;if(e.ref)return openF(e.ref);STK.push(["e",id]);showS()}
+function showS(){
+  let sh=document.getElementById("sheet");
+  if(!sh){sh=document.createElement("div");sh.id="sheet";sh.innerHTML=`<div class="sbg" data-close></div><div class="spanel" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="shead"><button class="sbtn" id="sback" aria-label="Volver">‹</button><span class="sbc" id="sbc"></span><button class="sbtn" data-close aria-label="Cerrar">×</button></div><div class="sbody2" id="sbody"></div></div>`;document.body.appendChild(sh);
+    sh.addEventListener("click",ev=>{if(ev.target.closest("[data-close]")){closeS();return}});
+    sh.querySelector("#sback").addEventListener("click",()=>{STK.pop();STK.length?showS():closeS()});
+  }
+  const [t,k]=STK[STK.length-1];
+  const d=t==="f"?F[k]:EV[k];
+  const title=t==="f"?k:d.t;
+  const ep=t==="e"?E.find(x=>x.id===k.split(":")[0]):(d.ep?E.find(x=>x.id===d.ep):null);
+  const date=t==="e"?ep.ctx[+k.split(":")[1]][0]:"";
+  const rel=(d.r||[]).filter(x=>F[x]&&x!==k);
+  sh.querySelector("#sback").style.visibility=STK.length>1?"visible":"hidden";
+  sh.querySelector("#sbc").textContent=STK.length>1?(STK.length-1)+" atrás":"";
+  sh.querySelector("#sbody").innerHTML=`<h2 id="stitle">${escH(title)}</h2><div class="sub">${escH(t==="e"?date+" · "+ep.n:d.s)}</div>${d.cita?`<blockquote>«${escH(d.cita)}»</blockquote>`:""}${d.p.map(s=>`<h4>${escH(s[0])}</h4><p>${lk(s[1],k)}</p>`).join("")}${d.img?`<p><a class="ver" href="${img(d.img)}" target="_blank" rel="noopener">Ver imágenes de la obra ↗</a></p>`:""}${rel.length?`<h4>Sigue explorando</h4><div class="rel">${rel.map(x=>`<button class="relb" data-f="${escH(x)}">${escH(x)}</button>`).join("")}</div>`:""}${ep&&!(t==="f"&&F[k].s.startsWith("época"))?`<a class="ghost" href="#${ep.id}" data-close>Ir a la época: ${escH(ep.n)}</a>`:(ep?`<a class="ghost" href="#${ep.id}" data-close>Abrir la época</a>`:"")}`;
+  sh.classList.add("on");document.documentElement.classList.add("noscroll");
+  sh.querySelector("#sbody").scrollTop=0;
+  sh.querySelector(".spanel").focus();
+}
+function closeS(){STK=[];const sh=document.getElementById("sheet");if(sh)sh.classList.remove("on");document.documentElement.classList.remove("noscroll")}
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("[data-f]");if(b){ev.preventDefault();openF(b.dataset.f);return}
+  const e=ev.target.closest("[data-ev]");if(e){ev.preventDefault();openEV(e.dataset.ev)}
+});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")closeS()});
+window.AG={F,EV,E};
 let pend=null;
 
 function home(){
@@ -406,16 +1262,16 @@ function home(){
 
 function epoch(ep){
   const i=E.indexOf(ep),prev=E[i-1],next=E[i+1];
-  hero.innerHTML=`<div class="top"><a href="#inicio">← Línea del tiempo</a><span>${ROM[i]} / ${E.length}</span></div><div class="ehead"><h1>${ep.n}</h1></div><div class="dates">${ep.f}</div><p class="q">${ep.q}</p><p>${ep.intro}</p>`;
+  hero.innerHTML=`<div class="top"><a href="#inicio">← Línea del tiempo</a><span>${ROM[i]} / ${E.length}</span></div><div class="ehead"><h1>${ep.n}</h1></div><div class="dates">${ep.f}</div><p class="q">${ep.q}</p><p>${lk(ep.intro)}</p>`;
   const tabs=[["ctx","1 · Contexto"],["why","2 · Por qué se pensaba así"],["fil","3 · Filósofos"],["arte","4 · Corrientes y obras"],["test","5 · Test"]];
   app.innerHTML=`<nav class="tabs"><div class="wrap scroll">${tabs.map(t=>`<a href="#${ep.id}" data-go="s-${t[0]}">${t[1]}</a>`).join("")}</div></nav>
   <div class="wrap">
-  <section class="s" id="s-ctx"><h2>Qué estaba pasando</h2><p class="lead">Los hechos que hay que tener en la cabeza antes de leer a ningún filósofo.</p>${ep.ctx.map(c=>`<div class="ev"><b>${c[0]}</b><div>${c[1]}</div></div>`).join("")}</section>
-  <section class="s why" id="s-why"><h2>Por qué se pensaba así</h2><p class="lead">El puente entre los hechos y las ideas.</p>${ep.why.map(p=>`<p>${p}</p>`).join("")}<div class="chain">${ep.chain.map(c=>`<div class="link"><div>${c[0]}</div><i>→</i><div>${c[1]}</div></div>`).join("")}</div></section>
-  <section class="s" id="s-fil"><h2>Filósofos y sus ideas</h2><p class="lead">Cada idea, con la parte de su época que la explica.</p><div class="cards">${ep.fil.map(f=>`<article class="card"><h3>${f.n}</h3><div class="sub">${f.f}</div>${f.cita?`<blockquote>«${f.cita}»</blockquote>`:""}<h4>Idea clave</h4><p>${f.idea}</p><h4>Por qué en su época</h4><p>${f.ctx}</p></article>`).join("")}</div></section>
-  <section class="s" id="s-arte"><h2>Corrientes artísticas y obras</h2><p class="lead">Cada corriente, con sus rasgos, por qué surge en ese momento y sus obras clave. Abre cada obra con el enlace y fíjate en lo que se indica.</p>
+  <section class="s" id="s-ctx"><h2>Qué estaba pasando</h2><p class="lead">Los hechos que hay que tener en la cabeza antes de leer a ningún filósofo. Toca cualquier hecho, y cualquier nombre o idea subrayados, para saber más.</p>${ep.ctx.map((c,j)=>`<button class="ev evb" data-ev="${ep.id}:${j}"><b>${c[0]}</b><div>${c[1]}<span class="mas">Saber más ›</span></div></button>`).join("")}</section>
+  <section class="s why" id="s-why"><h2>Por qué se pensaba así</h2><p class="lead">El puente entre los hechos y las ideas.</p>${ep.why.map(p=>`<p>${lk(p)}</p>`).join("")}<div class="chain">${ep.chain.map(c=>`<div class="link"><div>${lk(c[0])}</div><i>→</i><div>${lk(c[1])}</div></div>`).join("")}</div></section>
+  <section class="s" id="s-fil"><h2>Filósofos y sus ideas</h2><p class="lead">Cada idea, con la parte de su época que la explica.</p><div class="cards">${ep.fil.map(f=>`<article class="card"><h3>${fbtn(f.n,0,"hlk")}</h3><div class="sub">${f.f}</div>${f.cita?`<blockquote>«${f.cita}»</blockquote>`:""}<h4>Idea clave</h4><p>${lk(f.idea,f.n)}</p><h4>Por qué en su época</h4><p>${lk(f.ctx,f.n)}</p>${F[f.n]?`<button class="mas2" data-f="${escH(f.n)}">Saber más sobre ${f.n} ›</button>`:""}</article>`).join("")}</div></section>
+  <section class="s" id="s-arte"><h2>Corrientes artísticas y obras</h2><p class="lead">Cada corriente, con sus rasgos, por qué surge en ese momento y sus obras clave. Toca el nombre de una obra, de un artista o de una corriente para saber más.</p>
   ${ep.cor.length>1?`<div class="movnav">${ep.cor.map((c,k)=>`<button data-go="m-${k}">${c.n}</button>`).join("")}</div>`:""}
-  ${ep.cor.map((c,k)=>`<div class="mov" id="m-${k}"><div class="movh"><h3>${c.n}</h3><div class="sub">${c.f}</div><div class="chips">${c.rasgos.map(r=>`<span>${r}</span>`).join("")}</div><h4>Por qué surge</h4><p>${c.porque}</p></div><div class="cards">${c.obras.map(a=>`<article class="card"><h3>${a.t}</h3><div class="sub">${a.a} · ${a.f}<br>${a.d}</div><h4>Qué mirar</h4><p>${a.mirar}</p><h4>Qué dice de su época</h4><p>${a.epoca}</p><a class="ver" href="${wiki(a.s)}" target="_blank" rel="noopener">Ver la obra ↗</a></article>`).join("")}</div></div>`).join("")}</section>
+  ${ep.cor.map((c,k)=>`<div class="mov" id="m-${k}"><div class="movh"><h3>${fbtn(c.n,0,"hlk")}</h3><div class="sub">${c.f}</div><div class="chips">${c.rasgos.map(r=>`<span>${r}</span>`).join("")}</div><h4>Por qué surge</h4><p>${lk(c.porque,c.n)}</p></div><div class="cards">${c.obras.map(a=>`<article class="card"><h3>${fbtn(a.t,escH(a.t),"hlk")}</h3><div class="sub">${lk(a.a)} · ${a.f}<br>${a.d}</div><h4>Qué mirar</h4><p>${lk(a.mirar,a.t)}</p><h4>Qué dice de su época</h4><p>${lk(a.epoca,a.t)}</p><a class="ver" href="${img(a.s)}" target="_blank" rel="noopener">Ver imágenes de la obra ↗</a></article>`).join("")}</div></div>`).join("")}</section>
   <section class="s" id="s-test"><h2>Test: ${ep.n}</h2><p class="lead">Las preguntas mezclan hechos, ideas y arte. Las que falles entran en tu repaso espaciado.</p><div id="qz"></div></section>
   <div class="enav">${prev?`<a href="#${prev.id}">← ${prev.n}</a>`:"<span></span>"}${next?`<a href="#${next.id}">${next.n} →</a>`:`<a href="#mezcla">Test mezclado →</a>`}</div></div>`;
   app.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",ev=>{ev.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:"smooth"})}));
@@ -423,8 +1279,8 @@ function epoch(ep){
 }
 
 function corrientes(){
-  hero.innerHTML=`<div class="top"><a href="#inicio">← Línea del tiempo</a></div><h1>Corrientes artísticas</h1><p>Todas las corrientes en orden cronológico. Toca una para verla dentro de su época, con el contexto que la explica y sus obras.</p>`;
-  app.innerHTML=`<div class="wrap" style="padding-bottom:50px">${E.map((ep,i)=>`<div class="era">${ROM[i]} · ${ep.n} · ${ep.f}</div><div class="cgrid">${ep.cor.map((c,k)=>`<article class="card"><h3>${c.n}</h3><div class="sub">${c.f}</div><p>${c.rasgos.join(" · ")}</p><ul>${c.obras.map(o=>`<li>${o.t} <span class="sub">(${o.a})</span></li>`).join("")}</ul><a class="ver" href="#${ep.id}" data-k="${k}">Ver en su época →</a></article>`).join("")}</div>`).join("")}</div>`;
+  hero.innerHTML=`<div class="top"><a href="#inicio">← Línea del tiempo</a></div><h1>Corrientes artísticas</h1><p>Todas las corrientes en orden cronológico. Toca el nombre de una corriente, obra o artista para saber más, o abre la corriente dentro de su época.</p>`;
+  app.innerHTML=`<div class="wrap" style="padding-bottom:50px">${E.map((ep,i)=>`<div class="era">${ROM[i]} · ${ep.n} · ${ep.f}</div><div class="cgrid">${ep.cor.map((c,k)=>`<article class="card"><h3>${fbtn(c.n,0,"hlk")}</h3><div class="sub">${c.f}</div><p>${c.rasgos.join(" · ")}</p><ul>${c.obras.map(o=>`<li>${fbtn(o.t,escH(o.t))} <span class="sub">(${lk(o.a)})</span></li>`).join("")}</ul><a class="ver" href="#${ep.id}" data-k="${k}">Ver en su época →</a></article>`).join("")}</div>`).join("")}</div>`;
   app.querySelectorAll("[data-k]").forEach(a=>a.addEventListener("click",()=>{pend="m-"+a.dataset.k}));
 }
 
